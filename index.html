@@ -10244,7 +10244,7 @@ function v9SyncBattleFashion(){
     var h = (mobRig && mobRig.opt.height) || 1.2;
     var p = mobRig ? mobRig.root.position : MOB_AT;
     var sc = mobRig ? mobRig.root.scale.x : 1;
-    return new T.Vector3(p.x, h * 0.62 * sc, p.z);
+    return new T.Vector3(p.x, (mobRig && mobRig.opt.artHeight ? mobRig.opt.artHeight * 0.5 : h * 0.62) * sc, p.z);
   }
 
   /* ── ตัวเชื่อมกับเอฟเฟกต์เดิมของเกม ── */
