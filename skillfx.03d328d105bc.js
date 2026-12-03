@@ -1705,6 +1705,8 @@
       '.hero-ult-cut.vq-t4 .huc-band,.ult-cut.vq-t4 .uc-band{height:64%!important;top:17%!important;border-top:3px solid #fffbe6;border-bottom:3px solid #fffbe6;box-shadow:0 0 70px var(--huc-c1),0 0 140px var(--huc-c2),inset 0 0 36px rgba(255,255,255,.35)!important}',
       '.hero-ult-cut.vq-t4 .huc-streaks,.ult-cut.vq-t4 .uc-streaks{height:64%!important;top:17%!important;background:repeating-linear-gradient(115deg,rgba(255,255,255,.38) 0 4px,transparent 4px 14px)!important}',
       '.hero-ult-cut.vq-t4 .huc-art{filter:drop-shadow(0 0 34px var(--huc-c2)) drop-shadow(0 0 14px var(--huc-c1)) drop-shadow(0 14px 28px rgba(0,0,0,.95))!important}',
+      '.hero-ult-cut .huc-label{color:#fff!important;text-shadow:0 1px 3px var(--huc-deep,#1b0a33),0 0 8px var(--huc-deep,#1b0a33)!important}',
+      '@media(max-width:560px){.hero-ult-cut .huc-text{left:34px!important;right:12px!important;width:auto!important;max-width:none!important}.hero-ult-cut .huc-name{font-size:clamp(20px,7vw,30px)!important;white-space:normal!important}.hero-ult-cut .huc-sub{white-space:normal!important;overflow-wrap:anywhere}}',
       '.vq19-arena-flash{position:absolute;inset:0;pointer-events:none;z-index:26;opacity:0;animation:vq19-flash .34s ease-out forwards}',
       '@keyframes vq19-flash{0%{opacity:0}24%{opacity:var(--vq19-op,.38)}100%{opacity:0}}'
     ].join('\n');
