@@ -4876,6 +4876,79 @@ svg[data-farside], .atlas-postcard svg.atlas-painted[data-farside] { filter: sat
 @media (prefers-reduced-motion: reduce) {
   .vq17 .vq17-bg .art, .vq17 .vq17-quill { animation: none; }
 }
+/* ═══════════ V20 · ลงทะเบียนพร้อมตั้งชื่อ ═══════════ */
+#login-panel[data-vq20] .vq20-in-login, #login-panel[data-vq20] .vq20-in-reg,
+#login-panel[data-vq20] .vq20-in-done, #login-panel[data-vq20] .vq20-in-name { display: none !important; }
+#login-panel[data-vq20="login"] p.vq20-in-login,
+#login-panel[data-vq20="login"] #btn-login-submit { display: block !important; }
+#login-panel[data-vq20="login"] #pin-container { display: flex !important; }
+#login-panel[data-vq20="login"] #vq20-login-msg:not([hidden]) { display: block !important; }
+#login-panel[data-vq20="reg"] .vq20-in-reg, #login-panel[data-vq20="done"] .vq20-in-done,
+#login-panel[data-vq20="name"] .vq20-in-name { display: flex !important; }
+#login-panel[data-vq20="done"] #vq20-choose, #login-panel[data-vq20="name"] #vq20-choose { display: none; }
+
+#vq20-choose { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin: 6px 0 16px; }
+#login-panel[data-vq20="choose"] #vq20-choose { grid-template-columns: 1fr; gap: 12px; }
+#vq20-choose button {
+  display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 9px 11px; text-align: left;
+  border-radius: 14px; border: 2px solid rgba(122, 104, 160, .3); background: rgba(255, 255, 255, .75);
+  color: #2f2a4a; font: inherit; cursor: pointer;
+}
+#vq20-choose i { font-style: normal; font-size: 22px; }
+#vq20-choose b, #vq20-choose small { display: block; line-height: 1.3; }
+#vq20-choose b { font-size: 15px; }
+#vq20-choose small { font-size: 11.5px; color: #5b5478; }
+#vq20-choose button[aria-pressed="true"] { border-color: #c8963e; background: #fff6e0; box-shadow: 0 0 0 3px rgba(200, 150, 62, .18); }
+#login-panel[data-vq20="choose"] #vq20-choose button { min-height: 72px; padding: 12px 18px; background: #fff; }
+#login-panel[data-vq20="choose"] #vq20-choose b { font-size: 18px; }
+#login-panel[data-vq20="choose"] #vq20-choose small { font-size: 13.5px; }
+#login-panel[data-vq20="choose"] #vq20-choose i { font-size: 28px; }
+#login-panel[data-vq20="choose"] #vq20-tab-reg { border-color: #c8963e; background: #fff6e0; }
+#vq20-choose button:focus-visible, .vq20-form button:focus-visible { outline: 3px solid #ba7429; outline-offset: 2px; }
+
+.vq20-form { flex-direction: column; width: 100%; margin: 0 0 4px; color: #2f2a4a; text-align: left; }
+.vq20-form label { font-size: 15.5px; font-weight: 700; margin: 4px 0 6px; }
+.vq20-form label b {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 4px;
+  border-radius: 50%; background: #2f2a4a; color: #fff; font-size: 12.5px;
+}
+.vq20-form input {
+  width: 100%; min-width: 0; height: 50px; padding: 0 14px; box-sizing: border-box;
+  border: 2px solid rgba(122, 104, 160, .3); border-radius: 14px; background: #fff; color: #2f2a4a;
+  font: 700 18px/1 inherit; font-family: inherit; -webkit-user-select: text; user-select: text;
+}
+.vq20-form input:focus { outline: none; border-color: #c8963e; box-shadow: 0 0 0 4px rgba(200, 150, 62, .18); }
+.vq20-form input::placeholder { color: #a29bb8; font-weight: 400; letter-spacing: 0; }
+.vq20-form > small { font-size: 13px; line-height: 1.45; color: #5b5478; margin: 5px 0 12px; }
+.vq20-row { display: flex; gap: 8px; }
+#vq20-code { flex: 1; text-transform: uppercase; letter-spacing: .28em; }
+#vq20-code::placeholder { text-transform: none; }
+#vq20-rand { flex: none; padding: 0 14px; border-radius: 14px; border: 2px solid rgba(122, 104, 160, .3); background: #fff; color: #2f2a4a; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.vq20-msg {
+  width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 9px 12px; border-radius: 12px;
+  background: #fdecea; border: 1px solid #e3a59d; color: #8c2318; font-size: 14px; line-height: 1.45; text-align: left;
+}
+.vq20-msg[hidden] { display: none; }
+.vq20-form .vq20-go {
+  width: 100%; padding: 13px; font-size: 18px; color: #fff; border: 0; border-radius: 14px;
+  background: linear-gradient(180deg, #3b3560, #2f2a4a); box-shadow: 0 6px 0 #1d1934; margin-bottom: 6px;
+}
+.vq20-form .vq20-go:active { transform: translateY(3px); box-shadow: 0 3px 0 #1d1934; }
+.vq20-hello { font-size: 18px; text-align: center; overflow-wrap: anywhere; }
+.vq20-ticket {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 12px 0 4px; padding: 14px;
+  border: 2px dashed #c8963e; border-radius: 16px; background: #fff6e0;
+}
+.vq20-ticket span { font-size: 13.5px; color: #5b5478; }
+.vq20-ticket b { font: 700 38px/1.1 Georgia, serif; letter-spacing: .22em; text-indent: .22em; }
+.vq20-in-done > small { text-align: center; }
+div.char-name { background: none !important; border: 0 !important; padding: 0 !important; font-size: 18px; overflow-wrap: anywhere; }
+@media (max-width: 359px) { #vq20-choose { grid-template-columns: 1fr; } }
+/* เลือกแล้ว = ปุ่มย่อเหลือชื่อบรรทัดเดียว ให้ฟอร์มขึ้นมาใกล้ ๆ */
+#login-panel:not([data-vq20="choose"]) #vq20-choose small { display: none; }
+#login-panel:not([data-vq20="choose"]) #vq20-choose button { min-height: 48px; justify-content: center; gap: 6px; padding: 6px; }
+#login-panel:not([data-vq20="choose"]) #vq20-choose b { font-size: 14px; white-space: nowrap; }
+#login-panel:not([data-vq20="choose"]) #vq20-choose i { font-size: 18px; }
 </style>
 </head>
 <body>
@@ -4989,7 +5062,7 @@ svg[data-farside], .atlas-postcard svg.atlas-painted[data-farside] { filter: sat
       <div class="char-hero">
         <div class="char-face" id="char-face">🧙</div>
         <div class="char-meta">
-          <input type="text" id="char-name" class="char-name" maxlength="16" placeholder="ตั้งชื่อตัวละคร" autocomplete="off">
+          <div id="char-name" class="char-name"></div>
           <div class="char-lv">Lv <b id="char-lv">1</b></div>
           <div class="bar bar-exp"><i id="char-exp"></i></div>
           <div class="char-exp-text" id="char-exp-text">0 / 70 EXP</div>
@@ -15836,7 +15909,7 @@ function renderChar() {
   var a = avatar();
   renderClassCard();
   $('char-face').innerHTML = avatarHTML(false);
-  if ($('char-name') !== document.activeElement) $('char-name').value = save.name || '';
+  $('char-name').textContent = heroName();
   $('btn-avatar-clear').hidden = a.type !== 'img';
   $('avc-art').innerHTML = heroArt(save.cls, false);
   $('avc-name').textContent = currentClass().name;
@@ -18841,7 +18914,7 @@ function bind() {
     btn.disabled = true;
     
     cloudLoad(code, true).then(function(result) {
-      btn.textContent = 'ยืนยันเข้าเล่น';
+      btn.textContent = 'ก้าวเข้าแผนที่';
       btn.disabled = false;
 
       if (result === true) {
@@ -18853,14 +18926,12 @@ function bind() {
            ถ้าเครื่องนี้ถือเซฟของรหัสเดียวกันอยู่ แปลว่าเด็กเคยเล่นไปแล้วแต่ยังไม่เคย
            ซิงก์ขึ้นไปสำเร็จสักครั้ง (เน็ตโรงเรียนล่มทั้งคาบก็เกิดได้) ของในเครื่องคือ
            ต้นฉบับเดียวที่เหลืออยู่ ต้องดันขึ้นคลาวด์ ไม่ใช่ลบทิ้งแล้วเริ่มใหม่ */
-        if (save && save.code === code && progressOf(save).seen > 0) {
+        if (save && save.code === code) {
           cloudSaveNow();
           toast('พบความคืบหน้าในเครื่องนี้ที่ยังไม่ได้สำรอง — อัปขึ้นคลาวด์ให้แล้ว');
         } else {
-          save = freshSave();
-          save.code = code;
-          persist();
-          toast('สร้างบัญชีใหม่เรียบร้อย เริ่มเกม!');
+          vq20NotFound(code);
+          return;
         }
 
       } else {
@@ -18871,13 +18942,12 @@ function bind() {
         if (save && save.code === code) {
           toast('ต่อคลาวด์ไม่ได้ — เล่นต่อจากเซฟในเครื่องไปก่อน เดี๋ยวซิงก์ให้เอง');
         } else {
-          save = freshSave();
-          save.code = code;
-          persist();
-          toast('ต่อคลาวด์ไม่ได้ — เริ่มเกมแบบออฟไลน์ไปก่อน');
+          vq20Offline();
+          return;
         }
       }
 
+      if (vq20NeedName()) { vq20AskName(); return; }
       $('btn-start').click();
       pinBoxes.forEach(function(b) { b.value = ''; }); // ล้างค่าเมื่อล็อกอินผ่าน
     });
@@ -19331,12 +19401,7 @@ function bind() {
     setAvatar({ type: 'class', value: save.cls || 'novice' });
     SFX.ui();
   });
-  $('char-name').addEventListener('input', function (e) {
-    save.name = e.target.value.slice(0, 16);
-    persist();
-    var hn = $('hero-name');
-    if (hn) hn.textContent = heroName();
-  });
+  
   $('btn-speak').addEventListener('click', speakWord);
   $('btn-dare').addEventListener('click', dareArm);
 
@@ -22851,8 +22916,212 @@ function vq17FsPaintSetting() {
   if (box) box.checked = vq17FsWanted();
 }
 
+/* ═══════════ V20 · ลงทะเบียนผู้เล่นใหม่พร้อมตั้งชื่อ ═══════════
+   เรียกท้าย closure หลัง vq17LoginSetup() (ต้องหลัง init เพราะ bind() ผูกช่อง .pin-box ไปแล้ว)
+   กติกา:
+   - หน้าเข้าเล่นไม่สร้างบัญชีเองอีกแล้ว (เดิมพิมพ์รหัสผิด = ได้บัญชีเปล่า) · สร้างได้ทางลงทะเบียนเท่านั้น
+   - ลงทะเบียนได้เมื่อเซิร์ฟเวอร์ยืนยันว่ารหัสว่างจริง ติดต่อไม่ได้ = ยังไม่รู้ = ไม่สร้าง ไม่ทับของในเครื่อง
+   - บัญชีเดิมที่ยังไม่มีชื่อ ถูกถามชื่อหนึ่งครั้งตอนเข้าเล่น (หน้าสถานะตัวละครแก้ชื่อไม่ได้แล้ว)
+   ช่องรหัสลงทะเบียนห้ามใช้คลาส .pin-box เพราะ renderTitle นับว่าต้องมี 4 ช่องพอดี */
+var VQ20_DEFAULT_NAME = 'นักผจญภัย';
+var vq20Busy = false;
+
+function vq20CleanName(s) {
+  s = String(s || '').replace(/[<>&"'`\\]/g, '');
+  s = s.split('').filter(function (c) { var n = c.charCodeAt(0); return n >= 32 && !(n >= 0x200b && n <= 0x200f) && !(n >= 0x2028 && n <= 0x202e) && n !== 0xfeff; }).join('');
+  return s.replace(/\s+/g, ' ').trim().slice(0, 16).trim();
+}
+function vq20NameError(name) {
+  if (name.length < 2) return 'ตั้งชื่ออย่างน้อย 2 ตัวอักษร';
+  if (name === VQ20_DEFAULT_NAME) return 'ตั้งชื่ออื่นที่เป็นของเธอเองนะ';
+  return '';
+}
+function vq20CleanCode(s) { return String(s || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4); }
+function vq20NeedName() {
+  var n = String((save && save.name) || '').trim();
+  return !n || n === VQ20_DEFAULT_NAME;
+}
+
+/* ถามเซิร์ฟเวอร์อย่างเดียว ไม่โหลดเซฟเข้าเครื่อง (ต่างจาก cloudLoad) → 'free' | 'taken' | 'error' */
+function vq20Check(code) {
+  if (!CLOUD_URL) return Promise.resolve('error');
+  return fetch(CLOUD_URL + '?action=load&code=' + encodeURIComponent(code))
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (res && res.ok) return 'taken';
+      return res && res.error === 'not_found' ? 'free' : 'error';
+    })
+    .catch(function () { return 'error'; });
+}
+
+function vq20El(id) { return document.getElementById(id); }
+function vq20Msg(id, text) { var m = vq20El(id); if (m) { m.textContent = text || ''; m.hidden = !text; } }
+
+/* mode: choose | login | reg | done | name */
+function vq20Mode(mode) {
+  var panel = vq20El('login-panel');
+  if (!panel || !vq20El('vq20-choose')) return;
+  panel.setAttribute('data-vq20', mode);
+  vq20Msg('vq20-login-msg', ''); vq20Msg('vq20-reg-msg', ''); vq20Msg('vq20-name-msg', '');
+  var say = panel.querySelector('.vq17-quill-say');
+  if (say) say.textContent = {
+    choose: 'สวัสดี! เคยเล่นเกมนี้หรือยัง?',
+    login: 'ใส่รหัสแล้วพาฉันข้ามขอบแผนที่ทีนะ!',
+    reg: 'ยินดีที่ได้รู้จัก! เธอชื่ออะไรเหรอ?',
+    done: 'จำรหัสนี้ไว้ให้ดีนะ!',
+    name: 'ฉันยังไม่รู้ชื่อเธอเลย!'
+  }[mode];
+  vq20El('vq20-tab-login').setAttribute('aria-pressed', String(mode === 'login'));
+  vq20El('vq20-tab-reg').setAttribute('aria-pressed', String(mode === 'reg'));
+}
+
+function vq20NotFound(code) {
+  vq20Mode('login');
+  vq20Msg('vq20-login-msg', 'ไม่พบรหัส ' + code + ' — ดูว่าพิมพ์ถูกไหม ถ้ายังไม่เคยเล่น ให้กด "ผู้เล่นใหม่" ด้านบน');
+}
+function vq20Offline() {
+  vq20Mode('login');
+  vq20Msg('vq20-login-msg', 'ติดต่อระบบไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง');
+}
+function vq20AskName() {
+  vq20Mode('name');
+  vq20El('vq20-name2').value = '';
+  vq20El('vq20-name2').focus();
+}
+function vq20ClearPins() {
+  document.querySelectorAll('.pin-box').forEach(function (b) { b.value = ''; });
+}
+
+function vq20Register() {
+  if (vq20Busy) return;
+  var name = vq20CleanName(vq20El('vq20-name').value), code = vq20CleanCode(vq20El('vq20-code').value);
+  var bad = vq20NameError(name);
+  if (bad) { vq20Msg('vq20-reg-msg', bad); vq20El('vq20-name').focus(); return; }
+  if (code.length < 4) { vq20Msg('vq20-reg-msg', 'ตั้งรหัสให้ครบ 4 ตัว (ภาษาอังกฤษหรือตัวเลข)'); vq20El('vq20-code').focus(); return; }
+  var taken = 'รหัส ' + code + ' มีคนใช้แล้ว ลองรหัสอื่น หรือกด "สุ่มให้"';
+  if (save && save.code === code) {           // รหัสของเซฟที่ค้างในเครื่องนี้ ห้ามทับ
+    vq20Msg('vq20-reg-msg', 'รหัส ' + code + ' ลงทะเบียนในเครื่องนี้แล้ว กด "เคยเล่นแล้ว" เพื่อเข้าเล่น');
+    return;
+  }
+  var btn = vq20El('vq20-reg-go');
+  vq20Busy = true; btn.disabled = true; btn.textContent = 'กำลังลงทะเบียน...';
+  vq20Msg('vq20-reg-msg', '');
+  vq20Check(code).then(function (st) {
+    vq20Busy = false; btn.disabled = false; btn.textContent = 'ลงทะเบียน';
+    if (st === 'taken') { vq20Msg('vq20-reg-msg', taken); vq20El('vq20-code').focus(); return; }
+    if (st !== 'free') { vq20Msg('vq20-reg-msg', 'ติดต่อระบบไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง'); return; }
+    // เครื่องใช้ร่วมกัน: เซฟของคนก่อนที่ยังไม่ทันซิงก์ ส่งขึ้นคลาวด์ก่อนเปลี่ยนคน (เซิร์ฟเวอร์ปฏิเสธเองถ้าเก่ากว่า)
+    if (save && save.code && progressOf(save).seen > 0) cloudSaveNow();
+    save = freshSave();
+    save.code = code;
+    save.name = name;
+    staleWarned = false;
+    dailyInfo = dailyCheck();
+    dqCheck();
+    persist();
+    saveNow();
+    cloudSaveNow();
+    vq20El('vq20-done-name').textContent = name;
+    vq20El('vq20-done-code').textContent = code;
+    vq20El('vq20-name').value = ''; vq20El('vq20-code').value = '';
+    vq20Mode('done');
+  });
+}
+
+function vq20SaveName() {
+  var name = vq20CleanName(vq20El('vq20-name2').value), bad = vq20NameError(name);
+  if (bad) { vq20Msg('vq20-name-msg', bad); return; }
+  save.name = name;
+  persist();
+  saveNow();
+  cloudSaveNow();
+  vq20Enter();
+}
+function vq20Enter() {
+  vq20ClearPins();
+  $('btn-start').click();
+  vq20Mode('login');
+}
+
+function vq20RegisterSetup() {
+  var panel = vq20El('login-panel'), pins = vq20El('pin-container'), go = vq20El('btn-login-submit');
+  if (!panel || !pins || !go || vq20El('vq20-choose')) return;
+  var label = panel.querySelector('p');
+  if (label) { label.classList.add('vq20-in-login'); label.textContent = 'ใส่รหัส 4 ตัวของเธอ'; }
+  pins.classList.add('vq20-in-login');
+  go.classList.add('vq20-in-login');
+  document.querySelectorAll('.pin-box').forEach(function (b, i) {
+    b.setAttribute('aria-label', 'รหัสตัวที่ ' + (i + 1));
+    b.autocomplete = 'off';
+  });
+
+  var box = document.createElement('div');
+  box.id = 'vq20-choose';
+  box.innerHTML =
+    '<button type="button" id="vq20-tab-login"><i>🔑</i><span><b>เคยเล่นแล้ว</b><small>ใส่รหัสเข้าเล่นต่อ</small></span></button>' +
+    '<button type="button" id="vq20-tab-reg"><i>✨</i><span><b>ผู้เล่นใหม่</b><small>ลงทะเบียน ตั้งชื่อตัวละคร</small></span></button>';
+  panel.insertBefore(box, label || pins);
+
+  var lm = document.createElement('div');
+  lm.id = 'vq20-login-msg'; lm.className = 'vq20-msg vq20-in-login'; lm.setAttribute('role', 'alert'); lm.hidden = true;
+  panel.insertBefore(lm, go);
+
+  var reg = document.createElement('div');
+  reg.innerHTML =
+    '<form class="vq20-form vq20-in-reg" id="vq20-reg" autocomplete="off" novalidate>' +
+      '<label for="vq20-name"><b>1</b> ชื่อตัวละคร</label>' +
+      '<input id="vq20-name" type="text" maxlength="16" placeholder="เช่น น้องฟ้า" autocomplete="off">' +
+      '<small>เพื่อนเห็นชื่อนี้ · ตั้งแล้วเปลี่ยนไม่ได้</small>' +
+      '<label for="vq20-code"><b>2</b> ตั้งรหัสเข้าเล่น 4 ตัว</label>' +
+      '<div class="vq20-row"><input id="vq20-code" type="text" maxlength="4" placeholder="เช่น FA25" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
+      '<button type="button" id="vq20-rand">🎲 สุ่มให้</button></div>' +
+      '<small>ภาษาอังกฤษหรือตัวเลข · ใช้เข้าเล่นทุกครั้ง อย่าบอกเพื่อน</small>' +
+      '<div class="vq20-msg" id="vq20-reg-msg" role="alert" hidden></div>' +
+      '<button type="submit" class="btn btn-primary vq20-go" id="vq20-reg-go">ลงทะเบียน</button>' +
+    '</form>' +
+    '<div class="vq20-form vq20-in-done" id="vq20-done">' +
+      '<div class="vq20-hello">ยินดีต้อนรับ <b id="vq20-done-name"></b></div>' +
+      '<div class="vq20-ticket"><span>รหัสเข้าเล่นของเธอ</span><b id="vq20-done-code"></b></div>' +
+      '<small>📝 จดหรือถ่ายรูปไว้ — ครั้งหน้าใช้รหัสนี้เข้าเล่น</small>' +
+      '<button type="button" class="btn btn-primary vq20-go" id="vq20-done-go">จดแล้ว เริ่มเล่นเลย</button>' +
+    '</div>' +
+    '<form class="vq20-form vq20-in-name" id="vq20-namef" autocomplete="off" novalidate>' +
+      '<label for="vq20-name2">ตั้งชื่อตัวละครก่อนเข้าเล่น</label>' +
+      '<input id="vq20-name2" type="text" maxlength="16" placeholder="เช่น น้องฟ้า" autocomplete="off">' +
+      '<small>ถามครั้งเดียว · ตั้งแล้วเปลี่ยนไม่ได้ · ความคืบหน้าเดิมอยู่ครบ</small>' +
+      '<div class="vq20-msg" id="vq20-name-msg" role="alert" hidden></div>' +
+      '<button type="submit" class="btn btn-primary vq20-go">ใช้ชื่อนี้ เข้าเล่น</button>' +
+    '</form>';
+  while (reg.firstChild) panel.insertBefore(reg.firstChild, go.nextSibling && go.nextSibling.nodeType === 1 ? go.nextSibling : vq20El('btn-leaderboard-title'));
+
+  vq20El('vq20-tab-login').addEventListener('click', function () {
+    SFX.ui(); vq20Mode('login');
+    var p = document.querySelector('.pin-box'); if (p && !p.value) p.focus();
+  });
+  vq20El('vq20-tab-reg').addEventListener('click', function () {
+    SFX.ui(); vq20Mode('reg'); vq20El('vq20-name').focus();
+  });
+  vq20El('vq20-code').addEventListener('input', function () { this.value = vq20CleanCode(this.value); });
+  vq20El('vq20-rand').addEventListener('click', function () {
+    var abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = '';   // ตัดตัวที่อ่านสับสน I L O 0 1
+    for (var i = 0; i < 4; i++) s += abc[Math.floor(Math.random() * abc.length)];
+    vq20El('vq20-code').value = s; vq20Msg('vq20-reg-msg', '');
+  });
+  vq20El('vq20-reg').addEventListener('submit', function (e) { e.preventDefault(); SFX.ui(); vq20Register(); });
+  vq20El('vq20-namef').addEventListener('submit', function (e) { e.preventDefault(); SFX.ui(); vq20SaveName(); });
+  vq20El('vq20-done-go').addEventListener('click', vq20Enter);
+
+  var base = renderTitle;
+  renderTitle = function () {                  // กลับมาหน้าแรก (เช่นเริ่มใหม่ทั้งหมด) ต้องตั้งหน้าใหม่ให้ตรงสถานะ
+    base.apply(this, arguments);
+    vq20Mode(save && save.code ? 'login' : 'choose');
+  };
+  vq20Mode(save && save.code ? 'login' : 'choose');
+}
+
 vq17LoginSetup();
 vq17FullscreenSetup();
+vq20RegisterSetup();
 })();
 
 </script>
