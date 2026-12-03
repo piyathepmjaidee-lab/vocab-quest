@@ -10148,7 +10148,7 @@ function v9SyncBattleFashion(){
        ไม่งั้นทุกครั้งที่เริ่มยกใหม่จะทิ้ง geometry/material ค้างไว้ */
     dropDisc(heroDisc); heroDisc = null;
     dropDisc(mobDisc); mobDisc = null;
-    for (var i = 0; i < effects.length; i++) S.scene.remove(effects[i].root);
+    for (var i = 0; i < effects.length; i++) { if (effects[i].dispose) effects[i].dispose(); S.scene.remove(effects[i].root); }
     effects.length = 0;
     // บังคับให้ยกถัดไปจัดวางใหม่เสมอ แม้ขนาดสนามจะเท่าเดิมเป๊ะ
     fitW = 0; fitH = 0; fitOk = false;
@@ -10595,7 +10595,7 @@ function v9SyncBattleFashion(){
       }
     }
   };
-  function elemFx() { return ELEMFX[ELEM[heroCls]] || null; }
+  function elemFx() { return (window.VQSkillFX && window.VQSkillFX.forClass(heroCls)) || ELEMFX[ELEM[heroCls]] || null; }
 
   /* ขยายตัวตอนท่าไม้ตายได้แค่ไหนก่อนหัว/คทา/วงเวทจะทะลุขอบบนสนาม
      ฉายยอดสุดของสไปรต์ (รวมคทาและวงเวทในผืนผ้าใบ) ผ่านกล้องจริง แล้วลดลงทีละนิดจนพ้นขอบ */
@@ -10616,7 +10616,7 @@ function v9SyncBattleFashion(){
   function cast(color, crit) {
     if (!on()) return;
     play('hero', 'cast');
-    add(elemFx() ? elemFx().cast(heroPt(0.04), staffPt()) : TA.fx.cast(color, heroPt(0.04)));
+    add(elemFx() ? elemFx().cast(heroPt(0.04), staffPt(), crit) : TA.fx.cast(color, heroPt(0.04)));
     // ยิงลูกพลังเวทสีทองตรงออกจากปลายคทา ณ จังหวะแทง (attack) พอดีเป๊ะ
     setTimeout(function () {
       if (!on()) return;
@@ -10626,7 +10626,7 @@ function v9SyncBattleFashion(){
   }
   function impact(color, big) {
     if (!on()) return;
-    add(elemFx() ? elemFx().impact(mobPt(), !!big) : TA.fx.impact(color, mobPt(), !!big));
+    add(elemFx() ? elemFx().impact(mobPt(), !!big, heroPt(0.04)) : TA.fx.impact(color, mobPt(), !!big));
     play('mob', 'hit');
   }
   function ult(cls) {
@@ -10637,8 +10637,8 @@ function v9SyncBattleFashion(){
     play('hero', V12Heroes.has(cls) ? 'charge' : 'cast'); // ท่าง้างชาร์จพลังเวท (วงเวทดาราจักรสีทองหมุนวน)
     
     var mp = mobRig ? mobRig.root.position : MOB_AT;
-    var eu = ELEMFX[ELEM[cls]];
-    add(eu ? eu.ult(new T.Vector3(mp.x, 0, mp.z), heroPt(0.04), mobRig ? (mobRig.opt.artHeight || mobRig.opt.height || 1.5) * mobRig.root.scale.x : 2) : TA.ult(cls, new T.Vector3(mp.x, 0, mp.z)));
+    var eu = (window.VQSkillFX && window.VQSkillFX.forClass(cls)) || ELEMFX[ELEM[cls]];
+    add(eu ? eu.ult(new T.Vector3(mp.x, 0, mp.z), heroPt(0.04), mobRig ? (mobRig.opt.artHeight || mobRig.opt.height || 1.5) * mobRig.root.scale.x : 2, staffPt(), heroRig ? (heroRig.opt.artHeight || heroRig.opt.height || 1.5) * heroRig.root.scale.x : 1.6) : TA.ult(cls, new T.Vector3(mp.x, 0, mp.z)));
     setTimeout(function () { if (on()) play('hero', V12Heroes.has(cls) ? 'ultimate' : 'attack'); }, 340); // ปล่อยลำแสงดาราจักรพิฆาต
     setTimeout(function () { if (on()) play('mob', 'hit'); }, 540);
     setTimeout(function () { if (on()) play('hero', 'win'); }, 850);   // หมุนตัวยิ้มฉลองชัย
@@ -10665,6 +10665,12 @@ function v9SyncBattleFashion(){
   return {
     available: function () { return ok && !failed; },
     on: on, start: start, stop: stop, play: play,
+    proc: function (kind, opts) {
+      if (!on() || !window.VQSkillFX || !window.VQSkillFX.proc) return;
+      var mp = mobRig ? mobRig.root.position : MOB_AT;
+      var ctx = Object.assign({ heroFeet: heroPt(0.04), heroCenter: heroPt(0.85), mobAt: new T.Vector3(mp.x, 0, mp.z), mobCenter: mobPt() }, opts || {});
+      add(window.VQSkillFX.proc(kind, ctx));
+    },
     cast: cast, impact: impact, ult: ult, mobAttack: mobAttack, die: die, win: win
   };
 })();
@@ -16212,7 +16218,7 @@ function renderChoices() {
     var gw = [];
     for (var gp = 0; gp < B.order.length; gp++) if (B.order[gp] !== B.answerIdx) gw.push(gp);
     var gb = gw.length ? box.children[gw[Math.floor(Math.random() * gw.length)]] : null;
-    if (gb) { gb.classList.add('faded'); gb.disabled = true; v8BattleLater(function () { if (B) floatText('🗼 แสงนำทาง', 'guard', 'hero'); }, 120); }
+    if (gb) { gb.classList.add('faded'); gb.disabled = true; v8BattleLater(function () { if (B) { floatText('🗼 แสงนำทาง', 'guard', 'hero'); if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('guiding'); } }, 120); }
   }
 }
 
@@ -16709,6 +16715,7 @@ function playHeroUltCutscene(onBeam, onFinish) {
   $('huc-sub').textContent = c.name + ' · ' + (c.id === 'novice' ? 'ลำแสงดาราจักรอักษราสีทองกัมปนาท' : (c.id === 'arcanist' ? 'ฝนอุกกาบาตเพลิงอักษราล้างผลาญ' : (u.desc || 'ปลดปล่อยท่าไม้ตายสูงสุด')));
   
   // Novice มีภาพคัตอินวาดพิเศษ คลาสอื่นใช้ภาพประจำคลาสชุดเดียวกับ HUD
+  if (window.VQSkillFX && window.VQSkillFX.themeCutscene) window.VQSkillFX.themeCutscene(cut, c);
   var art = $('huc-art');
   if (art) {
     if (V12Heroes.has(c.id)) {
@@ -17215,8 +17222,8 @@ function resolveAnswer(ok, timeout) {
 
 function onCorrect() {
   B.correct++;
-  if (sk('hexcurse') && B.curse < 3) { B.curse++; var vqCs = B.curse; v8BattleLater(function () { if (B) floatText('🪶 คำสาป ×' + vqCs, 'guard', 'enemy'); }, 520); }
-  if (sk('endless') && ++B.endlessN >= 5 - sk('endless')) { B.endlessN = 0; if (B.shield < shieldCap()) { B.shield++; renderShield(); v8BattleLater(function () { if (B) floatText('🏰 +โล่', 'guard', 'hero'); }, 300); } }
+  if (sk('hexcurse') && B.curse < 3) { B.curse++; var vqCs = B.curse; v8BattleLater(function () { if (B) { floatText('🪶 คำสาป ×' + vqCs, 'guard', 'enemy'); if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('hexcurse'); } }, 520); }
+  if (sk('endless') && ++B.endlessN >= 5 - sk('endless')) { B.endlessN = 0; if (B.shield < shieldCap()) { B.shield++; renderShield(); v8BattleLater(function () { if (B) { floatText('🏰 +โล่', 'guard', 'hero'); if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('endless'); } }, 300); } }
   B.combo++;
   if (B.combo > B.maxCombo) B.maxCombo = B.combo;
   if (B.combo > save.tot.bestCombo) save.tot.bestCombo = B.combo;
@@ -17494,6 +17501,7 @@ function playUltimate(dmg) {
   $('uc-name').textContent = cls.ult.name;
   $('uc-class').textContent = cls.name;
   $('uc-art').innerHTML = V12Heroes.has(cls.id) ? V12Heroes.art(cls.id, 5) : heroArt(cls.id, true);
+  if (window.VQSkillFX && window.VQSkillFX.themeCutscene) window.VQSkillFX.themeCutscene(cut, cls);
   cut.hidden = false;
   cut.classList.remove('play');
   void cut.offsetWidth;
@@ -17680,7 +17688,7 @@ function monsterStrike(kind) {
       var gh = Math.min(maxHp() - save.hp, Math.round(maxHp() * 0.04 * sk('grace')));
       if (gh > 0) save.hp += gh;
       B.ult = Math.min(100, B.ult + 10); $('ult-fill').style.width = B.ult + '%';
-      v8BattleLater(function () { if (!B) return; if (gh > 0) floatText('✨ +' + gh, 'heal', 'hero'); renderHeroHp(); }, 320);
+      v8BattleLater(function () { if (!B) return; if (gh > 0) floatText('✨ +' + gh, 'heal', 'hero'); renderHeroHp(); if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('grace'); }, 320);
     }
     if (B.charging) setCharging(false);
     v8BattleLater(function () { floatText('✍️ ทวนไว้ทัน', 'guard', 'hero'); }, 150);
@@ -17759,7 +17767,7 @@ function monsterStrike(kind) {
     B.usedRebirth = true;
     save.hp = Math.round(maxHp() * (0.15 + 0.15 * sk('rebirth')));
     if (sk('burn')) igniteBurn(Math.round(atk() * 2), 560);
-    v8BattleLater(function () { if (!B) return; floatText('🐦‍🔥 ฟีนิกซ์คืนชีพ!', 'heal', 'hero'); renderHeroHp(); SFX.ready(); }, 420);
+    v8BattleLater(function () { if (!B) return; floatText('🐦‍🔥 ฟีนิกซ์คืนชีพ!', 'heal', 'hero'); renderHeroHp(); SFX.ready(); if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('rebirth'); }, 420);
   }
   if (charged) setCharging(false);
 
@@ -17784,7 +17792,7 @@ function monsterStrike(kind) {
   if (sk('mirrorall') && !B.over) {
     var mir = Math.max(1, Math.round(dmg * 0.2 * sk('mirrorall')));
     B.monster.hp -= mir;
-    v8BattleLater(function () { if (!B) return; floatText('🪞 ' + mir, 'crit', 'enemy'); setBar($('enemy-hp'), Math.max(0, B.monster.hp) / B.monster.maxHp); }, 380);
+    v8BattleLater(function () { if (!B) return; floatText('🪞 ' + mir, 'crit', 'enemy'); setBar($('enemy-hp'), Math.max(0, B.monster.hp) / B.monster.maxHp); if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('mirrorall'); }, 380);
     if (B.monster.hp <= 0) {
       B.over = true;
       v8BattleLater(function () { if (B) $('enemy-sprite').classList.add('dead'); }, 700);
@@ -17942,6 +17950,7 @@ function fxCast(kind) {
   fxSpawn('fx-ring', from.x, from.y, {
     '--fx-color': color, '--fx-size': (big ? 92 : 72) + 'px', '--fx-dur': '.45s'
   }, 520);
+  if (window.VQSkillFX && window.VQSkillFX.fx2d) window.VQSkillFX.fx2d(save.cls, 'cast', fxSpawn, fxSparks, from, to);
   fxHaze(from.x, from.y + 12, big ? 4 : 3, color, big ? 40 : 30, 18);
   if (big) {
     fxSpawn('fx-ring', from.x, from.y, {
@@ -18053,6 +18062,7 @@ function fxImpact(kind) {
     }, 560);
     fxSparks(to.x, to.y, big ? 12 : 7, color, big ? 62 : 42);
   }
+  if (window.VQSkillFX && window.VQSkillFX.fx2d) window.VQSkillFX.fx2d(save.cls, 'impact', fxSpawn, fxSparks, null, to);
 }
 
 /* มอนสเตอร์ยิงพลังใส่ผู้เล่น — ทิศทางกลับกันกับ fxCast */
@@ -18227,6 +18237,7 @@ function fxUltBulwark(from, to, f, ang, len) {
 
 // 🔥 ไฟลามทุ่ง: สะเก็ดไฟลอยขึ้นจากตัวมอนสเตอร์ · ครั้งแรกมีวงไฟเบิ้ลให้รู้ว่า "ติดไฟแล้ว"
 function fxBurn(ignite) {
+  if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('burn', { ignite: !!ignite });
   var to = arenaPoint($('enemy-sprite'));
   var n = ignite ? 12 : 7;
   for (var i = 0; i < n; i++) {
@@ -18246,6 +18257,7 @@ function fxBurn(ignite) {
 
 // 🎼 ท่อนซ้ำอมตะ: ป้าย ENCORE กวาดผ่านจอ + วงโน้ตจากตัวผู้เล่น
 function fxEncore() {
+  if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('encore');
   var el = document.createElement('div');
   el.className = 'encore-banner';
   el.innerHTML = '<b>ENCORE!</b><span>ท่อนซ้ำอมตะ</span>';
@@ -18261,6 +18273,7 @@ function fxEncore() {
 
 // 🪞 กำแพงสะท้อน: โล่หกเหลี่ยมสว่างขึ้นแล้วยิงคลื่นข้ามสนามไปหามอนสเตอร์
 function fxRiposte(amount) {
+  if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('riposte');
   var from = arenaPoint($('hero-sprite')), to = arenaPoint($('enemy-sprite'));
   fxSpawn('fx-hex', from.x, from.y, { '--fx-color': '#8fd6ff', '--fx-size': '132px', '--fx-dur': '.5s' }, 600);
   fxSpawn('fx-shockwave', from.x, from.y, {
@@ -18281,6 +18294,7 @@ function fxRiposte(amount) {
 
 // 🕯️ โอกาสไถ่โทษ: โดมแสงอุ่นคลุมตัวผู้เล่น + แสงลอยขึ้น + การ์ดคำถามเรืองแสง
 function fxRedeem() {
+  if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('redeem');
   var from = arenaPoint($('hero-sprite'));
   fxSpawn('fx-dome', from.x, from.y, { '--fx-color': '#ffd08a', '--fx-size': '150px', '--fx-dur': '.95s' }, 1050);
   for (var i = 0; i < 8; i++) {
@@ -22843,6 +22857,7 @@ vq17FullscreenSetup();
 
 </script>
 <script src="voice.45e366e0c6f4.js"></script>
+<script src="skillfx.2ae2e849475e.js"></script>
 <script src="aura.de46c630b7a8.js"></script>
 </body>
 </html>
