@@ -4851,7 +4851,7 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-ruler em { display: block; font-size: 12px; margin-top: 4px; }
 .vq21-cityrow { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px;
   border: 1px solid var(--line); margin-bottom: 6px; }
-.vq21-cityrow.locked { opacity: .55; }
+.vq21-cityrow.locked { opacity: .85; }
 .vq21-cityrow.here { border-color: rgba(255, 207, 92, .6); }
 .vq21-ci { font-size: 24px; flex: none; }
 .vq21-cn { flex: 1; min-width: 0; }
@@ -4913,7 +4913,7 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-mapr { margin-bottom: 14px; }
 .vq21-mapr > b { display: block; font-size: 13px; margin-bottom: 6px; color: var(--gold); }
 .vq21-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-@media (max-width: 420px) { .vq21-grid { grid-template-columns: repeat(4, 1fr); } }
+
 .vq21-tile { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; border-radius: 12px; cursor: pointer;
   border: 1px solid var(--line); background: rgba(127, 127, 127, .06); color: inherit; font: inherit; min-width: 0; }
 .vq21-tile span { font-size: 22px; }
@@ -4949,6 +4949,36 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-trow small { font-size: 11px; color: var(--muted); }
 .vq21-trow .vq21-bar { height: 8px; }
 .vq21-trow.on .vq21-bar i { background: var(--gold); }
+
+/* Shared transparent art, one cell per icon. */
+.vq21-art {
+  display: inline-block; width: 1.45em; height: 1.45em; vertical-align: -.34em;
+  background: url("img/2e4de2a4b2e42aba.webp") no-repeat; background-size: 800% 800%;
+  flex: none; pointer-events: none;
+}
+.vq21-art-coin { width: 1.22em; height: 1.22em; vertical-align: -.25em; }
+.vq21-ci .vq21-art, .vq21-hi .vq21-art, .vq21-bh .vq21-art, .vq21-ruler .vq21-art,
+.vq21-trow .vq21-art, .vq21-tile > span .vq21-art {
+  display: block; width: var(--city-size, 48px); height: var(--city-size, 48px);
+  filter: drop-shadow(0 2px 2px #12132d55);
+}
+.vq21-hi { --city-size: clamp(70px, 21vw, 106px); }
+.vq21-ci { --city-size: clamp(40px, 12vw, 62px); }
+.vq21-ruler { --city-size: 62px; }
+.vq21-bh { --city-size: clamp(32px, 9vw, 52px); }
+.vq21-tile { --city-size: clamp(42px, 13vw, 76px); }
+.vq21-tile > small .vq21-art { width: 1.25em; height: 1.25em; vertical-align: -.25em; }
+.vq21-top .vq21-art, .chip-vq21 .vq21-art, .vq21-tabs .vq21-art { width: 1.8em; height: 1.8em; vertical-align: -.48em; }
+.vq21-mapr > b .vq21-art { width: 32px; height: 32px; vertical-align: middle; }
+@media (max-width: 420px) {
+  .vq21-body { padding: 10px; }
+  .vq21-cityrow { gap: 6px; padding: 8px 5px; }
+  .vq21-bld { padding: 7px; min-width: 0; }
+  .vq21-bh { gap: 3px; }
+  .vq21-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vq21-tile { --city-size: 60px; }
+}
+
 
 </style>
 </head>
@@ -18739,7 +18769,7 @@ function bind() {
     status.hidden = true; body.hidden = false;
     $('hof-avatar').innerHTML = look ? look.avatar : hallBasicAvatar();
     if (look) $('hof-name').innerHTML = look.name;
-    else $('hof-name').textContent = (window.VQCity && VQCity.rankName ? VQCity.rankName(row.cls) : '') + (row.name || 'นักเรียนลึกลับ');
+    else if (window.VQCity) VQCity.paintRank($('hof-name'), row.cls, row.name || 'นักเรียนลึกลับ'); else $('hof-name').textContent = row.name || 'นักเรียนลึกลับ';
     $('hof-title').textContent = look && look.title ? look.title : '🏆 นักปราชญ์ประจำสัปดาห์';
 
     var lv = look ? look.lv : entry.lv;
@@ -18821,7 +18851,7 @@ function bind() {
             mid.style.cssText = 'flex:1;margin-left:8px;min-width:0;';
             var nameEl = document.createElement('div');
             nameEl.style.cssText = 'font-weight:900;font-size:15px;color:#526378;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
-            nameEl.textContent = (window.VQCity && VQCity.rankName ? VQCity.rankName(r.cls) : '') + (r.name || 'นักเรียนลึกลับ');
+            if (window.VQCity) VQCity.paintRank(nameEl, r.cls, r.name || 'นักเรียนลึกลับ'); else nameEl.textContent = r.name || 'นักเรียนลึกลับ';
 
             var score = document.createElement('div');
             score.style.cssText = 'font-size:12px;color:#6a59b8;font-weight:900;margin-top:2px;';
@@ -22332,45 +22362,45 @@ vq18ReplaySetup();
    ลำดับเมือง = ลำดับบท (0-19) ห้ามเรียงใหม่ เพราะ save.city.home / own อ้างด้วยเลขนี้ */
 
 var VQ21_RULERS = [
-  { name: 'สมเด็จพระราชินีเซเลสทีน', title: 'ผู้เฝ้าดาวหัวใจ', realm: 'แอสเทรีย', icon: '👑',
+  { name: 'สมเด็จพระราชินีเซเลสทีน', title: 'ผู้เฝ้าดาวหัวใจ', realm: 'แอสเทรีย', icon: 'queen',
     line: 'ทองที่เจ้านำมาถวาย คือคำสัญญาว่าจะปกป้องเมืองของข้า' },
-  { name: 'ท่านผู้จดจำ อาร์ไคฟ์', title: 'ผู้เฝ้าหอเก็บคำ', realm: 'แอสเทรียใต้เมฆ', icon: '📜',
+  { name: 'ท่านผู้จดจำ อาร์ไคฟ์', title: 'ผู้เฝ้าหอเก็บคำ', realm: 'แอสเทรียใต้เมฆ', icon: 'sage',
     line: 'ดินแดนที่ถูกลืมต้องการเจ้าเมืองที่ไม่ลืมหน้าที่' }
 ];
 
 /* buff: [รหัส, ค่า] — ระบบที่ใช้ค่าอ่านผ่าน vq21Buff(รหัส) · มีผลในระบบเมืองเท่านั้น ไม่แตะสนามรบแคมเปญ */
 var VQ21_CITIES = [
-  { icon: '🌾', name: 'ทุ่งหญ้าเริ่มต้น', buff: ['recruit', 0.25], text: 'ค่าเกณฑ์ทหาร −25%' },
-  { icon: '🌲', name: 'ป่าลึกลับ', buff: ['upkeep', 0.20], text: 'ค่าเลี้ยงดูรายวัน −20%' },
-  { icon: '💎', name: 'ถ้ำมืดมิด', buff: ['vault', 0.20], text: 'คลังกันทองถูกปล้นเพิ่ม +20%' },
-  { icon: '🏜️', name: 'ทะเลทรายเพลิง', buff: ['march', 0.30], text: 'ทัพเดินทางเร็วขึ้น 30%' },
-  { icon: '🪷', name: 'หนองน้ำพิษ', buff: ['train', 0.25], text: 'การฝึกได้ฝีมือเพิ่ม +25%' },
-  { icon: '🌋', name: 'ภูเขาไฟคำราม', buff: ['assault', 0.15], text: 'พลังตอนยกทัพไปยึด +15%' },
-  { icon: '🧊', name: 'ปราสาทน้ำแข็ง', buff: ['morale', 0.5], text: 'ขวัญลดช้าลงครึ่งหนึ่งเมื่อขาดเลี้ยง' },
-  { icon: '🏛️', name: 'วิหารร้าง', buff: ['warn', 12], text: 'ข่าวทัพศัตรูมาถึงเร็วขึ้น 12 ชั่วโมง' },
-  { icon: '🐋', name: 'นครใต้สมุทร', buff: ['tribute', 0.20], text: 'ส่วยจากเมืองที่ยึดได้ +20%' },
-  { icon: '🗼', name: 'หอคอยปราชญ์', buff: ['defquiz', 1.5], text: 'ป้องกันเองตอนออนไลน์ โบนัสต่อข้อ ×1.5' },
-  { icon: '📄', name: 'ไวท์เวล · ทุ่งหญ้ากระดาษ', buff: ['repair', 0.40], text: 'ค่าซ่อมสิ่งก่อสร้าง −40%' },
-  { icon: '🍃', name: 'ไซเลนซ์วูด · ป่าไร้เสียง', buff: ['desert', 0.5], text: 'ทหารหนีทัพลดลงครึ่งหนึ่ง' },
-  { icon: '🪞', name: 'มิเรอร์ฮอลโลว์ · ถ้ำกระจกกลับด้าน', buff: ['mirror', 0.20], text: 'ป้องกันชนะ ศัตรูเสียหายเพิ่ม 20% และได้ทองจากทัพที่แตก' },
-  { icon: '⏳', name: 'อาวร์กลาส · ทะเลทรายนาฬิกาทราย', buff: ['drills', 4], text: 'ฝึกได้วันละ 4 รอบ (ปกติ 3)' },
-  { icon: '🫧', name: 'เฟดมาร์ช · บึงความฝันที่เลือน', buff: ['rally', 2], text: 'ขวัญฟื้น ×2 เมื่อเลี้ยงดู' },
-  { icon: '🪨', name: 'โคลด์ฟอร์จ · ภูเขาไฟที่ลืมร้อน', buff: ['sturdy', 0.30], text: 'สิ่งก่อสร้างเสียหายน้อยลง 30%' },
-  { icon: '💧', name: 'ทอว์คราวน์ · ธารน้ำแข็งน้ำตา', buff: ['cap', 0.25], text: 'เพดานจำนวนทหาร +25%' },
-  { icon: '🏮', name: 'สลีปเลส · นครที่ไม่ยอมหลับ', buff: ['vigil', 1.10], text: 'ศึกที่ระบบตัดสินเองตอนออฟไลน์ ใช้พลัง 110%' },
-  { icon: '🌊', name: 'สติลซี · ทะเลที่ลืมคลื่น', buff: ['tribute', 0.35], text: 'ส่วยจากเมืองที่ยึดได้ +35%' },
-  { icon: '📚', name: 'อันเดอร์คลาวด์ · หอเก็บคำใต้เมฆ', buff: ['skillcap', 120], text: 'เพดานฝีมือทหาร 120 (ปกติ 100)' }
+  { icon: 'meadow', name: 'ทุ่งหญ้าเริ่มต้น', buff: ['recruit', 0.25], text: 'ค่าเกณฑ์ทหาร −25%' },
+  { icon: 'forest', name: 'ป่าลึกลับ', buff: ['upkeep', 0.20], text: 'ค่าเลี้ยงดูรายวัน −20%' },
+  { icon: 'cave', name: 'ถ้ำมืดมิด', buff: ['vault', 0.20], text: 'คลังกันทองถูกปล้นเพิ่ม +20%' },
+  { icon: 'dunes', name: 'ทะเลทรายเพลิง', buff: ['march', 0.30], text: 'ทัพเดินทางเร็วขึ้น 30%' },
+  { icon: 'lotus', name: 'หนองน้ำพิษ', buff: ['train', 0.25], text: 'การฝึกได้ฝีมือเพิ่ม +25%' },
+  { icon: 'volcano', name: 'ภูเขาไฟคำราม', buff: ['assault', 0.15], text: 'พลังตอนยกทัพไปยึด +15%' },
+  { icon: 'ice', name: 'ปราสาทน้ำแข็ง', buff: ['morale', 0.5], text: 'ขวัญลดช้าลงครึ่งหนึ่งเมื่อขาดเลี้ยง' },
+  { icon: 'temple', name: 'วิหารร้าง', buff: ['warn', 12], text: 'ข่าวทัพศัตรูมาถึงเร็วขึ้น 12 ชั่วโมง' },
+  { icon: 'coral', name: 'นครใต้สมุทร', buff: ['tribute', 0.20], text: 'ส่วยจากเมืองที่ยึดได้ +20%' },
+  { icon: 'tower', name: 'หอคอยปราชญ์', buff: ['defquiz', 1.5], text: 'ป้องกันเองตอนออนไลน์ โบนัสต่อข้อ ×1.5' },
+  { icon: 'paper', name: 'ไวท์เวล · ทุ่งหญ้ากระดาษ', buff: ['repair', 0.40], text: 'ค่าซ่อมสิ่งก่อสร้าง −40%' },
+  { icon: 'moon', name: 'ไซเลนซ์วูด · ป่าไร้เสียง', buff: ['desert', 0.5], text: 'ทหารหนีทัพลดลงครึ่งหนึ่ง' },
+  { icon: 'mirror', name: 'มิเรอร์ฮอลโลว์ · ถ้ำกระจกกลับด้าน', buff: ['mirror', 0.20], text: 'ป้องกันชนะ ศัตรูเสียหายเพิ่ม 20% และได้ทองจากทัพที่แตก' },
+  { icon: 'sands', name: 'อาวร์กลาส · ทะเลทรายนาฬิกาทราย', buff: ['drills', 4], text: 'ฝึกได้วันละ 4 รอบ (ปกติ 3)' },
+  { icon: 'dream', name: 'เฟดมาร์ช · บึงความฝันที่เลือน', buff: ['rally', 2], text: 'ขวัญฟื้น ×2 เมื่อเลี้ยงดู' },
+  { icon: 'forge', name: 'โคลด์ฟอร์จ · ภูเขาไฟที่ลืมร้อน', buff: ['sturdy', 0.30], text: 'สิ่งก่อสร้างเสียหายน้อยลง 30%' },
+  { icon: 'glacier', name: 'ทอว์คราวน์ · ธารน้ำแข็งน้ำตา', buff: ['cap', 0.25], text: 'เพดานจำนวนทหาร +25%' },
+  { icon: 'lantern', name: 'สลีปเลส · นครที่ไม่ยอมหลับ', buff: ['vigil', 1.10], text: 'ศึกที่ระบบตัดสินเองตอนออฟไลน์ ใช้พลัง 110%' },
+  { icon: 'wave', name: 'สติลซี · ทะเลที่ลืมคลื่น', buff: ['tribute', 0.35], text: 'ส่วยจากเมืองที่ยึดได้ +35%' },
+  { icon: 'archive', name: 'อันเดอร์คลาวด์ · หอเก็บคำใต้เมฆ', buff: ['skillcap', 120], text: 'เพดานฝีมือทหาร 120 (ปกติ 100)' }
 ];
 
 /* สิ่งก่อสร้างในเมืองตั้งต้น · eff[ระดับ-1] · cost[ระดับปัจจุบัน] = ราคาอัปไประดับถัดไป */
 var VQ21_BUILDINGS = [
-  { id: 'wall', icon: '🧱', name: 'กำแพง', eff: [1.2, 1.4, 1.6], cost: [1500, 4000],
+  { id: 'wall', icon: 'wall', name: 'กำแพง', eff: [1.2, 1.4, 1.6], cost: [1500, 4000],
     text: function (v) { return 'ป้องกัน ×' + v; } },
-  { id: 'camp', icon: '⛺', name: 'ค่ายทหาร', eff: [1, 1.5, 2], cost: [1500, 4000],
+  { id: 'camp', icon: 'camp', name: 'ค่ายทหาร', eff: [1, 1.5, 2], cost: [1500, 4000],
     text: function (v) { return 'เพดานทหาร ×' + v; } },
-  { id: 'vault', icon: '🏦', name: 'คลัง', eff: [0.20, 0.35, 0.50], cost: [1200, 3000],
+  { id: 'vault', icon: 'vault', name: 'คลัง', eff: [0.20, 0.35, 0.50], cost: [1200, 3000],
     text: function (v) { return 'กันทองถูกปล้น ' + Math.round(v * 100) + '%'; } },
-  { id: 'market', icon: '🏪', name: 'ตลาด', eff: [1, 1.5, 2], cost: [1200, 3000],
+  { id: 'market', icon: 'market', name: 'ตลาด', eff: [1, 1.5, 2], cost: [1200, 3000],
     text: function (v) { return 'ภาษีรายวัน ×' + v; } }
 ];
 
@@ -23091,8 +23121,35 @@ function vq21RankName(cls) {
   return m ? (m[1].length > 1 ? '👑👑 ' : '👑 ') : '';
 }
 
+// 8 × 8 sprite sheet, in row order. Keep save data and rank tags as plain text.
+var VQ21_ART = 'meadow forest cave dunes lotus volcano ice temple coral tower paper moon mirror sands dream forge glacier lantern wave archive wall camp vault market castle lock coin buff fire repair upgrade scroll compass shield skull surrender flag blast crown heart warning time battle map tribute fog march mystery return troops target food book helmet check sound offline queen sage star gem'.split(' ');
+function vq21Icon(key) {
+  var n = VQ21_ART.indexOf(key);
+  if (n < 0) return '';
+  return '<i class="vq21-art vq21-art-' + key + '" aria-hidden="true" style="background-position:' +
+    (n % 8 * 100 / 7) + '% ' + (Math.floor(n / 8) * 100 / 7) + '%"></i>';
+}
+function vq21Art(html) {
+  return html.replace(/\[\[([a-z]+)\]\]/g, function (token, key) { return vq21Icon(key) || token; });
+}
+// Old news entries have a leading pictograph. Escape the saved message before adding art.
+function vq21News(msg) {
+  var legacy = {"🔥":"fire","📜":"scroll","🛡":"shield","💀":"skull","🏳":"surrender","🚩":"flag","💥":"blast","👑":"crown","💔":"heart","⚠":"warning","🌫":"fog"};
+  return esc(msg).replace(/^([🛡🚩💥📜🌫🔥💀🏳👑💔⚠])\uFE0F?/u, function (_, ch) { return vq21Icon(legacy[ch]); });
+}
+function vq21Toast(msg) {
+  toast(msg);
+  var el = $('toast');
+  if (el) el.innerHTML = vq21Art(esc(msg));
+}
+function vq21PaintRank(el, cls, name) {
+  el.textContent = name;
+  var tag = vq21RankName(cls);
+  if (tag) el.insertAdjacentHTML('afterbegin', vq21Icon('crown').repeat(Array.from(tag.trim()).length) + ' ');
+}
+
 /* ══════════ V21 ระบบเจ้าเมือง · หน้าจอ ══════════
-   ปุ่ม "🏰 เมือง" บนหัวแผนที่ → หน้าต่างซ้อน #vq21-city
+   ปุ่ม "[[castle]] เมือง" บนหัวแผนที่ → หน้าต่างซ้อน #vq21-city
    ยังไม่เป็นเจ้าเมือง = รายชื่อ 20 เมืองให้ถวายทอง · เป็นแล้ว = หน้าเมืองตั้งต้น (บัฟ ภาษี สิ่งก่อสร้าง ย้ายเมือง)
    ปุ่มที่จ่ายทองก้อนใหญ่ (ถวาย / ย้ายเมือง) ต้องแตะสองครั้ง กันนิ้วพลาดบนมือถือ */
 
@@ -23147,20 +23204,20 @@ function vq21CityCard(ch, mode) {
   var c = vq21Box(), city = VQ21_CITIES[ch], open = vq21Cleared(ch), price = vq21OfferPrice(ch);
   var key = 'offer:' + ch, armed = vq21Arm === key, here = c.home === ch, btn;
   if (here) btn = '<span class="vq21-tag">เมืองของเจ้า</span>';
-  else if (!open) btn = '<span class="vq21-lock">🔒 ผ่านบอสบทที่ ' + (ch + 1) + ' ก่อน</span>';
+  else if (!open) btn = '<span class="vq21-lock">[[lock]] ผ่านบอสบทที่ ' + (ch + 1) + ' ก่อน</span>';
   else btn = '<button class="btn vq21-buy' + (armed ? ' armed' : '') + '" data-act="offer" data-i="' + ch + '"' +
     ((save.gold || 0) < price ? ' disabled' : '') + '>' +
-    (armed ? 'แตะอีกครั้งเพื่อยืนยัน' : (mode === 'move' ? 'ย้ายมา' : 'ถวาย') + ' 🪙 ' + vq21Fmt(price)) + '</button>';
+    (armed ? 'แตะอีกครั้งเพื่อยืนยัน' : (mode === 'move' ? 'ย้ายมา' : 'ถวาย') + ' [[coin]] ' + vq21Fmt(price)) + '</button>';
   return '<div class="vq21-cityrow' + (open ? '' : ' locked') + (here ? ' here' : '') + '">' +
-    '<span class="vq21-ci">' + city.icon + '</span>' +
-    '<div class="vq21-cn"><b>บทที่ ' + (ch + 1) + ' · ' + city.name + '</b><small>✨ ' + city.text + '</small></div>' +
+    '<span class="vq21-ci">' + vq21Icon(city.icon) + '</span>' +
+    '<div class="vq21-cn"><b>บทที่ ' + (ch + 1) + ' · ' + city.name + '</b><small>[[buff]] ' + city.text + '</small></div>' +
     btn + '</div>';
 }
 
 function vq21Picker(mode) {
   var c = vq21Box(), html = '';
   if (c.fell && mode !== 'move') {
-    html += '<div class="vq21-warn">🔥 เมืองของเจ้าแตกแล้ว — การรับแต่งตั้งใหม่ต้องถวายทอง <b>' +
+    html += '<div class="vq21-warn">[[fire]] เมืองของเจ้าแตกแล้ว — การรับแต่งตั้งใหม่ต้องถวายทอง <b>' +
       VQ21.REAPPOINT_MUL + ' เท่า</b></div>';
   }
   if (mode === 'move') {
@@ -23169,7 +23226,7 @@ function vq21Picker(mode) {
   }
   [0, 1].forEach(function (k) {
     var r = VQ21_RULERS[k];
-    html += '<div class="vq21-realm"><div class="vq21-ruler"><span>' + r.icon + '</span><div><b>อาณาจักร' + r.realm + '</b>' +
+    html += '<div class="vq21-realm"><div class="vq21-ruler"><span>' + vq21Icon(r.icon) + '</span><div><b>อาณาจักร' + r.realm + '</b>' +
       '<small>' + r.name + ' · ' + r.title + '</small><em>“' + r.line + '”</em></div></div>';
     for (var ch = k * 10; ch < k * 10 + 10; ch++) html += vq21CityCard(ch, mode);
     html += '</div>';
@@ -23181,33 +23238,33 @@ function vq21CityView() {
   var c = vq21Box(), city = VQ21_CITIES[c.home], r = vq21RulerOf(c.home), due = vq21TaxDue(), html = vq21Tabs();
   html += vq21RaidCard();
   if (vq21Tab === 'map') return html + vq21MapView();
-  html += '<div class="vq21-home"><span class="vq21-hi">' + city.icon + '</span><div><b>' + city.name + '</b>' +
+  html += '<div class="vq21-home"><span class="vq21-hi">' + vq21Icon(city.icon) + '</span><div><b>' + city.name + '</b>' +
     '<small>บทที่ ' + (c.home + 1) + ' · ใต้การปกครองของ' + r.name + '</small>' +
-    '<span class="vq21-buff">✨ บัฟประจำเมือง: ' + city.text + '</span></div></div>';
-  html += '<div class="vq21-tax"><div><b>🏪 ภาษีรายวัน</b><small>' + vq21Fmt(vq21TaxPerDay()) +
+    '<span class="vq21-buff">[[buff]] บัฟประจำเมือง: ' + city.text + '</span></div></div>';
+  html += '<div class="vq21-tax"><div><b>[[market]] ภาษีรายวัน</b><small>' + vq21Fmt(vq21TaxPerDay()) +
     ' ทอง/วัน · เก็บค้างได้ ' + VQ21.TAX_DAYS + ' วัน</small></div>' +
-    (due ? '<button class="btn btn-primary" data-act="tax">เก็บ 🪙 ' + vq21Fmt(due) + '</button>'
+    (due ? '<button class="btn btn-primary" data-act="tax">เก็บ [[coin]] ' + vq21Fmt(due) + '</button>'
          : '<span class="vq21-tag">เก็บแล้ว</span>') + '</div>';
   html += vq21ThroneView();
   html += vq21TroopView();
   html += '<h3 class="vq21-h">สิ่งก่อสร้าง</h3><div class="vq21-blds">';
   VQ21_BUILDINGS.forEach(function (d, i) {
     var b = c.b[i], up = vq21UpgradeCost(i), rep = vq21RepairCost(i), work = vq21Work(i);
-    html += '<div class="vq21-bld"><div class="vq21-bh"><span>' + d.icon + '</span><b>' + d.name + '</b><em>Lv ' + b[0] + '</em></div>' +
+    html += '<div class="vq21-bld"><div class="vq21-bh"><span>' + vq21Icon(d.icon) + '</span><b>' + d.name + '</b><em>Lv ' + b[0] + '</em></div>' +
       '<div class="vq21-bar' + (b[1] < 50 ? ' low' : '') + '"><i style="width:' + b[1] + '%"></i><span>' + b[1] + '%</span></div>' +
       '<small>' + d.text(d.eff[b[0] - 1]) + (work < 1 ? (work ? ' · ทำงานครึ่งเดียว' : ' · พังจนใช้ไม่ได้') : '') + '</small>';
-    if (rep) html += '<button class="btn vq21-sm" data-act="repair" data-i="' + i + '"' + ((save.gold || 0) < rep ? ' disabled' : '') + '>🔧 ซ่อม 🪙 ' + vq21Fmt(rep) + '</button>';
-    else if (up) html += '<button class="btn vq21-sm" data-act="upgrade" data-i="' + i + '"' + ((save.gold || 0) < up ? ' disabled' : '') + '>⬆️ Lv ' + (b[0] + 1) + ' · ' + d.text(d.eff[b[0]]) + ' 🪙 ' + vq21Fmt(up) + '</button>';
+    if (rep) html += '<button class="btn vq21-sm" data-act="repair" data-i="' + i + '"' + ((save.gold || 0) < rep ? ' disabled' : '') + '>[[repair]] ซ่อม [[coin]] ' + vq21Fmt(rep) + '</button>';
+    else if (up) html += '<button class="btn vq21-sm" data-act="upgrade" data-i="' + i + '"' + ((save.gold || 0) < up ? ' disabled' : '') + '>[[upgrade]] Lv ' + (b[0] + 1) + ' · ' + d.text(d.eff[b[0]]) + ' [[coin]] ' + vq21Fmt(up) + '</button>';
     else html += '<span class="vq21-tag">ระดับสูงสุด</span>';
     html += '</div>';
   });
   html += '</div>';
   if (c.log.length) {
-    html += '<h3 class="vq21-h">📜 ข่าวในเมือง</h3><div class="vq21-log">' + c.log.map(function (l) {
-      return '<div><small>' + vq21DayName(l[0]) + '</small>' + esc(l[1]) + '</div>';
+    html += '<h3 class="vq21-h">[[scroll]] ข่าวในเมือง</h3><div class="vq21-log">' + c.log.map(function (l) {
+      return '<div><small>' + vq21DayName(l[0]) + '</small>' + vq21News(l[1]) + '</div>';
     }).join('') + '</div>';
   }
-  html += '<button class="btn vq21-move" data-act="pick">' + (vq21Picking ? '✕ ยกเลิกการย้ายเมือง' : '🧭 ย้ายเมืองตั้งต้น') + '</button>';
+  html += '<button class="btn vq21-move" data-act="pick">' + (vq21Picking ? '✕ ยกเลิกการย้ายเมือง' : '[[compass]] ย้ายเมืองตั้งต้น') + '</button>';
   if (vq21Picking) html += vq21Picker('move');
   return html;
 }
@@ -23226,29 +23283,29 @@ function vq21Bar(label, val, max, low) {
 function vq21RaidToast(o) {
   if (!o || o.none) return;
   var name = VQ21_CITIES[o.ch].name;
-  if (o.win) { SFX.win(); toast('🛡️ ป้องกัน' + name + 'สำเร็จ!' + (o.gold ? ' +' + vq21Fmt(o.gold) + ' ทอง' : '')); }
-  else if (o.fell) { SFX.lose(); toast('💀 เมืองหลักแตกแล้ว! ต้องถวายทองเพื่อรับแต่งตั้งใหม่'); }
-  else { SFX.lose(); toast(o.home ? '🔥 ' + name + 'แพ้ศึก! ถูกปล้น ' + vq21Fmt(-o.gold) + ' ทอง' : '🏳️ เสีย' + name + 'ให้ศัตรู'); }
+  if (o.win) { SFX.win(); vq21Toast('[[shield]] ป้องกัน' + name + 'สำเร็จ!' + (o.gold ? ' +' + vq21Fmt(o.gold) + ' ทอง' : '')); }
+  else if (o.fell) { SFX.lose(); vq21Toast('[[skull]] เมืองหลักแตกแล้ว! ต้องถวายทองเพื่อรับแต่งตั้งใหม่'); }
+  else { SFX.lose(); vq21Toast(o.home ? '[[fire]] ' + name + 'แพ้ศึก! ถูกปล้น ' + vq21Fmt(-o.gold) + ' ทอง' : '[[surrender]] เสีย' + name + 'ให้ศัตรู'); }
 }
 function vq21TickToast(t) {
   if (!t) return;
   var msg = '';
   if (t.arrive) {
     var a = t.arrive, nm = VQ21_CITIES[a.ch].name;
-    if (a.kind === 'r') msg = '🛡️ ทัพเสริมถึง' + nm + 'แล้ว';
-    else { msg = a.win ? '🚩 ยึด' + nm + 'ได้!' : '💥 บุก' + nm + 'ไม่สำเร็จ'; if (a.win) SFX.win(); else SFX.lose(); }
+    if (a.kind === 'r') msg = '[[shield]] ทัพเสริมถึง' + nm + 'แล้ว';
+    else { msg = a.win ? '[[flag]] ยึด' + nm + 'ได้!' : '[[blast]] บุก' + nm + 'ไม่สำเร็จ'; if (a.win) SFX.win(); else SFX.lose(); }
   }
   if (t.raid) { vq21RaidToast(t.raid); return; }      // ผลศึกป้องกันสำคัญที่สุด แสดงอันนี้
   if (t.sov) {
     var sv = t.sov;
-    if (sv.up.length) { SFX.win(); toast('👑 เจ้าขึ้นเป็นผู้ปกครองสูงสุดแห่งอาณาจักร' + VQ21_RULERS[sv.up[0]].realm + '!'); return; }
-    if (sv.down.length) { SFX.lose(); toast('💔 เสียบัลลังก์อาณาจักร' + VQ21_RULERS[sv.down[0]].realm + 'แล้ว'); return; }
-    if (sv.warn.length) msg = '⚠️ อาณาจักร' + VQ21_RULERS[sv.warn[0]].realm + 'เหลือ 5 เมือง — อีกเมืองเดียว บัลลังก์จะหลุดมือ';
+    if (sv.up.length) { SFX.win(); vq21Toast('[[crown]] เจ้าขึ้นเป็นผู้ปกครองสูงสุดแห่งอาณาจักร' + VQ21_RULERS[sv.up[0]].realm + '!'); return; }
+    if (sv.down.length) { SFX.lose(); vq21Toast('[[heart]] เสียบัลลังก์อาณาจักร' + VQ21_RULERS[sv.down[0]].realm + 'แล้ว'); return; }
+    if (sv.warn.length) msg = '[[warning]] อาณาจักร' + VQ21_RULERS[sv.warn[0]].realm + 'เหลือ 5 เมือง — อีกเมืองเดียว บัลลังก์จะหลุดมือ';
   }
-  if (t.announce) { SFX.ready(); msg = '📜 ข่าวด่วน! ทัพศัตรูกำลังมุ่งหน้ามา · เปิดหน้าเมืองเพื่อดูรายละเอียด'; }
-  else if (t.settle && !msg) msg = '📜 ขาดเลี้ยงดู ' + t.settle.missed + ' วัน · ขวัญ ' + t.settle.morale[0] + ' → ' + t.settle.morale[1] +
+  if (t.announce) { SFX.ready(); msg = '[[scroll]] ข่าวด่วน! ทัพศัตรูกำลังมุ่งหน้ามา · เปิดหน้าเมืองเพื่อดูรายละเอียด'; }
+  else if (t.settle && !msg) msg = '[[scroll]] ขาดเลี้ยงดู ' + t.settle.missed + ' วัน · ขวัญ ' + t.settle.morale[0] + ' → ' + t.settle.morale[1] +
     (t.settle.fled ? ' · หนีทัพ ' + t.settle.fled + ' นาย' : '');
-  if (msg) toast(msg);
+  if (msg) vq21Toast(msg);
 }
 function vq21When(ms) {
   var day = '';
@@ -23260,16 +23317,16 @@ function vq21RaidCard() {
   if (!r) return '';
   var ch = vq21TargetCh(r[0]), mine = vq21TargetPower(r[0]), now = vq21Now();
   var lo = Math.round(r[3] * 0.85 / 10) * 10, hi = Math.round(r[3] * 1.15 / 10) * 10;
-  var html = '<div class="vq21-raid' + (ph === 'here' ? ' here' : '') + '"><b>📜 ทัพ' + VQ21_RAIDERS[r[4]] + 'จาก' + VQ21_CITIES[r[5]].name +
+  var html = '<div class="vq21-raid' + (ph === 'here' ? ' here' : '') + '"><b>[[scroll]] ทัพ' + VQ21_RAIDERS[r[4]] + 'จาก' + VQ21_CITIES[r[5]].name +
     (ph === 'here' ? 'มาถึง' : 'กำลังมุ่งหน้ามา') + VQ21_CITIES[ch].name + (r[0] < 0 ? ' (เมืองหลัก)' : '') + '</b>';
   html += '<small>พลังศัตรูราว <b>' + vq21Fmt(lo) + '–' + vq21Fmt(hi) + '</b> · พลังป้องกันของเราตอนนี้ <b>' + vq21Fmt(Math.round(mine)) + '</b></small>';
   if (ph === 'coming') {
-    html += '<small>⏳ จะถึงในอีก ' + vq21Left(r[2] - now) + ' (' + vq21When(r[2]) + ')</small>' +
+    html += '<small>[[time]] จะถึงในอีก ' + vq21Left(r[2] - now) + ' (' + vq21When(r[2]) + ')</small>' +
       '<small>เตรียมตัว: เกณฑ์ ฝึก เลี้ยงดูทหาร ซ่อมกำแพง · ออนไลน์ตอนทัพถึง (หรือภายใน ' + VQ21.DEF_WINDOW +
       ' นาที) ลงมือป้องกันเองได้ ตอบถูกข้อละ +' + Math.round(vq21DefBonus(1) * 100) + '%</small>';
   } else {
-    html += '<small>⚔️ ศัตรูอยู่หน้าประตูเมืองแล้ว! เหลือเวลาตัดสินใจ ' + vq21Left(r[2] + VQ21.DEF_WINDOW * 60000 - now) + '</small>' +
-      '<div class="vq21-btns"><button class="btn btn-primary" data-act="defend">🛡️ ลงมือป้องกันเอง (ตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ)</button>' +
+    html += '<small>[[battle]] ศัตรูอยู่หน้าประตูเมืองแล้ว! เหลือเวลาตัดสินใจ ' + vq21Left(r[2] + VQ21.DEF_WINDOW * 60000 - now) + '</small>' +
+      '<div class="vq21-btns"><button class="btn btn-primary" data-act="defend">[[shield]] ลงมือป้องกันเอง (ตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ)</button>' +
       '<button class="btn vq21-sm" data-act="autodef">ให้ระบบตัดสิน</button></div>';
   }
   return html + '</div>';
@@ -23277,10 +23334,10 @@ function vq21RaidCard() {
 
 /* ── ผู้ปกครองสูงสุด ── */
 function vq21ThroneView() {
-  var c = vq21Box(), html = '<h3 class="vq21-h">👑 ราชบัลลังก์</h3><div class="vq21-throne">';
+  var c = vq21Box(), html = '<h3 class="vq21-h">[[crown]] ราชบัลลังก์</h3><div class="vq21-throne">';
   [0, 1].forEach(function (k) {
     var r = VQ21_RULERS[k], held = vq21Held(k), on = c.sov[k];
-    html += '<div class="vq21-trow' + (on ? ' on' : '') + '"><span>' + (on ? '👑' : r.icon) + '</span><div><b>' + r.realm + ' · ถือ ' + held + '/10 เมือง</b>' +
+    html += '<div class="vq21-trow' + (on ? ' on' : '') + '"><span>' + (on ? '[[crown]]' : vq21Icon(r.icon)) + '</span><div><b>' + r.realm + ' · ถือ ' + held + '/10 เมือง</b>' +
       '<div class="vq21-bar' + (on && held <= VQ21.SOV_KEEP ? ' low' : '') + '"><i style="width:' + held * 10 + '%"></i></div><small>' +
       (on ? 'เจ้าคือผู้ปกครองสูงสุด · ส่วยหลวง ' + vq21Fmt(vq21RoyalPerDay(k)) + ' ทอง/วัน · ถือต่ำกว่า ' + VQ21.SOV_KEEP + ' เมือง = เสียบัลลังก์'
           : 'ผู้ปกครอง: ' + r.name + ' · ถือครบ 10 เมืองเพื่อขึ้นครองแทน') + '</small></div></div>';
@@ -23318,13 +23375,13 @@ function vq21PlayCrown() {
   vq21Close();
   storyPlay([{ id: 'v21crown' + k + '.' + c.sc[k], r: r, lines: lines }], function () { setTimeout(vq21Open, 200); });
   var head = $('v10s-chapter');
-  if (head) head.textContent = '👑 ผู้ปกครองสูงสุดแห่งอาณาจักร' + VQ21_RULERS[k].realm;
+  if (head) head.innerHTML = vq21Icon('crown') + ' ผู้ปกครองสูงสุดแห่งอาณาจักร' + VQ21_RULERS[k].realm;
   return true;
 }
 
 function vq21Tabs() {
-  return '<div class="vq21-tabs"><button class="' + (vq21Tab === 'city' ? 'on' : '') + '" data-act="tab" data-i="0">🏰 เมืองของฉัน</button>' +
-    '<button class="' + (vq21Tab === 'map' ? 'on' : '') + '" data-act="tab" data-i="1">🗺️ แผนที่</button></div>';
+  return '<div class="vq21-tabs"><button class="' + (vq21Tab === 'city' ? 'on' : '') + '" data-act="tab" data-i="0">[[castle]] เมืองของฉัน</button>' +
+    '<button class="' + (vq21Tab === 'map' ? 'on' : '') + '" data-act="tab" data-i="1">[[map]] แผนที่</button></div>';
 }
 function vq21ClockText(ms) {
   try { return new Date(ms).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }); }
@@ -23341,27 +23398,27 @@ function vq21MapView() {
   var c = vq21Box(), html = '', now = vq21Now();
   if (c.march) {
     var m = c.march;
-    html += '<div class="vq21-marchbar">' + (m[3] === 'r' ? '🛡️ ทัพเสริม ' : '⚔️ ทัพบุก ') + vq21Fmt(m[1]) + ' นาย → ' +
+    html += '<div class="vq21-marchbar">' + (m[3] === 'r' ? '[[shield]] ทัพเสริม ' : '[[battle]] ทัพบุก ') + vq21Fmt(m[1]) + ' นาย → ' +
       VQ21_CITIES[m[0]].name + '<small>ถึงในอีก ' + vq21Left(m[2] - now) + ' (' + vq21ClockText(m[2]) + ' น.) · ตัดสินผลเองตอนทัพถึง ไม่ต้องออนไลน์</small></div>';
   }
   var due = vq21TributeDue();
   if (c.own.length) {
-    html += '<div class="vq21-tax"><div><b>💰 ส่วยจากเมืองที่ยึด' + (c.sov[0] || c.sov[1] ? ' + ส่วยหลวง' : '') + '</b><small>' + c.own.length + ' เมือง · เก็บค้างได้ ' + VQ21.TAX_DAYS +
-      ' วัน</small></div>' + (due ? '<button class="btn btn-primary" data-act="trib">เก็บ 🪙 ' + vq21Fmt(due) + '</button>' :
+    html += '<div class="vq21-tax"><div><b>[[tribute]] ส่วยจากเมืองที่ยึด' + (c.sov[0] || c.sov[1] ? ' + ส่วยหลวง' : '') + '</b><small>' + c.own.length + ' เมือง · เก็บค้างได้ ' + VQ21.TAX_DAYS +
+      ' วัน</small></div>' + (due ? '<button class="btn btn-primary" data-act="trib">เก็บ [[coin]] ' + vq21Fmt(due) + '</button>' :
       '<span class="vq21-tag">เก็บแล้ว</span>') + '</div>';
   }
   [0, 1].forEach(function (k) {
-    html += '<div class="vq21-mapr"><b>' + VQ21_RULERS[k].icon + ' อาณาจักร' + VQ21_RULERS[k].realm + ' · ถือ ' + vq21Held(k) + '/10' +
-      (c.sov[k] ? ' · 👑 เจ้าคือผู้ปกครองสูงสุด' : '') + '</b><div class="vq21-grid">';
+    html += '<div class="vq21-mapr"><b>' + vq21Icon(VQ21_RULERS[k].icon) + ' อาณาจักร' + VQ21_RULERS[k].realm + ' · ถือ ' + vq21Held(k) + '/10' +
+      (c.sov[k] ? ' · [[crown]] เจ้าคือผู้ปกครองสูงสุด' : '') + '</b><div class="vq21-grid">';
     for (var ch = k * 10; ch < k * 10 + 10; ch++) {
       var cls = 'npc', tag, oi = vq21OwnIdx(ch);
-      if (ch === c.home) { cls = 'home'; tag = '🏰 เมืองหลัก'; }
-      else if (oi >= 0) { cls = 'own'; tag = '🚩 ' + vq21Fmt(c.own[oi][1]) + ' นาย'; }
-      else if (!vq21Cleared(ch)) { cls = 'fog'; tag = '🌫️ ยังไม่ผ่าน'; }
-      else tag = '⚔️ ' + vq21Fmt(vq21NpcPower(ch));
-      if (c.march && c.march[0] === ch) tag += ' 🚶';
+      if (ch === c.home) { cls = 'home'; tag = '[[castle]] เมืองหลัก'; }
+      else if (oi >= 0) { cls = 'own'; tag = '[[flag]] ' + vq21Fmt(c.own[oi][1]) + ' นาย'; }
+      else if (!vq21Cleared(ch)) { cls = 'fog'; tag = '[[fog]] ยังไม่ผ่าน'; }
+      else tag = '[[battle]] ' + vq21Fmt(vq21NpcPower(ch));
+      if (c.march && c.march[0] === ch) tag += ' [[march]]';
       html += '<button class="vq21-tile ' + cls + (vq21Sel === ch ? ' sel' : '') + '" data-act="sel" data-i="' + ch + '"' +
-        (cls === 'fog' ? ' disabled' : '') + '><span>' + (cls === 'fog' ? '❔' : VQ21_CITIES[ch].icon) + '</span><em>บท ' + (ch + 1) +
+        (cls === 'fog' ? ' disabled' : '') + '><span>' + (cls === 'fog' ? '[[mystery]]' : vq21Icon(VQ21_CITIES[ch].icon)) + '</span><em>บท ' + (ch + 1) +
         '</em><small>' + tag + '</small></button>';
     }
     html += '</div></div>';
@@ -23371,12 +23428,12 @@ function vq21MapView() {
 }
 
 function vq21TargetView(ch) {
-  var c = vq21Box(), city = VQ21_CITIES[ch], oi = vq21OwnIdx(ch), html = '<div class="vq21-target"><b>' + city.icon + ' บทที่ ' + (ch + 1) +
+  var c = vq21Box(), city = VQ21_CITIES[ch], oi = vq21OwnIdx(ch), html = '<div class="vq21-target"><b>' + vq21Icon(city.icon) + ' บทที่ ' + (ch + 1) +
     ' · ' + city.name + '</b>';
   if (oi >= 0) {
     html += '<small>เมืองที่เจ้ายึดไว้ · ส่วย ' + vq21Fmt(vq21TributeOf(ch)) + ' ทอง/วัน · ทหารเฝ้า ' + vq21Fmt(c.own[oi][1]) +
       ' นาย (พลัง ' + vq21Fmt(Math.round(vq21SquadPower(c.own[oi][1]))) + ')</small>';
-    if (!c.own[oi][1]) html += '<div class="vq21-warn">⚠️ เมืองนี้ไม่มีทหารเฝ้า ศัตรูชิงคืนได้ง่าย</div>';
+    if (!c.own[oi][1]) html += '<div class="vq21-warn">[[warning]] เมืองนี้ไม่มีทหารเฝ้า ศัตรูชิงคืนได้ง่าย</div>';
   } else {
     var full = vq21NpcFull(ch), now = vq21NpcPower(ch);
     html += '<small>กองรักษาการณ์ NPC พลัง <b>' + vq21Fmt(now) + '</b>' + (now < full ? ' (บาดเจ็บ กำลังฟื้นสู่ ' + vq21Fmt(full) + ')' : '') +
@@ -23395,43 +23452,43 @@ function vq21TargetView(ch) {
       'ชนะเมื่อพลังบุกมากกว่าพลังป้องกัน (มีดวง ±10%)' : 'ทหารที่ส่งไปจะเข้าเฝ้าเมืองนี้') +
       ' · ทหารที่เหลือ ' + vq21Fmt(max - vq21Send) + ' นายเฝ้าเมืองหลัก</small>';
     html += '<button class="btn btn-primary vq21-move" data-act="march" data-i="' + ch + '">' +
-      (oi < 0 ? '⚔️ ยกทัพบุก' : '🛡️ ส่งไปเสริมกำลัง') + '</button>';
+      (oi < 0 ? '[[battle]] ยกทัพบุก' : '[[shield]] ส่งไปเสริมกำลัง') + '</button>';
   }
-  if (oi >= 0 && c.own[oi][1] > 0) html += '<button class="btn vq21-move" data-act="withdraw" data-i="' + ch + '">↩️ ถอนทหารเฝ้ากลับเมืองหลัก (เมืองจะว่าง)</button>';
+  if (oi >= 0 && c.own[oi][1] > 0) html += '<button class="btn vq21-move" data-act="withdraw" data-i="' + ch + '">[[return]] ถอนทหารเฝ้ากลับเมืองหลัก (เมืองจะว่าง)</button>';
   return html + '</div>';
 }
 
 function vq21TroopView() {
-  var c = vq21Box(), t = c.t, cap = vq21TroopCap(), html = '<h3 class="vq21-h">⚔️ ทหารประจำเมือง</h3><div class="vq21-troop">';
-  html += vq21Bar('👥 เมืองหลัก', t[0], cap, false);
-  html += vq21Bar('🎯 ฝีมือ', vq21Skill(), vq21SkillCap(), false);
-  html += vq21Bar('🔥 ขวัญ', t[2], 100, t[2] < VQ21.DESERT_BELOW);
+  var c = vq21Box(), t = c.t, cap = vq21TroopCap(), html = '<h3 class="vq21-h">[[battle]] ทหารประจำเมือง</h3><div class="vq21-troop">';
+  html += vq21Bar('[[troops]] เมืองหลัก', t[0], cap, false);
+  html += vq21Bar('[[target]] ฝีมือ', vq21Skill(), vq21SkillCap(), false);
+  html += vq21Bar('[[fire]] ขวัญ', t[2], 100, t[2] < VQ21.DESERT_BELOW);
   html += '<div class="vq21-power">พลังป้องกัน <b>' + vq21Fmt(Math.round(vq21Power(true))) + '</b></div>';
   var all = vq21TotalTroops();
   if (all !== t[0]) html += '<div class="vq21-power">ทั้งหมด ' + vq21Fmt(all) + ' นาย (เฝ้าเมืองที่ยึด / เดินทัพ ' + vq21Fmt(all - t[0]) + ')</div>';
   if (all > 0 && t[2] < VQ21.DESERT_BELOW) {
-    html += '<div class="vq21-warn">⚠️ ขวัญต่ำกว่า ' + VQ21.DESERT_BELOW + ' — ทหารจะหนีทัพ ' +
+    html += '<div class="vq21-warn">[[warning]] ขวัญต่ำกว่า ' + VQ21.DESERT_BELOW + ' — ทหารจะหนีทัพ ' +
       Math.round((t[2] <= 0 ? VQ21.DESERT_ZERO : VQ21.DESERT_LOW) * 100) + '% ทุกวันจนกว่าขวัญจะกลับมา</div>';
   }
   // เลี้ยงดู
   if (all > 0) {
     var fed = vq21FedToday(), fc = vq21FeedCost();
-    html += '<div class="vq21-row"><div><b>🍖 เลี้ยงดูวันนี้</b><small>' + (fed ? 'เลี้ยงแล้ว ทหารอิ่มหนำ' :
+    html += '<div class="vq21-row"><div><b>[[food]] เลี้ยงดูวันนี้</b><small>' + (fed ? 'เลี้ยงแล้ว ทหารอิ่มหนำ' :
       'ยังไม่ได้เลี้ยง! ข้ามเที่ยงคืนไปขวัญจะ −' + Math.round(VQ21.MORALE_MISS * (1 - vq21Buff('morale')))) + '</small></div>' +
-      (fed ? '<span class="vq21-tag">✓ เลี้ยงแล้ว</span>' : '<button class="btn btn-primary" data-act="feed"' +
-      ((save.gold || 0) < fc ? ' disabled' : '') + '>เลี้ยง 🪙 ' + vq21Fmt(fc) + '</button>') + '</div>';
+      (fed ? '<span class="vq21-tag">[[check]] เลี้ยงแล้ว</span>' : '<button class="btn btn-primary" data-act="feed"' +
+      ((save.gold || 0) < fc ? ' disabled' : '') + '>เลี้ยง [[coin]] ' + vq21Fmt(fc) + '</button>') + '</div>';
   }
   // ฝึก
   if (all > 0) {
     var left = vq21DrillsLeft(), dc = vq21DrillCost(), full = t[1] >= vq21SkillCap() * 10;
-    html += '<div class="vq21-row"><div><b>📖 ฝึกทหาร</b><small>ตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ · ถูกข้อละ +' +
+    html += '<div class="vq21-row"><div><b>[[book]] ฝึกทหาร</b><small>ตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ · ถูกข้อละ +' +
       vq21DrillGain(1) + ' ฝีมือ · เหลือวันนี้ ' + left + '/' + vq21DrillLimit() + ' รอบ</small></div>' +
       (full ? '<span class="vq21-tag">ฝีมือเต็ม</span>' : '<button class="btn" data-act="drill"' +
-      (!left || (save.gold || 0) < dc ? ' disabled' : '') + '>ฝึก 🪙 ' + vq21Fmt(dc) + '</button>') + '</div>';
+      (!left || (save.gold || 0) < dc ? ' disabled' : '') + '>ฝึก [[coin]] ' + vq21Fmt(dc) + '</button>') + '</div>';
   }
   // เกณฑ์
   var room = cap - t[0];
-  html += '<div class="vq21-row"><div><b>🪖 เกณฑ์ทหาร</b><small>นายละ ' + vq21RecruitCost(1) +
+  html += '<div class="vq21-row"><div><b>[[helmet]] เกณฑ์ทหาร</b><small>นายละ ' + vq21RecruitCost(1) +
     ' ทอง · ทหารใหม่ฝีมือ 0 · ว่าง ' + vq21Fmt(room) + ' ที่</small></div><div class="vq21-btns">';
   [10, 50].forEach(function (n) {
     html += '<button class="btn vq21-sm" data-act="recruit" data-i="' + n + '"' +
@@ -23447,9 +23504,9 @@ function vq21TroopView() {
 function vq21QuizView() {
   var q = vq21Quiz, i = q.words[q.i], v = VOCAB[i];
   q.order = shuffled([0, 1, 2, 3]);
-  var letters = ['ก', 'ข', 'ค', 'ง'], html = '<div class="vq21-quiz' + (q.mode === 'def' ? ' def' : '') + '"><div class="vq21-qtop"><span>' + (q.mode === 'def' ? '🛡️ ป้องกันเมือง · ข้อ ' : '📖 ฝึกทหาร · ข้อ ') + (q.i + 1) + '/' +
-    q.words.length + '</span><span>✅ ' + q.ok + '</span></div>' +
-    '<div class="vq21-qword">' + esc(v[0]) + ' <button class="vq21-say" data-act="say">🔊</button></div><div class="choices">';
+  var letters = ['ก', 'ข', 'ค', 'ง'], html = '<div class="vq21-quiz' + (q.mode === 'def' ? ' def' : '') + '"><div class="vq21-qtop"><span>' + (q.mode === 'def' ? '[[shield]] ป้องกันเมือง · ข้อ ' : '[[book]] ฝึกทหาร · ข้อ ') + (q.i + 1) + '/' +
+    q.words.length + '</span><span>[[check]] ' + q.ok + '</span></div>' +
+    '<div class="vq21-qword">' + esc(v[0]) + ' <button class="vq21-say" data-act="say" aria-label="ฟังคำศัพท์">[[sound]]</button></div><div class="choices">';
   q.order.forEach(function (ci, pos) {
     html += '<button class="choice" data-act="ans" data-i="' + ci + '"><i>' + letters[pos] + '</i><span>' + esc(v[1][ci]) + '</span></button>';
   });
@@ -23484,7 +23541,7 @@ function vq21QuizEnd() {
   } else {
     var r = vq21DrillDone(q.ok);
     if (r.gain) SFX.win();
-    toast('📖 ตอบถูก ' + q.ok + '/' + q.words.length + ' · ฝีมือทหาร +' + r.gain);
+    vq21Toast('[[book]] ตอบถูก ' + q.ok + '/' + q.words.length + ' · ฝีมือทหาร +' + r.gain);
   }
   renderHud();
   vq21Render();
@@ -23493,22 +23550,22 @@ function vq21QuizEnd() {
 function vq21Render() {
   var body = $('vq21-body');
   if (!body || $('vq21-city').hidden) return;
-  $('vq21-gold').textContent = '🪙 ' + vq21Fmt(save.gold);
+  $('vq21-gold').innerHTML = vq21Icon('coin') + ' ' + vq21Fmt(save.gold);
   if (!vq21Ready()) {
-    body.innerHTML = '<div class="vq21-off">🔌 ระบบเมืองต้องเชื่อมต่อเซิร์ฟเวอร์<br><small>เวลาในเมืองใช้นาฬิกาของเซิร์ฟเวอร์ ' +
-      'กันนาฬิกาเครื่องที่ตั้งไม่ตรงกัน</small><button class="btn" data-act="retry">ลองเชื่อมต่ออีกครั้ง</button></div>';
+    body.innerHTML = vq21Art('<div class="vq21-off">[[offline]] ระบบเมืองต้องเชื่อมต่อเซิร์ฟเวอร์<br><small>เวลาในเมืองใช้นาฬิกาของเซิร์ฟเวอร์ ' +
+      'กันนาฬิกาเครื่องที่ตั้งไม่ตรงกัน</small><button class="btn" data-act="retry">ลองเชื่อมต่ออีกครั้ง</button></div>');
     return;
   }
-  if (vq21Quiz) { body.innerHTML = vq21QuizView(); return; }
+  if (vq21Quiz) { body.innerHTML = vq21Art(vq21QuizView()); return; }
   var c = vq21Box();
   vq21TickToast(vq21Tick(false));
   vq21Dot();
   c = vq21Box();
   if (c.sp.length && vq21PlayCrown()) return;
-  body.innerHTML = c.home < 0
+  body.innerHTML = vq21Art(c.home < 0
     ? '<p class="vq21-intro">ผ่านบอสบทไหนแล้ว ถวายทองแด่ผู้ปกครองเพื่อขอเป็นเจ้าเมืองนั้นได้ · เลือกได้ 1 เมือง ' +
       'และบัฟประจำเมืองจะติดตัวเจ้าไปตลอด</p>' + vq21Picker('new')
-    : vq21CityView();
+    : vq21CityView());
 }
 
 function vq21Act(act, i) {
@@ -23518,12 +23575,12 @@ function vq21Act(act, i) {
   if (act === 'sel') { vq21Sel = vq21Sel === i ? -1 : i; vq21Send = 0; SFX.ui(); vq21Render(); var tv = document.querySelector('.vq21-target'); if (tv) tv.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   if (act === 'march') {
     res = vq21March(i, vq21Send);
-    if (res.ok) { SFX.ready(); toast((res.kind === 'a' ? '⚔️ ยกทัพแล้ว ถึงเวลา ' : '🛡️ ส่งทัพเสริมแล้ว ถึงเวลา ') + vq21ClockText(res.at) + ' น.'); vq21Send = 0; }
+    if (res.ok) { SFX.ready(); vq21Toast((res.kind === 'a' ? '[[battle]] ยกทัพแล้ว ถึงเวลา ' : '[[shield]] ส่งทัพเสริมแล้ว ถึงเวลา ') + vq21ClockText(res.at) + ' น.'); vq21Send = 0; }
   }
-  if (act === 'withdraw') { res = vq21Withdraw(i); if (res.ok) { SFX.ui(); toast('↩️ ถอนทหาร ' + res.n + ' นายกลับเมืองหลัก'); } }
-  if (act === 'trib') { res = vq21CollectTribute(); if (res.ok) { SFX.win(); toast('💰 เก็บส่วย +' + vq21Fmt(res.gold) + ' ทอง'); } }
+  if (act === 'withdraw') { res = vq21Withdraw(i); if (res.ok) { SFX.ui(); vq21Toast('[[return]] ถอนทหาร ' + res.n + ' นายกลับเมืองหลัก'); } }
+  if (act === 'trib') { res = vq21CollectTribute(); if (res.ok) { SFX.win(); vq21Toast('[[tribute]] เก็บส่วย +' + vq21Fmt(res.gold) + ' ทอง'); } }
   if (act === 'defend' || act === 'autodef') {
-    if (vq21RaidPhase() !== 'here') { toast('ยังป้องกันเองไม่ได้ตอนนี้'); vq21Render(); return; }
+    if (vq21RaidPhase() !== 'here') { vq21Toast('ยังป้องกันเองไม่ได้ตอนนี้'); vq21Render(); return; }
     if (act === 'autodef') { vq21RaidToast(vq21RaidResolve(null)); renderHud(); vq21Render(); return; }
     var dw = vq21DrillWords(VQ21.DRILL_Q);
     if (dw.length < 4) { vq21RaidToast(vq21RaidResolve(null)); renderHud(); vq21Render(); return; }
@@ -23533,12 +23590,12 @@ function vq21Act(act, i) {
   if (act === 'quit') { if (vq21Quiz) vq21QuizEnd(); return; }
   if (act === 'drill') {
     var words = vq21DrillWords(VQ21.DRILL_Q);
-    if (words.length < 4) { toast('ต้องเรียนคำศัพท์ในด่านก่อน'); return; }
+    if (words.length < 4) { vq21Toast('ต้องเรียนคำศัพท์ในด่านก่อน'); return; }
     res = vq21DrillStart();
     if (res.ok) { vq21Quiz = { words: words, i: 0, ok: 0, mode: 'drill' }; SFX.ui(); renderHud(); vq21Render(); return; }
   }
-  if (act === 'recruit') { res = vq21Recruit(i); if (res.ok) { SFX.buy(); toast('🪖 เกณฑ์ทหาร +' + res.n + ' นาย'); } }
-  if (act === 'feed') { res = vq21Feed(); if (res.ok) { SFX.win(); toast('🍖 เลี้ยงดูแล้ว ขวัญ +' + res.morale); } }
+  if (act === 'recruit') { res = vq21Recruit(i); if (res.ok) { SFX.buy(); vq21Toast('[[helmet]] เกณฑ์ทหาร +' + res.n + ' นาย'); } }
+  if (act === 'feed') { res = vq21Feed(); if (res.ok) { SFX.win(); vq21Toast('[[food]] เลี้ยงดูแล้ว ขวัญ +' + res.morale); } }
   if (act === 'pick') { vq21Picking = !vq21Picking; vq21Arm = ''; vq21Render(); return; }
   if (act === 'offer') {
     var key = 'offer:' + i;
@@ -23548,13 +23605,13 @@ function vq21Act(act, i) {
     if (res.ok) {
       vq21Picking = false;
       SFX.win();
-      toast(res.moved ? '🧭 ย้ายมาปกครอง' + VQ21_CITIES[i].name + 'แล้ว' : '👑 ได้รับแต่งตั้งเป็นเจ้าเมือง' + VQ21_CITIES[i].name + '!');
+      vq21Toast(res.moved ? '[[compass]] ย้ายมาปกครอง' + VQ21_CITIES[i].name + 'แล้ว' : '[[crown]] ได้รับแต่งตั้งเป็นเจ้าเมือง' + VQ21_CITIES[i].name + '!');
     }
   }
-  if (act === 'upgrade') { res = vq21Upgrade(i); if (res.ok) { SFX.win(); toast('⬆️ ' + VQ21_BUILDINGS[i].name + ' Lv ' + vq21Box().b[i][0]); } }
-  if (act === 'repair') { res = vq21Repair(i); if (res.ok) { SFX.ui(); toast('🔧 ซ่อม' + VQ21_BUILDINGS[i].name + 'แล้ว'); } }
-  if (act === 'tax') { res = vq21CollectTax(); if (res.ok) { SFX.win(); toast('🏪 เก็บภาษี +' + vq21Fmt(res.gold) + ' ทอง'); } }
-  if (res && !res.ok) toast(VQ21_ERR[res.err] || 'ทำไม่ได้ตอนนี้');
+  if (act === 'upgrade') { res = vq21Upgrade(i); if (res.ok) { SFX.win(); vq21Toast('[[upgrade]] ' + VQ21_BUILDINGS[i].name + ' Lv ' + vq21Box().b[i][0]); } }
+  if (act === 'repair') { res = vq21Repair(i); if (res.ok) { SFX.ui(); vq21Toast('[[repair]] ซ่อม' + VQ21_BUILDINGS[i].name + 'แล้ว'); } }
+  if (act === 'tax') { res = vq21CollectTax(); if (res.ok) { SFX.win(); vq21Toast('[[market]] เก็บภาษี +' + vq21Fmt(res.gold) + ' ทอง'); } }
+  if (res && !res.ok) vq21Toast(VQ21_ERR[res.err] || 'ทำไม่ได้ตอนนี้');
   renderHud();
   vq21Render();
 }
@@ -23572,7 +23629,7 @@ function vq21CitySetup() {
   var chip = document.createElement('button');
   chip.className = 'chip chip-vq21';
   chip.id = 'btn-vq21-city';
-  chip.innerHTML = '🏰 เมือง';
+  chip.innerHTML = vq21Icon('castle') + ' เมือง';
   var rev = $('btn-review');
   head.insertBefore(chip, rev || null);
   chip.addEventListener('click', function () { SFX.ui(); vq21Open(); });
@@ -23593,8 +23650,8 @@ function vq21CitySetup() {
   ov.className = 'overlay vq21-ov';
   ov.id = 'vq21-city';
   ov.hidden = true;
-  ov.innerHTML = '<div class="vq21-card"><div class="vq21-top"><b>🏰 เมืองของฉัน</b><span id="vq21-gold"></span>' +
-    '<button class="vq21-x" data-act="close" aria-label="ปิด">✕</button></div><div class="vq21-body" id="vq21-body"></div></div>';
+  ov.innerHTML = vq21Art('<div class="vq21-card"><div class="vq21-top"><b>[[castle]] เมืองของฉัน</b><span id="vq21-gold"></span>' +
+    '<button class="vq21-x" data-act="close" aria-label="ปิด">✕</button></div><div class="vq21-body" id="vq21-body"></div></div>');
   var host = $('overlay-savetext');
   (host ? host.parentNode : document.body).appendChild(ov);
   ov.addEventListener('click', function (e) {
@@ -23617,6 +23674,7 @@ function vq21CitySetup() {
   window.VQCity = {
     onAdopt: function () { vq21Arm = ''; vq21Quiz = null; renderHud(); vq21Render(); },
     rankTag: vq21RankTag,       // ใช้ตอนส่งเซฟขึ้นคลาวด์ (แพตช์ใน build-static)
+    paintRank: vq21PaintRank,
     rankName: vq21RankName      // ใช้ตอนวาดกระดานอันดับ
   };
 }
