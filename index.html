@@ -4940,6 +4940,15 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-raid small b { color: inherit; }
 .vq21-raid .vq21-btns { margin-top: 6px; flex-wrap: wrap; }
 .vq21-quiz.def .vq21-qtop span:first-child { color: #ff5470; font-weight: 700; }
+.vq21-throne { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.vq21-trow { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); }
+.vq21-trow.on { border-color: rgba(255, 207, 92, .7); background: rgba(255, 207, 92, .1); }
+.vq21-trow > span { font-size: 26px; flex: none; }
+.vq21-trow > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.vq21-trow b { font-size: 13px; }
+.vq21-trow small { font-size: 11px; color: var(--muted); }
+.vq21-trow .vq21-bar { height: 8px; }
+.vq21-trow.on .vq21-bar i { background: var(--gold); }
 
 </style>
 </head>
@@ -10464,7 +10473,7 @@ function cloudSaveNow() {
     secret: CLOUD_SECRET,
     code: ensurePlayerCode(),
     name: save.name || '',
-    cls: save.cls || '',
+    cls: (save.cls || '') + (window.VQCity && VQCity.rankTag ? VQCity.rankTag() : ''),
     lv: save.lv || 1,
     mastered: masteredCount(),
     streak: Number(save.pet && save.pet.streak) || Number(save.streak) || 0,
@@ -18730,7 +18739,7 @@ function bind() {
     status.hidden = true; body.hidden = false;
     $('hof-avatar').innerHTML = look ? look.avatar : hallBasicAvatar();
     if (look) $('hof-name').innerHTML = look.name;
-    else $('hof-name').textContent = row.name || 'นักเรียนลึกลับ';
+    else $('hof-name').textContent = (window.VQCity && VQCity.rankName ? VQCity.rankName(row.cls) : '') + (row.name || 'นักเรียนลึกลับ');
     $('hof-title').textContent = look && look.title ? look.title : '🏆 นักปราชญ์ประจำสัปดาห์';
 
     var lv = look ? look.lv : entry.lv;
@@ -18812,7 +18821,7 @@ function bind() {
             mid.style.cssText = 'flex:1;margin-left:8px;min-width:0;';
             var nameEl = document.createElement('div');
             nameEl.style.cssText = 'font-weight:900;font-size:15px;color:#526378;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
-            nameEl.textContent = r.name || 'นักเรียนลึกลับ';
+            nameEl.textContent = (window.VQCity && VQCity.rankName ? VQCity.rankName(r.cls) : '') + (r.name || 'นักเรียนลึกลับ');
 
             var score = document.createElement('div');
             score.style.cssText = 'font-size:12px;color:#6a59b8;font-weight:900;margin-top:2px;';
@@ -22420,7 +22429,10 @@ var VQ21 = {
   DEF_MAX: 0.30,
   ROB: 0.15,               // แพ้ที่เมืองหลัก ถูกปล้นทอง 15% (หักส่วนที่คลังกัน)
   DMG: [20, 40],           // สิ่งก่อสร้างแต่ละหลังเสียความทนทาน
-  MIRROR_GOLD: 0.2         // บัฟมิเรอร์ฮอลโลว์: ป้องกันชนะได้ทอง = พลังศัตรู × ค่านี้
+  MIRROR_GOLD: 0.2,        // บัฟมิเรอร์ฮอลโลว์: ป้องกันชนะได้ทอง = พลังศัตรู × ค่านี้
+  /* ── ผู้ปกครองสูงสุด (สเปกหัวข้อ 9) ── */
+  ROYAL: 500,              // ส่วยหลวงต่อวันเมื่อถือครบ 10 · ถือน้อยกว่านั้นได้ตามสัดส่วน
+  SOV_KEEP: 5              // ถือน้อยกว่านี้ = เสียบัลลังก์ · ถือเท่านี้ = ขึ้นข่าวเตือน
 };
 
 /* ชื่อทัพศัตรู (แต่งใหม่ ไม่ทับบอสในเนื้อเรื่อง) */
@@ -22451,6 +22463,11 @@ function vq21Box() {
   if (c.march !== null && !Array.isArray(c.march)) c.march = null;
   if (typeof c.n !== 'number') c.n = 0;
   if (c.raid !== null && !Array.isArray(c.raid)) c.raid = null;
+  if (!Array.isArray(c.sov) || c.sov.length !== 2) c.sov = [0, 0];
+  if (!Array.isArray(c.sw) || c.sw.length !== 2) c.sw = [0, 0];
+  if (!Array.isArray(c.rt) || c.rt.length !== 2) c.rt = [0, 0];
+  if (!Array.isArray(c.sc) || c.sc.length !== 2) c.sc = [0, 0];
+  if (!Array.isArray(c.sp)) c.sp = [];
   return c;
 }
 function vq21FreshBuildings() { return VQ21_BUILDINGS.map(function () { return [1, 100]; }); }
@@ -22876,15 +22893,16 @@ function vq21TributeDue() {
   var day = vq21Day(), sum = 0;
   if (day === null) return 0;
   vq21Box().own.forEach(function (o) { sum += Math.max(0, Math.min(VQ21.TAX_DAYS, day - o[2])) * vq21TributeOf(o[0]); });
-  return sum;
+  return sum + vq21RoyalDue();
 }
 function vq21CollectTribute() {
   if (!vq21Ready()) return { ok: false, err: 'offline' };
   var due = vq21TributeDue();
   if (!due) return { ok: false, err: 'none' };
   save.gold = (save.gold || 0) + due;
-  var day = vq21Day();
-  vq21Box().own.forEach(function (o) { o[2] = day; });
+  var day = vq21Day(), c = vq21Box();
+  c.own.forEach(function (o) { o[2] = day; });
+  [0, 1].forEach(function (k) { if (c.sov[k]) c.rt[k] = day; });
   vq21Touch();
   return { ok: true, gold: due };
 }
@@ -23004,11 +23022,73 @@ function vq21Tick(defending) {
   if (!vq21Ready() || c.home < 0) return out;
   out.arrive = vq21Arrive();
   if (c.raid && vq21RaidPhase() === 'late' && !defending) out.raid = vq21RaidResolve(null);
+  out.sov = vq21SovCheck();
   if (vq21Box().home >= 0) {
     out.settle = vq21Settle();
     out.announce = vq21RaidAnnounce();
   }
   return out;
+}
+
+/* ══════════ เฟส 7 · ผู้ปกครองสูงสุด ══════════
+   c.sov = [ภาค1, ภาค2] 1 = เป็นผู้ปกครองสูงสุดอยู่ · c.sw = เตือน "เหลือ 5 เมือง" ไปแล้ว
+   c.rt  = วันเก็บส่วยหลวงล่าสุดของแต่ละอาณาจักร · c.sc = ขึ้นครองกี่ครั้งแล้ว (ฉากเต็มครั้งแรก ฉากสั้นครั้งต่อไป)
+   c.sp  = ฉากขึ้นครองที่รอเล่น (เล่นตอนเปิดหน้าเมือง ไม่ขัดจังหวะการต่อสู้)
+   กติกา (สเปกหัวข้อ 9): ถือครบ 10 = ขึ้นครอง · ถือ 5-9 = ยังครองอยู่ · ต่ำกว่า 5 = เสียบัลลังก์ ต้องกลับไปครบ 10 ใหม่ */
+
+function vq21Held(k) {
+  var c = vq21Box(), n = 0, lo = k * 10, hi = lo + 10;
+  if (c.home >= lo && c.home < hi) n++;
+  c.own.forEach(function (o) { if (o[0] >= lo && o[0] < hi) n++; });
+  return n;
+}
+function vq21RoyalPerDay(k) {
+  return vq21Box().sov[k] ? Math.round(VQ21.ROYAL * vq21Held(k) / 10) : 0;
+}
+function vq21RoyalDue() {
+  var c = vq21Box(), day = vq21Day(), sum = 0;
+  if (day === null) return 0;
+  [0, 1].forEach(function (k) { if (c.sov[k]) sum += Math.max(0, Math.min(VQ21.TAX_DAYS, day - c.rt[k])) * vq21RoyalPerDay(k); });
+  return sum;
+}
+
+/* ตรวจบัลลังก์ทั้งสองอาณาจักร · คืน { up:[k], down:[k], warn:[k] } หรือ null ถ้าไม่มีอะไรเปลี่ยน */
+function vq21SovCheck() {
+  var c = vq21Box(), out = { up: [], down: [], warn: [] }, changed = false;
+  [0, 1].forEach(function (k) {
+    var held = vq21Held(k), realm = VQ21_RULERS[k].realm;
+    if (!c.sov[k] && held >= 10) {
+      c.sov[k] = 1; c.sw[k] = 0; c.rt[k] = vq21Day(); c.sc[k]++;
+      if (c.sp.indexOf(k) < 0) c.sp.push(k);
+      vq21Log('👑 เจ้าขึ้นเป็นผู้ปกครองสูงสุดแห่งอาณาจักร' + realm + 'แล้ว!');
+      out.up.push(k); changed = true;
+    } else if (c.sov[k] && held < VQ21.SOV_KEEP) {
+      c.sov[k] = 0; c.sw[k] = 0;
+      c.sp = c.sp.filter(function (x) { return x !== k; });
+      vq21Log('💔 เสียบัลลังก์อาณาจักร' + realm + ' เหลือเพียง ' + held + ' เมือง · ต้องกลับไปถือครบ 10 เมืองอีกครั้ง');
+      out.down.push(k); changed = true;
+    } else if (c.sov[k] && held === VQ21.SOV_KEEP && !c.sw[k]) {
+      c.sw[k] = 1;
+      vq21Log('⚠️ อาณาจักร' + realm + 'เหลือ ' + held + ' เมือง — อีกเมืองเดียว บัลลังก์จะหลุดมือ');
+      out.warn.push(k); changed = true;
+    } else if (c.sw[k] && held > VQ21.SOV_KEEP) {
+      c.sw[k] = 0; changed = true;
+    }
+  });
+  if (!changed) return null;
+  vq21Touch();
+  return out;
+}
+
+/* ป้ายบนกระดานอันดับ — แนบท้ายช่องสายอาชีพที่ส่งขึ้นคลาวด์อยู่แล้ว (ไม่ต้องแก้ Apps Script)
+   "pyre~12" = สาย pyre ครองทั้งสองอาณาจักร · ไม่ได้ครอง = ส่งแค่ "pyre" เหมือนเดิม */
+function vq21RankTag() {
+  var c = save && save.city, s = c && Array.isArray(c.sov) ? c.sov : [0, 0];
+  return (s[0] || s[1]) ? '~' + (s[0] ? '1' : '') + (s[1] ? '2' : '') : '';
+}
+function vq21RankName(cls) {
+  var m = /~([12]+)$/.exec(String(cls || ''));
+  return m ? (m[1].length > 1 ? '👑👑 ' : '👑 ') : '';
 }
 
 /* ══════════ V21 ระบบเจ้าเมือง · หน้าจอ ══════════
@@ -23108,6 +23188,7 @@ function vq21CityView() {
     ' ทอง/วัน · เก็บค้างได้ ' + VQ21.TAX_DAYS + ' วัน</small></div>' +
     (due ? '<button class="btn btn-primary" data-act="tax">เก็บ 🪙 ' + vq21Fmt(due) + '</button>'
          : '<span class="vq21-tag">เก็บแล้ว</span>') + '</div>';
+  html += vq21ThroneView();
   html += vq21TroopView();
   html += '<h3 class="vq21-h">สิ่งก่อสร้าง</h3><div class="vq21-blds">';
   VQ21_BUILDINGS.forEach(function (d, i) {
@@ -23158,6 +23239,12 @@ function vq21TickToast(t) {
     else { msg = a.win ? '🚩 ยึด' + nm + 'ได้!' : '💥 บุก' + nm + 'ไม่สำเร็จ'; if (a.win) SFX.win(); else SFX.lose(); }
   }
   if (t.raid) { vq21RaidToast(t.raid); return; }      // ผลศึกป้องกันสำคัญที่สุด แสดงอันนี้
+  if (t.sov) {
+    var sv = t.sov;
+    if (sv.up.length) { SFX.win(); toast('👑 เจ้าขึ้นเป็นผู้ปกครองสูงสุดแห่งอาณาจักร' + VQ21_RULERS[sv.up[0]].realm + '!'); return; }
+    if (sv.down.length) { SFX.lose(); toast('💔 เสียบัลลังก์อาณาจักร' + VQ21_RULERS[sv.down[0]].realm + 'แล้ว'); return; }
+    if (sv.warn.length) msg = '⚠️ อาณาจักร' + VQ21_RULERS[sv.warn[0]].realm + 'เหลือ 5 เมือง — อีกเมืองเดียว บัลลังก์จะหลุดมือ';
+  }
   if (t.announce) { SFX.ready(); msg = '📜 ข่าวด่วน! ทัพศัตรูกำลังมุ่งหน้ามา · เปิดหน้าเมืองเพื่อดูรายละเอียด'; }
   else if (t.settle && !msg) msg = '📜 ขาดเลี้ยงดู ' + t.settle.missed + ' วัน · ขวัญ ' + t.settle.morale[0] + ' → ' + t.settle.morale[1] +
     (t.settle.fled ? ' · หนีทัพ ' + t.settle.fled + ' นาย' : '');
@@ -23188,6 +23275,53 @@ function vq21RaidCard() {
   return html + '</div>';
 }
 
+/* ── ผู้ปกครองสูงสุด ── */
+function vq21ThroneView() {
+  var c = vq21Box(), html = '<h3 class="vq21-h">👑 ราชบัลลังก์</h3><div class="vq21-throne">';
+  [0, 1].forEach(function (k) {
+    var r = VQ21_RULERS[k], held = vq21Held(k), on = c.sov[k];
+    html += '<div class="vq21-trow' + (on ? ' on' : '') + '"><span>' + (on ? '👑' : r.icon) + '</span><div><b>' + r.realm + ' · ถือ ' + held + '/10 เมือง</b>' +
+      '<div class="vq21-bar' + (on && held <= VQ21.SOV_KEEP ? ' low' : '') + '"><i style="width:' + held * 10 + '%"></i></div><small>' +
+      (on ? 'เจ้าคือผู้ปกครองสูงสุด · ส่วยหลวง ' + vq21Fmt(vq21RoyalPerDay(k)) + ' ทอง/วัน · ถือต่ำกว่า ' + VQ21.SOV_KEEP + ' เมือง = เสียบัลลังก์'
+          : 'ผู้ปกครอง: ' + r.name + ' · ถือครบ 10 เมืองเพื่อขึ้นครองแทน') + '</small></div></div>';
+  });
+  return html + '</div>';
+}
+var VQ21_CROWN = [
+  [['n', 'ระฆังทั้งสิบเมืองแห่งแอสเทรียดังขึ้นพร้อมกัน ธงของ{name}โบกสะบัดอยู่บนทุกหอคอย'],
+   ['@สมเด็จพระราชินีเซเลสทีน', 'ข้าเฝ้าดาวหัวใจของแอสเทรียมานาน จนลืมไปแล้วว่าการได้พักเป็นอย่างไร'],
+   ['@สมเด็จพระราชินีเซเลสทีน', 'เจ้าเลี้ยงดูทหาร ตอบคำที่ยาก และไม่ทิ้งเมืองแม้ในวันที่ทัพศัตรูมาถึงประตู'],
+   ['me', 'ข้าแค่ทำในสิ่งที่เจ้าเมืองควรทำ'],
+   ['@สมเด็จพระราชินีเซเลสทีน', 'นั่นแหละคือเหตุผลที่มงกุฎนี้ควรเป็นของเจ้า รับไปเถิด ผู้ปกครองสูงสุดคนใหม่แห่งแอสเทรีย'],
+   ['n', 'พระราชินีวางมงกุฎดาวลงบนศีรษะของ{name} แล้วก้าวลงจากบัลลังก์อย่างสงบ'],
+   ['@สมเด็จพระราชินีเซเลสทีน', 'จำไว้ บัลลังก์ไม่ได้ตั้งอยู่บนกำแพง แต่อยู่บนเมืองที่ยังเชื่อในตัวเจ้า ถ้าเมืองหลุดมือไปเกินครึ่ง มงกุฎจะกลับมาหาข้า']],
+  [['n', 'หอเก็บคำใต้เมฆเปิดประตูที่ปิดมาพันปี ชื่อของทั้งสิบเมืองถูกจารึกใหม่ด้วยลายมือของ{name}'],
+   ['@ท่านผู้จดจำ อาร์ไคฟ์', 'ข้าจดจำทุกคำที่อาณาจักรนี้ลืม แต่ไม่เคยมีใครจดจำแทนข้าได้ จนกระทั่งเจ้ามาถึง'],
+   ['me', 'แล้วท่านจะไปที่ไหน'],
+   ['@ท่านผู้จดจำ อาร์ไคฟ์', 'ไปพักในหน้ากระดาษสักหน้า หน้าที่เหลือเป็นของเจ้าแล้ว ผู้ปกครองสูงสุดแห่งแอสเทรียใต้เมฆ'],
+   ['n', 'อาร์ไคฟ์ยื่นปากกาขนนกสีเงินให้ แล้วเลือนหายไปในแสงของหน้ากระดาษ'],
+   ['@ท่านผู้จดจำ อาร์ไคฟ์', 'อย่าปล่อยให้เมืองถูกลืมเกินครึ่ง ไม่อย่างนั้นปากกาเล่มนี้จะกลับมาหาข้า']]
+];
+var VQ21_RECROWN = [
+  [['@สมเด็จพระราชินีเซเลสทีน', 'เจ้ากลับมาอีกครั้ง… ทั้งสิบเมืองเลือกเจ้าเหมือนเดิม'], ['n', 'มงกุฎดาวกลับมาอยู่บนศีรษะของ{name}อีกครั้ง']],
+  [['@ท่านผู้จดจำ อาร์ไคฟ์', 'ข้ายังจำเจ้าได้ ผู้ที่เคยถือปากกาเล่มนี้'], ['n', 'ปากกาขนนกสีเงินกลับมาอยู่ในมือของ{name}อีกครั้ง']]
+];
+/* เล่นฉากขึ้นครองที่ค้างอยู่ 1 ฉาก · คืน true ถ้าเริ่มเล่น (หน้าเมืองปิดไปก่อน แล้วเปิดกลับเมื่อจบ) */
+function vq21PlayCrown() {
+  var c = vq21Box();
+  if (typeof storyPlay !== 'function' || !c.sp.length) return false;
+  var k = c.sp.shift();
+  vq21Touch();
+  if (!c.sov[k]) return false;
+  var r = k ? 19 : 9;
+  var lines = (c.sc[k] > 1 ? VQ21_RECROWN : VQ21_CROWN)[k];
+  vq21Close();
+  storyPlay([{ id: 'v21crown' + k + '.' + c.sc[k], r: r, lines: lines }], function () { setTimeout(vq21Open, 200); });
+  var head = $('v10s-chapter');
+  if (head) head.textContent = '👑 ผู้ปกครองสูงสุดแห่งอาณาจักร' + VQ21_RULERS[k].realm;
+  return true;
+}
+
 function vq21Tabs() {
   return '<div class="vq21-tabs"><button class="' + (vq21Tab === 'city' ? 'on' : '') + '" data-act="tab" data-i="0">🏰 เมืองของฉัน</button>' +
     '<button class="' + (vq21Tab === 'map' ? 'on' : '') + '" data-act="tab" data-i="1">🗺️ แผนที่</button></div>';
@@ -23212,12 +23346,13 @@ function vq21MapView() {
   }
   var due = vq21TributeDue();
   if (c.own.length) {
-    html += '<div class="vq21-tax"><div><b>💰 ส่วยจากเมืองที่ยึด</b><small>' + c.own.length + ' เมือง · เก็บค้างได้ ' + VQ21.TAX_DAYS +
+    html += '<div class="vq21-tax"><div><b>💰 ส่วยจากเมืองที่ยึด' + (c.sov[0] || c.sov[1] ? ' + ส่วยหลวง' : '') + '</b><small>' + c.own.length + ' เมือง · เก็บค้างได้ ' + VQ21.TAX_DAYS +
       ' วัน</small></div>' + (due ? '<button class="btn btn-primary" data-act="trib">เก็บ 🪙 ' + vq21Fmt(due) + '</button>' :
       '<span class="vq21-tag">เก็บแล้ว</span>') + '</div>';
   }
   [0, 1].forEach(function (k) {
-    html += '<div class="vq21-mapr"><b>' + VQ21_RULERS[k].icon + ' อาณาจักร' + VQ21_RULERS[k].realm + '</b><div class="vq21-grid">';
+    html += '<div class="vq21-mapr"><b>' + VQ21_RULERS[k].icon + ' อาณาจักร' + VQ21_RULERS[k].realm + ' · ถือ ' + vq21Held(k) + '/10' +
+      (c.sov[k] ? ' · 👑 เจ้าคือผู้ปกครองสูงสุด' : '') + '</b><div class="vq21-grid">';
     for (var ch = k * 10; ch < k * 10 + 10; ch++) {
       var cls = 'npc', tag, oi = vq21OwnIdx(ch);
       if (ch === c.home) { cls = 'home'; tag = '🏰 เมืองหลัก'; }
@@ -23369,6 +23504,7 @@ function vq21Render() {
   vq21TickToast(vq21Tick(false));
   vq21Dot();
   c = vq21Box();
+  if (c.sp.length && vq21PlayCrown()) return;
   body.innerHTML = c.home < 0
     ? '<p class="vq21-intro">ผ่านบอสบทไหนแล้ว ถวายทองแด่ผู้ปกครองเพื่อขอเป็นเจ้าเมืองนั้นได้ · เลือกได้ 1 เมือง ' +
       'และบัฟประจำเมืองจะติดตัวเจ้าไปตลอด</p>' + vq21Picker('new')
@@ -23478,7 +23614,11 @@ function vq21CitySetup() {
   });
 
   // เซิร์ฟเวอร์ส่งก้อน city ที่ใหม่กว่ากลับมา (ดู vq21AdoptCity) → วาดหน้าเมืองใหม่ถ้าเปิดอยู่
-  window.VQCity = { onAdopt: function () { vq21Arm = ''; vq21Quiz = null; renderHud(); vq21Render(); } };
+  window.VQCity = {
+    onAdopt: function () { vq21Arm = ''; vq21Quiz = null; renderHud(); vq21Render(); },
+    rankTag: vq21RankTag,       // ใช้ตอนส่งเซฟขึ้นคลาวด์ (แพตช์ใน build-static)
+    rankName: vq21RankName      // ใช้ตอนวาดกระดานอันดับ
+  };
 }
 
 vq21CitySetup();
