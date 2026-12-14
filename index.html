@@ -4980,6 +4980,54 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 }
 
 
+.vq21-worldhead, .vq21-legend, .vq21-key {
+  display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap;
+}
+.vq21-worldhead { font-size: 14px; margin: 8px 0; }
+.vq21-worldhead button {
+  font: inherit; font-size: 12px; color: inherit; border: 1px solid var(--line); background: #839ac115;
+  border-radius: 12px; padding: 6px 11px; cursor: pointer;
+}
+.vq21-legend { font-size: clamp(10px, 2.65vw, 13px); margin: 9px 0; }
+.vq21-legend span { display: inline-flex; gap: 4px; align-items: center; }
+.vq21-legend span::before {
+  content: ''; height: 11px; width: 11px; background: var(--land); border: 1px solid #15335655;
+  border-radius: 4px; transform: rotate(12deg);
+}
+.vq21-world .side0, .vq21-legend .side0 { --land: #40ce99; }
+.vq21-world .side1, .vq21-legend .side1 { --land: #ffbf58; }
+.vq21-world .side2, .vq21-legend .side2 { --land: #ad95fc; }
+.vq21-world {
+  position: relative; isolation: isolate; aspect-ratio: 600/740; border-radius: 18px;
+  background: radial-gradient(ellipse at center,#279baa,#155b86 70%,#133858);
+  box-shadow: inset 0 0 0 3px #68d3e24d, 0 3px 9px #13264630; overflow: hidden;
+}
+.vq21-world svg { display: block; width: 100%; height: 100%; }
+.vq21-land { fill: var(--land); stroke: #58473288; stroke-width: 2.7; }
+.vq21-land[data-act] { cursor: pointer; }
+.vq21-land[data-act]:hover { filter: brightness(1.1); }
+.vq21-pin {
+  position: absolute; transform: translate(-50%,-50%); width: 15%; aspect-ratio: 1;
+  border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; font: inherit;
+  display: grid; place-items: center; border-radius: 50%; touch-action: manipulation;
+}
+.vq21-pin > .vq21-art:first-child { width: 100%; height: 100%; filter: drop-shadow(0 3px 2px #17334c77); }
+.vq21-pin > .vq21-art:last-child { position: absolute; width: 46%; height: 46%; top: -11%; right: -9%; }
+.vq21-pin b {
+  position: absolute; bottom: -10%; background: #162c49; color: white; line-height: 1.25;
+  border: 1px solid #fff7cd; font: bold clamp(10px, 2.75vw, 15px)/1.25 Arial,sans-serif;
+  border-radius: 20px; min-width: 1.8em; padding: 1px 4px;
+}
+.vq21-pin.chosen b { color: #152c4b; background: white; border-color: #192f51; }
+.vq21-pin:disabled { cursor: default; opacity: 1; }
+.vq21-pin:disabled > .vq21-art:first-child { width: 61%; height: 61%; filter: grayscale(.95) drop-shadow(0 2px 1px #24385970); }
+.vq21-pin:focus-visible { outline: 3px solid white; }
+.vq21-key { justify-content: center; gap: 3px; font-size: 11px; margin: 9px 0; }
+@media (max-width: 390px) {
+  .vq21-key { display: block; text-align: center; font-size: 10px; }
+  .vq21-worldhead { font-size: 13px; }
+}
+
 </style>
 </head>
 <body>
@@ -23188,11 +23236,11 @@ function vq21Open() {
   vq21Render();
   clearInterval(vq21Timer);
   vq21Timer = setInterval(function () {
-    // วาดใหม่เฉพาะตอนมีทัพเดินอยู่ และไม่ได้กำลังตอบคำถามหรือลากแถบจำนวนทหาร
+    // วาดใหม่ตอนมีทัพเดินอยู่หรือหมดเวลาป้องกัน และไม่ได้กำลังตอบคำถามหรือลากแถบจำนวนทหาร
     if ($('vq21-city').hidden) { clearInterval(vq21Timer); return; }
     var a = document.activeElement;
     if (vq21Quiz || (a && a.type === 'range')) return;
-    if (vq21Ready() && vq21Box().march) vq21Render();
+    if (vq21Ready() && (vq21Box().march || vq21RaidPhase() === 'late')) vq21Render();
   }, 30000);
 }
 function vq21Close() {
@@ -23394,6 +23442,74 @@ function vq21Left(ms) {
 function vq21Hours(h) { return h >= 1 ? (Math.round(h * 10) / 10) + ' ชม.' : Math.round(h * 60) + ' นาที'; }
 
 /* ── แผนที่ยึดเมือง ── */
+/* Political map. Geometry is fixed, control always comes from the current save. */
+var vq21ListMode = false;
+var VQ21_PINS = [
+  [139,92],[281,69],[431,104],[76,200],[213,182],[362,189],[513,196],[161,286],[308,276],[454,295],
+  [151,446],[302,463],[450,435],[86,543],[231,567],[385,552],[520,534],[155,649],[312,670],[460,635]
+];
+var VQ21_COAST = [
+  'M36 148L64 126 59 92 93 70 105 41 155 28 197 41 229 16 269 23 309 11 346 36 377 31 389 51 444 39 484 56 505 99 495 119 550 131 576 174 561 206 575 238 539 257 523 310 491 322 465 352 414 347 383 321 349 330 328 322 273 341 251 324 216 345 167 336 125 349 92 325 87 290 53 277 62 252 24 236 13 191 41 174Z',
+  'M34 508L62 486 73 432 117 409 139 378 188 389 210 408 244 402 269 419 313 396 342 402 382 379 430 394 472 377 497 403 505 448 544 466 540 484 578 498 584 550 560 570 566 595 523 609 516 650 480 695 451 683 425 710 375 699 350 723 299 716 274 730 233 708 193 711 176 698 130 710 96 675 103 646 68 619 65 590 31 573 18 540Z'
+];
+// Clip a territory along the perpendicular bisectors between neighbouring cities.
+function vq21District(p, i) {
+  var poly = [[0,0],[600,0],[600,740],[0,740]];
+  VQ21_PINS.forEach(function (q,j) {
+    if (i === j || (i < 10) !== (j < 10)) return;
+    function side(a) { return (2*a[0]-q[0]-p[0])*(q[0]-p[0]) + (2*a[1]-q[1]-p[1])*(q[1]-p[1]); }
+    var next = [];
+    poly.forEach(function (a,n) {
+      var b = poly[(n+1)%poly.length], u = side(a), v = side(b);
+      if (u <= 0) next.push(a);
+      if ((u <= 0) !== (v <= 0)) next.push([a[0]+(b[0]-a[0])*u/(u-v),a[1]+(b[1]-a[1])*u/(u-v)]);
+    });
+    poly = next;
+  });
+  return 'M' + poly.map(function (a) { return a[0].toFixed(2)+','+a[1].toFixed(2); }).join('L') + 'Z';
+}
+var VQ21_DISTRICTS = VQ21_PINS.map(vq21District);
+function vq21Control(ch) {
+  return ch === vq21Box().home || vq21OwnIdx(ch) >= 0 ? 0 : (ch < 10 ? 1 : 2);
+}
+function vq21World() {
+  var c = vq21Box(), held = [vq21Held(0),vq21Held(1)], counts = [held[0]+held[1],10-held[0],10-held[1]];
+  var names = ['คุณ',VQ21_RULERS[0].realm,VQ21_RULERS[1].realm], pins = '';
+  var svg = '<svg viewBox="0 0 600 740" aria-hidden="true"><defs>' +
+    '<pattern id="vq21waves" width="70" height="50" patternUnits="userSpaceOnUse"><path d="M4 7q7 7 14 0q7 7 14 0M39 32q7 7 14 0q7 7 14 0" stroke="#9ffafa" opacity=".23" stroke-width="2" fill="none"/></pattern>' +
+    '<pattern id="vq21veil" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#172943" stroke-width="3" opacity=".22"/></pattern>';
+  VQ21_COAST.forEach(function (d,k) { svg += '<clipPath id="vq21coast'+k+'"><path d="'+d+'"/></clipPath>'; });
+  svg += '</defs><rect width="600" height="740" fill="url(#vq21waves)"/>';
+  VQ21_COAST.forEach(function (d,k) {
+    svg += '<path d="'+d+'" stroke="#7ce2e6" stroke-width="20" opacity=".22" stroke-linejoin="round"/>' +
+      '<path d="'+d+'" stroke="#103753" transform="translate(0 6)" stroke-width="8"/>' +
+      '<path d="'+d+'" stroke="#fff2c2" stroke-width="7" stroke-linejoin="round"/><g clip-path="url(#vq21coast'+k+')">';
+    for (var ch=k*10;ch<k*10+10;ch++) {
+      var p=VQ21_PINS[ch], side=vq21Control(ch), home=ch===c.home, locked=side!==0 && !vq21Cleared(ch);
+      var selected=ch===vq21Sel, moving=c.march && c.march[0]===ch;
+      var label='บทที่ '+(ch+1)+' '+(locked?'ยังไม่ปลดล็อก':VQ21_CITIES[ch].name)+' · '+names[side]+(home?' · เมืองหลัก':'');
+      var action=' data-act="sel" data-i="'+ch+'"';
+      svg += '<path class="vq21-land side'+side+'" d="'+VQ21_DISTRICTS[ch]+'"'+(locked?'':action)+'/>';
+      if (locked) svg += '<path d="'+VQ21_DISTRICTS[ch]+'" fill="url(#vq21veil)" pointer-events="none"/>';
+      pins += '<button class="vq21-pin side'+side+(selected?' chosen':'')+'" style="left:'+p[0]/6+'%;top:'+p[1]/7.4+'%"'+action+
+        (locked?' disabled':'')+' aria-pressed="'+selected+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
+        vq21Icon(locked?'lock':VQ21_CITIES[ch].icon)+'<b>'+(ch+1)+'</b>'+
+        (home?'[[crown]]':moving?'[[march]]':side===0?'[[flag]]':'')+'</button>';
+    }
+    if (vq21Sel>=k*10 && vq21Sel<k*10+10) svg += '<path d="'+VQ21_DISTRICTS[vq21Sel]+'" fill="#fff5" stroke="#fff" stroke-width="8" pointer-events="none"/>';
+    svg += '</g>';
+  });
+  if (c.march && VQ21_PINS[c.march[0]]) {
+    var a=VQ21_PINS[c.home], b=VQ21_PINS[c.march[0]];
+    svg += '<path d="M'+a+' Q'+((a[0]+b[0])/2+42)+','+((a[1]+b[1])/2-30)+' '+b+'" stroke="#193557" stroke-width="6" stroke-dasharray="10 8" fill="none" pointer-events="none"/>';
+  }
+  return '<div class="vq21-legend">'+names.map(function (name,i) {
+    return '<span class="side'+i+'">'+name+' <b>'+counts[i]+'</b></span>';
+  }).join('')+'</div><div class="vq21-world" role="group" aria-label="แผนที่เขตปกครอง 20 เมือง">'+svg+'</svg>'+pins+'</div>'+
+    '<div class="vq21-key">[[crown]] เมืองหลัก　[[flag]] เมืองที่ยึดได้　[[lock]] ยังไม่ปลดล็อก</div>';
+}
+
+
 function vq21MapView() {
   var c = vq21Box(), html = '', now = vq21Now();
   if (c.march) {
@@ -23407,7 +23523,10 @@ function vq21MapView() {
       ' วัน</small></div>' + (due ? '<button class="btn btn-primary" data-act="trib">เก็บ [[coin]] ' + vq21Fmt(due) + '</button>' :
       '<span class="vq21-tag">เก็บแล้ว</span>') + '</div>';
   }
-  [0, 1].forEach(function (k) {
+  html += '<div class="vq21-worldhead"><b>เขตปกครอง · ' + (vq21Held(0)+vq21Held(1)) + '/20 เมือง</b>' +
+    '<button data-act="mapmode">' + (vq21ListMode ? 'ดูแผนที่ใหญ่' : 'ดูรายเมือง') + '</button></div>';
+  if (!vq21ListMode) html += vq21World();
+  else [0, 1].forEach(function (k) {
     html += '<div class="vq21-mapr"><b>' + vq21Icon(VQ21_RULERS[k].icon) + ' อาณาจักร' + VQ21_RULERS[k].realm + ' · ถือ ' + vq21Held(k) + '/10' +
       (c.sov[k] ? ' · [[crown]] เจ้าคือผู้ปกครองสูงสุด' : '') + '</b><div class="vq21-grid">';
     for (var ch = k * 10; ch < k * 10 + 10; ch++) {
@@ -23423,13 +23542,16 @@ function vq21MapView() {
     }
     html += '</div></div>';
   });
-  if (vq21Sel >= 0 && vq21Sel !== c.home) html += vq21TargetView(vq21Sel);
+  if (vq21Sel === c.home) html += '<div class="vq21-target"><b>[[crown]] ' + VQ21_CITIES[c.home].name +
+    '</b><small>เมืองหลักของคุณ · ทหาร ' + vq21Fmt(c.t[0]) + ' นาย</small></div>';
+  else if (vq21Sel >= 0 && (!vq21Control(vq21Sel) || vq21Cleared(vq21Sel))) html += vq21TargetView(vq21Sel);
   return html;
 }
 
 function vq21TargetView(ch) {
   var c = vq21Box(), city = VQ21_CITIES[ch], oi = vq21OwnIdx(ch), html = '<div class="vq21-target"><b>' + vq21Icon(city.icon) + ' บทที่ ' + (ch + 1) +
     ' · ' + city.name + '</b>';
+  if (oi < 0) html += '<small>เขตปกครองของ' + vq21RulerOf(ch).name + '</small>';
   if (oi >= 0) {
     html += '<small>เมืองที่เจ้ายึดไว้ · ส่วย ' + vq21Fmt(vq21TributeOf(ch)) + ' ทอง/วัน · ทหารเฝ้า ' + vq21Fmt(c.own[oi][1]) +
       ' นาย (พลัง ' + vq21Fmt(Math.round(vq21SquadPower(c.own[oi][1]))) + ')</small>';
@@ -23572,6 +23694,8 @@ function vq21Act(act, i) {
   var res = null;
   if (act === 'retry') { if (typeof vq21Ping === 'function') vq21Ping(); setTimeout(vq21Render, 1800); return; }
   if (act === 'tab') { vq21Tab = i ? 'map' : 'city'; vq21Picking = false; vq21Arm = ''; SFX.ui(); vq21Render(); $('vq21-body').scrollTop = 0; return; }
+  if (act === 'mapmode') { vq21ListMode = !vq21ListMode; SFX.ui(); vq21Render(); return; }
+  if (act === 'sel' && (i < 0 || i >= 20 || (vq21Control(i) && !vq21Cleared(i)))) return;
   if (act === 'sel') { vq21Sel = vq21Sel === i ? -1 : i; vq21Send = 0; SFX.ui(); vq21Render(); var tv = document.querySelector('.vq21-target'); if (tv) tv.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   if (act === 'march') {
     res = vq21March(i, vq21Send);
@@ -23678,6 +23802,7 @@ function vq21CitySetup() {
     rankName: vq21RankName      // ใช้ตอนวาดกระดานอันดับ
   };
 }
+
 
 vq21CitySetup();
 /* V21_CITY_END */
