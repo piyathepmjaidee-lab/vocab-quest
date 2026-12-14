@@ -10315,6 +10315,29 @@ function cloudSave() {
   cloudTimer = setTimeout(cloudSaveNow, 20000);
 }
 
+/* V21 เวลาเซิร์ฟเวอร์ · ดู V21-README.md หัวข้อ 11.1 */
+var vq21Off = null;
+function vq21Clock(res) {
+  if (res && typeof res.now === 'number' && res.now > 1.6e12) vq21Off = res.now - Date.now();
+}
+window.VQTime = {
+  ready: function () { return vq21Off !== null; },
+  now: function () { return vq21Off === null ? null : Date.now() + vq21Off; }
+};
+function vq21Ping() {
+  if (!CLOUD_URL || navigator.onLine === false || document.hidden) return;
+  fetch(CLOUD_URL + '?action=time').then(function (r) { return r.json(); }).then(vq21Clock).catch(function () {});
+}
+setTimeout(vq21Ping, 2500);
+setInterval(vq21Ping, 600000);   // นาฬิกาเครื่องถูกเลื่อนระหว่างเล่นได้ — เทียบใหม่ทุก 10 นาที
+/* เซิร์ฟเวอร์เก็บก้อน city ของตัวเองไว้เพราะของเครื่องนี้เก่ากว่า — รับมาใช้ ไม่ส่งของเก่าซ้ำ */
+function vq21AdoptCity(res) {
+  if (!res || !res.cityKept || !res.city || typeof res.city !== 'object' || !save) return;
+  save.city = res.city;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  if (window.VQCity && window.VQCity.onAdopt) window.VQCity.onAdopt();
+}
+
 function cloudSaveNow() {
   if (v8Practice) return;
   if (window.isVisiting || !CLOUD_URL) return;
@@ -10347,6 +10370,8 @@ function cloudSaveNow() {
   fetch(CLOUD_URL, opt)
     .then(function (r) { return r.json(); })
     .then(function (res) {
+      vq21Clock(res);
+      vq21AdoptCity(res);
       /* ของเดิมไม่อ่านคำตอบเลย เซิร์ฟเวอร์จึงปฏิเสธได้เงียบ ๆ แล้วเด็กเล่นต่อทั้งคาบ
          โดยไม่มีอะไรถูกสำรองขึ้นคลาวด์เลยสักครั้ง — เงียบแบบนี้คือกรณีที่แย่ที่สุด
          เซฟใหญ่เกินโควตาเป็นปัญหาถาวรที่ต้องบอกให้รู้ ส่วนชนล็อกเป็นเรื่องชั่วคราว
@@ -10393,6 +10418,7 @@ function cloudLoad(code, force) {
   return fetch(CLOUD_URL + '?action=load&code=' + encodeURIComponent(code))
     .then(function (r) { return r.json(); })
     .then(function (res) {
+      vq21Clock(res);
       if (!res.ok) {
         if (!force) toast('ไม่พบรหัสนี้ในคลาวด์');
         /* ต้องแยกให้ออกระหว่าง 'เซิร์ฟเวอร์ตอบว่าไม่มีบัญชีนี้จริง ๆ' กับ
