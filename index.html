@@ -5068,6 +5068,45 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-from > span { font-weight: 700; font-size: .85em; }
 .vq21-from .btn.on { background: #193557; color: #fff; border-color: #193557; }
 
+/* Live travel overlay */
+.trip0 { --route:#ffb549; }
+.trip1 { --route:#61efff; }
+.vq21-trips { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:6px; }
+.vq21-trip {
+  font:inherit; font-size:12px; text-align:left; background:#12233e; color:#f1f6ff; padding:7px 10px;
+  border:1px solid #475779; border-left:4px solid var(--route); border-radius:12px; cursor:pointer;
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 6px;
+}
+.vq21-trip[aria-pressed=true],.vq21-trip:hover { border-color:var(--route); background:#203453; }
+.vq21-trip strong,.trip-pct { color:var(--route); font-size:13px; }
+.vq21-trip span,.vq21-trip small { grid-column:1/-1; }
+.vq21-trip small { color:#d4e1f4; font-size:11px; font-variant-numeric:tabular-nums; }
+.trip-meter { height:4px; background:#435775; border-radius:5px; overflow:hidden; margin:2px 0; }
+.trip-meter i { display:block; height:100%; background:var(--route); }
+.vq21-hint { text-align:center; font-size:11px; color:var(--muted); margin:6px 0; }
+.vq21-routes,.vq21-unit { position:absolute; pointer-events:none; }
+.vq21-routes { inset:0; }
+.trip-base { stroke:#102945; stroke-width:12; }
+.trip-flow { stroke:var(--route); stroke-width:5; stroke-dasharray:9 15; animation:vq21Flow 1.2s linear infinite; }
+.trip-done { stroke:var(--route); stroke-width:7; }
+.trip-beacon { stroke:var(--route); stroke-width:6; filter:drop-shadow(0 0 3px #102945); animation:vq21Beacon 1.6s ease-in-out infinite alternate; }
+.vq21-unit {
+  width:8%; aspect-ratio:1; border-radius:50%; background:#102945; box-shadow:0 2px 5px #071a35aa;
+  transform:translate(-50%,-50%); display:grid; place-items:center; border:2px solid var(--route);
+}
+.vq21-unit .vq21-art { width:92%; height:92%; animation:vq21Step .48s ease-in-out infinite alternate; }
+.vq21-unit.trip1 .vq21-art { animation-duration:1s; }
+.vq21-unit::after {
+  content:""; position:absolute; inset:-44%; background:var(--route); clip-path:polygon(79% 35%,99% 50%,79% 65%);
+  transform:rotate(var(--dir)); filter:drop-shadow(0 1px 1px #102945);
+}
+@keyframes vq21Flow { to { stroke-dashoffset:-24; } }
+@keyframes vq21Beacon { to { opacity:.55; stroke-width:10; } }
+@keyframes vq21Step { from { transform:translateY(3%) rotate(-5deg); } to { transform:translateY(-7%) rotate(5deg); } }
+@media (prefers-reduced-motion:reduce) {
+  .trip-flow,.trip-beacon,.vq21-unit .vq21-art { animation:none; }
+}
+
 </style>
 </head>
 <body>
@@ -22977,7 +23016,7 @@ function vq21DrillWords(n) {
 
 /* ══════════ เฟส 5 · แผนที่ · ยกทัพ · ยึดเมือง · ส่วย ══════════
    c.own   = [[บท, ทหารเฝ้า, วันเก็บส่วยล่าสุด], ...]
-   c.march = [เป้า, จำนวน, เวลาถึง(ms), 'a' บุก | 'r' เสริมกำลัง] · ยกได้ทีละทัพ
+   c.march = [เป้า, จำนวน, เวลาถึง(ms), 'a' บุก | 'r' เสริมกำลัง, from, ฝีมือ, เวลาออก, บทต้นทาง] · ยกได้ทีละทัพ
    c.hurt  = [[บท, พลังที่เหลือ, เวลาที่ถูกตี(ms)], ...] กองรักษาการณ์ NPC ที่บาดเจ็บ ฟื้นเต็มใน 24 ชม.
    c.n     = เลขลำดับศึก ใช้เป็น seed สุ่ม — ทุกเครื่องได้ผลเดียวกัน (สเปก 11.2)
    ทหารทุกกองใช้ฝีมือและขวัญร่วมกัน (c.t[1], c.t[2]) · c.t[0] = ทหารที่เมืองหลักเท่านั้น */
@@ -23272,7 +23311,8 @@ function vq21March(ch, n, from) {
   var kind = vq21OwnIdx(ch) >= 0 ? 'r' : 'a';
   if (kind === 'a') vq21PactBreak(ch);
   if (from >= 0) c.own[fk][1] -= n; else c.t[0] -= n;
-  c.march = [ch, n, vq21Now() + Math.round(vq21MarchHours(ch, from) * 3600000), kind, from, skill];
+  var start = vq21Now();
+  c.march = [ch, n, start + Math.round(vq21MarchHours(ch, from) * 3600000), kind, from, skill, start, from < 0 ? c.home : from];
   vq21Touch();
   return { ok: true, kind: kind, at: c.march[2] };
 }
@@ -23593,7 +23633,7 @@ function vq21RankName(cls) {
 }
 
 /* ══════════ V21.2 · สอดแนม ══════════
-   c.spy   = [เป้า, ขั้น, ข้อที่ถูก, เวลาถึง(ms), เวลากลับ(ms), ผล, เลขภารกิจ]
+   c.spy   = [เป้า, ขั้น, ข้อที่ถูก, เวลาถึง(ms), เวลากลับ(ms), ผล, เลขภารกิจ, เวลาออก, บทต้นทาง]
              ขั้น 0 = จ่ายทองแล้ว กำลังตอบศัพท์ (ช่อง 3 = เวลาที่จ่าย) · 1 = เดินทางไป · 2 = แฝงตัวเสร็จ กำลังเดินทางกลับ
              ผล: null = ยังไม่ถึง · [1, รายงาน] สำเร็จ · [0] ถูกจับ · [2] เมืองไม่ใช่ NPC แล้ว
    c.intel[บท] = [วันที่, พลังต่ำ, พลังสูง, ทหารต่ำ, ทหารสูง, กำแพง, ค่าย, ขวัญ, เจ้าของ] (กำแพง/ค่าย/ขวัญ = -1 ถ้าไม่ชัด)
@@ -23636,6 +23676,7 @@ function vq21SpyBrief(correct) {
   var now = vq21Now(), h = vq21SpyHours(s[0]) * 3600000;
   s[1] = 1; s[2] = Math.max(0, Math.min(VQ21.DRILL_Q, Math.floor(correct || 0)));
   s[3] = now + Math.round(h); s[4] = now + Math.round(2 * h);
+  s[7] = now; s[8] = c.home;
   vq21Touch();
   return { ok: true, at: s[3], back: s[4], chance: vq21SpyChance(s[2]) };
 }
@@ -24151,19 +24192,28 @@ var vq21Timer = 0;        // ตัวจับเวลาวาดนับถ
 function vq21Fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 
 function vq21Open() {
+  vq21Focus = -1;
   vq21Arm = '';
   vq21Picking = false;
   $('vq21-city').hidden = false;
   if (!vq21Ready() && typeof vq21Ping === 'function') { vq21Ping(); setTimeout(vq21Render, 1800); }
   vq21Render();
   clearInterval(vq21Timer);
+  var refresh = 0;
   vq21Timer = setInterval(function () {
     // วาดใหม่ตอนมีทัพเดินอยู่หรือหมดเวลาป้องกัน และไม่ได้กำลังตอบคำถามหรือลากแถบจำนวนทหาร
     if ($('vq21-city').hidden) { clearInterval(vq21Timer); return; }
-    var a = document.activeElement;
-    if (vq21Quiz || (a && a.type === 'range')) return;
-    if (vq21Ready() && (vq21Box().march || vq21Box().spy || vq21RaidPhase() === 'late')) vq21Render();
-  }, 30000);
+    if (vq21Quiz || !vq21Ready()) return;
+    var c=vq21Box(), now=vq21Now(), a=document.activeElement;
+    var trips=vq21Tab==='map' && c.home>=0 ? vq21Trips(c) : [];
+    var due=trips.some(function(t){return now>=t.end;});
+    if (trips.length) vq21UpdateTrips($('vq21-body'),trips,now);
+    if (a && a.type==='range' && !due) return;
+    if (due || ++refresh>=30) {
+      refresh=0;
+      if (c.march || c.spy || vq21RaidPhase()==='late') vq21Render();
+    }
+  }, 1000);
 }
 function vq21Close() {
   if (vq21Quiz) vq21QuizEnd();            // ปิดกลางคัน = ได้ฝีมือตามข้อที่ตอบถูกไปแล้ว
@@ -24477,7 +24527,81 @@ function vq21WarNews() {
     return '<div><small>' + vq21DayName(l[0]) + '</small>' + esc(l[1]) + '</div>';
   }).join('') + '</div>';
 }
-function vq21World() {
+/* Travel uses server time. Never expose the scout's pending report. */
+var vq21Focus = -1;
+function vq21Trips(c) {
+  var trips = [], m = c.march, s = c.spy;
+  if (m && VQ21_PINS[m[0]]) {
+    var from = vq21MarchFrom(m), old = typeof m[6] !== 'number';
+    trips.push({id:0, from:VQ21_PINS[m[7]] ? m[7] : from < 0 ? c.home : from, to:m[0],
+      start:old ? m[2] - Math.round(vq21MarchHours(m[0],from)*3600000) : m[6], end:m[2], approx:old,
+      label:(m[3]==='r'?'ทัพเสริม':'ทัพบุก')+' '+vq21Fmt(m[1])+' นาย', icon:m[3]==='r'?'shield':'march'});
+  }
+  if (s && s[1] && VQ21_PINS[s[0]]) {
+    var back = s[1]===2, origin = VQ21_PINS[s[8]] ? s[8] : c.home;
+    trips.push({id:1, from:back?s[0]:origin, to:back?c.home:s[0], back:back,
+      start:back?s[3]:typeof s[7]==='number'?s[7]:2*s[3]-s[4], end:back?s[4]:s[3],
+      label:back?'สอดแนม · ขากลับ':'สอดแนม · ขาไป', icon:'target',
+      note:back?'รอรายงานเมื่อครบเวลา':'กำหนดกลับ '+vq21ClockText(s[4])+' น.'});
+  }
+  return trips.filter(function(t){ return VQ21_PINS[t.from] && t.end>t.start; });
+}
+function vq21Progress(t,now) {
+  return Math.max(0,Math.min(1,(now-t.start)/(t.end-t.start)));
+}
+function vq21TripCard(t) {
+  function city(i){ return (i+1)+' '+esc(VQ21_CITIES[i].name); }
+  return '<button class="vq21-trip trip'+t.id+'" data-act="track" data-i="'+t.id+'" aria-pressed="'+(vq21Focus===t.id)+'">'+
+    '<strong>[['+t.icon+']] '+t.label+'</strong><b class="trip-pct"></b>'+
+    '<span>'+city(t.from)+' → '+city(t.to)+'</span><span class="trip-meter"><i></i></span>'+
+    '<small><time></time> · ถึง '+vq21ClockText(t.end)+' น.'+(t.note?' · '+t.note:'')+'</small></button>';
+}
+// Choose a clear bend around intermediate pins. Reverse the same curve on return.
+function vq21Curve(t) {
+  var a=VQ21_PINS[t.back?t.to:t.from], b=VQ21_PINS[t.back?t.from:t.to];
+  var dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy)||1, best=Infinity, path;
+  [65,110,165,225].forEach(function(offset){
+    var bend=offset*(t.id?-1:1), cost=offset;
+    var x=(a[0]+b[0])/2-dy*bend/len, y=(a[1]+b[1])/2+dx*bend/len;
+    for(var j=1;j<32;j++){
+      var u=j/32, v=1-u, px=v*v*a[0]+2*u*v*x+u*u*b[0], py=v*v*a[1]+2*u*v*y+u*u*b[1];
+      if(px<30||px>570||py<30||py>710) cost+=10000;
+      VQ21_PINS.forEach(function(p){
+        if(p!==a && p!==b) cost+=Math.max(0,62-Math.hypot(px-p[0],py-p[1]))*4;
+      });
+    }
+    if(cost<best){ best=cost; path='M'+(t.back?b:a)+' Q'+x+','+y+' '+(t.back?a:b); }
+  });
+  return path;
+}
+function vq21Route(t) {
+  if(t.from===t.to) return '';
+  var d=vq21Curve(t), p=VQ21_PINS[t.to];
+  return '<g class="trip'+t.id+' vq21-route" fill="none" stroke-linecap="round">'+
+    '<circle class="trip-beacon" cx="'+p[0]+'" cy="'+p[1]+'" r="49"/>'+
+    '<path class="trip-base" d="'+d+'"/><path class="trip-flow" d="'+d+'"/>'+
+    '<path class="trip-done" d="'+d+'"/></g>';
+}
+function vq21UpdateTrips(body, trips, now) {
+  trips.forEach(function(t){
+    var card=body.querySelector('.vq21-trip.trip'+t.id);
+    if(!card) return;
+    var f=vq21Progress(t,now), left=Math.max(0,Math.ceil((t.end-now)/1000));
+    card.querySelector('.trip-pct').textContent=(t.approx?'≈ ':'')+Math.floor(f*100)+'%';
+    card.querySelector('.trip-meter i').style.width=(100*f)+'%';
+    card.querySelector('time').textContent='เหลือ '+Math.floor(left/3600)+':'+String(Math.floor(left/60)%60).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+    var path=body.querySelector('.trip'+t.id+' .trip-done');
+    if(!path) return;
+    var len=path.getTotalLength(), dist=len*f, p=path.getPointAtLength(dist);
+    var a=path.getPointAtLength(Math.max(0,dist-1)), b=path.getPointAtLength(Math.min(len,dist+1));
+    path.style.strokeDasharray=dist+' '+(len+1);
+    var unit=body.querySelector('.vq21-unit.trip'+t.id);
+    unit.style.left=p.x/6+'%'; unit.style.top=p.y/7.4+'%';
+    unit.style.setProperty('--dir',Math.atan2(b.y-a.y,b.x-a.x)+'rad');
+  });
+}
+function vq21World(trips) {
+  trips = trips || vq21Trips(vq21Box());
   vq21NpcSyncAll();
   var c = vq21Box(), held = [vq21Held(0),vq21Held(1)], counts = [held[0]+held[1],10-held[0],10-held[1]];
   var names = ['คุณ',VQ21_RULERS[0].realm,VQ21_RULERS[1].realm], pins = '', tint = '';
@@ -24508,25 +24632,20 @@ function vq21World() {
     if (vq21Sel>=k*10 && vq21Sel<k*10+10) svg += '<path d="'+VQ21_DISTRICTS[vq21Sel]+'" fill="#fff5" stroke="#fff" stroke-width="8" pointer-events="none"/>';
     svg += '</g>';
   });
-  if (c.march && VQ21_PINS[c.march[0]]) {
-    var a=VQ21_PINS[vq21MarchFrom(c.march) >= 0 ? vq21MarchFrom(c.march) : c.home], b=VQ21_PINS[c.march[0]];
-    svg += '<path d="M'+a+' Q'+((a[0]+b[0])/2+42)+','+((a[1]+b[1])/2-30)+' '+b+'" stroke="#193557" stroke-width="6" stroke-dasharray="10 8" fill="none" pointer-events="none"/>';
-  }
+
+  var visible=trips.filter(function(t){return vq21Focus<0||t.id===vq21Focus;});
+  var overlay=visible.length?'<svg class="vq21-routes" viewBox="0 0 600 740" aria-hidden="true">'+visible.map(vq21Route).join('')+'</svg>'+
+    visible.map(function(t){return t.from===t.to?'':'<span aria-hidden="true" class="vq21-unit trip'+t.id+'">[['+(t.id?t.icon:'troops')+']]</span>';}).join(''):'';
   return '<div class="vq21-legend">'+names.map(function (name,i) {
     return '<span class="side'+i+'">'+name+' <b>'+counts[i]+'</b></span>';
-  }).join('')+'</div><div class="vq21-world" role="group" aria-label="แผนที่เขตปกครอง 20 เมือง">'+svg+'</svg>'+pins+'</div>'+
+  }).join('')+'</div><div class="vq21-world" role="group" aria-label="แผนที่เขตปกครอง 20 เมือง">'+svg+'</svg>'+pins+overlay+'</div>'+
     '<div class="vq21-key">[[crown]] เมืองหลัก　[[flag]] เมืองที่ยึดได้　[[lock]] ยังไม่ปลดล็อก</div>';
 }
 
 
 function vq21MapView() {
-  var c = vq21Box(), html = '', now = vq21Now();
-  if (c.march) {
-    var m = c.march;
-    html += '<div class="vq21-marchbar">' + (m[3] === 'r' ? '[[shield]] ทัพเสริม ' : '[[battle]] ทัพบุก ') + vq21Fmt(m[1]) + ' นาย ' + (vq21MarchFrom(m) >= 0 ? 'จาก' + VQ21_CITIES[vq21MarchFrom(m)].name + ' ' : '') + '→ ' +
-      VQ21_CITIES[m[0]].name + '<small>ถึงในอีก ' + vq21Left(m[2] - now) + ' (' + vq21ClockText(m[2]) + ' น.) · ตัดสินผลเองตอนทัพถึง ไม่ต้องออนไลน์</small></div>';
-  }
-  html += vq21SpyBar();
+  var c = vq21Box(), html = '', trips = vq21Trips(c);
+  if (!trips.some(function(t){return t.id===vq21Focus;})) vq21Focus=-1;
   var due = vq21TributeDue();
   if (c.own.length) {
     html += '<div class="vq21-tax"><div><b>[[tribute]] ส่วยจากเมืองที่ยึด' + (c.sov[0] || c.sov[1] ? ' + ส่วยหลวง' : '') + '</b><small>' + c.own.length + ' เมือง · เก็บค้างได้ ' + VQ21.TAX_DAYS +
@@ -24535,7 +24654,10 @@ function vq21MapView() {
   }
   html += '<div class="vq21-worldhead"><b>เขตปกครอง · ' + (vq21Held(0)+vq21Held(1)) + '/20 เมือง</b>' +
     '<button data-act="mapmode">' + (vq21ListMode ? 'ดูแผนที่ใหญ่' : 'ดูรายเมือง') + '</button></div>';
-  if (!vq21ListMode) html += vq21World() + '<div class="vq21-key">ขอบสีเดียวกัน = เมืองของลอร์ดคนเดียวกัน</div>';
+  if (trips.length) html += '<div class="vq21-trips">'+trips.map(vq21TripCard).join('')+'</div>'+
+    '<div class="vq21-hint">'+(vq21ListMode?'แตะภารกิจเพื่อดูเส้นทาง':vq21Focus<0?'แตะภารกิจเพื่อเน้นเส้นทาง':'แตะภารกิจเดิมเพื่อดูทั้งหมด')+
+    (vq21ListMode?'':' · เส้นทึบผ่านแล้ว · เส้นประยังไม่ถึง')+'</div>';
+  if (!vq21ListMode) html += vq21World(trips) + '<div class="vq21-key">ขอบสีเดียวกัน = เมืองของลอร์ดคนเดียวกัน</div>';
   else [0, 1].forEach(function (k) {
     html += '<div class="vq21-mapr"><b>' + vq21Icon(VQ21_RULERS[k].icon) + ' อาณาจักร' + VQ21_RULERS[k].realm + ' · ถือ ' + vq21Held(k) + '/10' +
       (c.sov[k] ? ' · [[crown]] เจ้าคือผู้ปกครองสูงสุด' : '') + '</b><div class="vq21-grid">';
@@ -24560,14 +24682,6 @@ function vq21MapView() {
 }
 
 /* ── สอดแนม ── */
-function vq21SpyBar() {
-  var sp = vq21Box().spy, now = vq21Now();
-  if (!sp || sp[1] === 0) return '';
-  var nm = VQ21_CITIES[sp[0]].name;
-  return '<div class="vq21-marchbar">[[target]] สายลับ' + (sp[1] === 1 ? 'กำลังเดินทางไป' : 'กำลังเดินทางกลับจาก') + nm +
-    '<small>' + (sp[1] === 1 ? 'ถึงในอีก ' + vq21Left(sp[3] - now) + ' · ' : '') + 'กลับถึงในอีก ' + vq21Left(sp[4] - now) +
-    ' (' + vq21ClockText(sp[4]) + ' น.) · ไม่รู้ผลจนกว่าจะกลับมา</small></div>';
-}
 function vq21IntelView(ch) {
   var it = vq21Box().intel[ch];
   if (!it) return '<small>[[mystery]] ยังไม่มีรายงานสายลับของเมืองนี้</small>';
@@ -24785,6 +24899,7 @@ function vq21QuizEnd() {
     if (dr) { if (dr.m <= 0.4) SFX.win(); vq21Toast('[[check]] รับมือ' + VQ21_DISASTERS[dr.kind].name + ' ตอบถูก ' + q.ok + ' ข้อ · เสียหายเหลือ ' + Math.round(dr.m * 100) + '% · ' + vq21DisText(dr)); }
   } else if (q.mode === 'spy') {
     var b = vq21SpyBrief(q.ok);
+    if (b.ok) vq21Focus=-1;
     if (b.ok) { SFX.ready(); vq21Toast('[[target]] สายลับออกเดินทางแล้ว · ถึง ' + vq21ClockText(b.at) + ' น. กลับ ' + vq21ClockText(b.back) + ' น. · โอกาสรอดสูงสุด ' + Math.round(b.chance * 100) + '% (กำแพงเมืองนั้นยิ่งสูงยิ่งลดลง)'); }
   } else if (q.city !== undefined) {
     var orr = vq21OwnDrillDone(q.city, q.ok);
@@ -24818,19 +24933,27 @@ function vq21Render() {
     ? '<p class="vq21-intro">ผ่านบอสบทไหนแล้ว ถวายทองแด่ผู้ปกครองเพื่อขอเป็นเจ้าเมืองนั้นได้ · เลือกได้ 1 เมือง ' +
       'และบัฟประจำเมืองจะติดตัวเจ้าไปตลอด</p>' + vq21Picker('new')
     : vq21CityView());
+  if (vq21Tab==='map' && c.home>=0) vq21UpdateTrips(body,vq21Trips(c),vq21Now());
 }
 
 function vq21Act(act, i) {
   var res = null;
   if (act === 'retry') { if (typeof vq21Ping === 'function') vq21Ping(); setTimeout(vq21Render, 1800); return; }
   if (act === 'tab') { vq21Tab = i ? 'map' : 'city'; vq21Picking = false; vq21Arm = ''; SFX.ui(); vq21Render(); $('vq21-body').scrollTop = 0; return; }
+  if (act === 'track') {
+    vq21Focus = vq21Focus===i && !vq21ListMode ? -1 : i;
+    vq21ListMode=false; SFX.ui(); vq21Render();
+    var map=$('vq21-body').querySelector('.vq21-world');
+    if(map) map.scrollIntoView({block:'nearest'});
+    return;
+  }
   if (act === 'mapmode') { vq21ListMode = !vq21ListMode; SFX.ui(); vq21Render(); return; }
   if (act === 'sel' && (i < 0 || i >= 20 || (vq21Control(i) && !vq21Cleared(i)))) return;
   if (act === 'from') { vq21From = i; vq21Send = 0; SFX.ui(); vq21Render(); return; }
   if (act === 'sel') { vq21Sel = vq21Sel === i ? -1 : i; vq21Send = 0; SFX.ui(); vq21Render(); var tv = document.querySelector('.vq21-target'); if (tv) tv.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   if (act === 'march') {
     res = vq21March(i, vq21Send, vq21From);
-    if (res.ok) { SFX.ready(); vq21Toast((res.kind === 'a' ? '[[battle]] ยกทัพแล้ว ถึงเวลา ' : '[[shield]] ส่งทัพเสริมแล้ว ถึงเวลา ') + vq21ClockText(res.at) + ' น.'); vq21Send = 0; }
+    if (res.ok) { vq21Focus=-1; SFX.ready(); vq21Toast((res.kind === 'a' ? '[[battle]] ยกทัพแล้ว ถึงเวลา ' : '[[shield]] ส่งทัพเสริมแล้ว ถึงเวลา ') + vq21ClockText(res.at) + ' น.'); vq21Send = 0; }
   }
   if (act === 'withdraw') { res = vq21Withdraw(i); if (res.ok) { SFX.ui(); vq21Toast('[[return]] ถอนทหาร ' + res.n + ' นายกลับเมืองหลัก' + (res.left ? ' · ค่ายเต็ม อีก ' + res.left + ' นายยังเฝ้าเมืองต่อ' : '')); } }
   if (act === 'trib') { res = vq21CollectTribute(); if (res.ok) { SFX.win(); vq21Toast('[[tribute]] เก็บส่วย +' + vq21Fmt(res.gold) + ' ทอง'); } }
