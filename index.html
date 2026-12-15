@@ -5060,6 +5060,9 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-dip { margin: 8px 0; padding: 8px 10px; border-radius: 12px; background: #fff6e0; border: 1px solid #f0d58f; }
 .vq21-dip b, .vq21-dip small { display: block; }
 .vq21-dip .vq21-move { margin-top: 6px; }
+/* V21.5 เมืองที่ยึดเต็มรูปแบบ */
+.vq21-ownc { margin-top: 8px; }
+.vq21-target .vq21-blds { margin-top: 4px; }
 
 </style>
 </head>
@@ -22562,7 +22565,11 @@ var VQ21 = {
   /* ── แม่ทัพตามคลาสฮีโร่ (V21.4) ── ตัวคูณของคลาส 4 = ค่าคลาส 3 × GEN_T4 */
   GEN_T4: 1.5,
   /* ── พัฒนาเมืองที่ยึด (V21.4) ── */
-  OWN_WALL: [3, 0.15],     // กำแพงเมืองที่ยึด: สูงสุด 3 ระดับ ระดับละ +15% พลังเฝ้าเมือง
+  OWN_WALL: [3, 0.15],     // (V21.4 เดิม · ใช้แค่ย้ายเซฟเก่า) กำแพงเมืองที่ยึด ระดับละ +15%
+  /* ── เมืองที่ยึดเป็นเมืองเต็มรูปแบบ (V21.5) ── กำแพง/ค่าย/ตลาด แบบเดียวกับเมืองหลัก + หอสังเกตการณ์ + ค่ายรับรองทัพเสริม */
+  OWN_BLD: [0, 1, 3],      // สิ่งก่อสร้างของเมืองที่ยึด = ช่องใน VQ21_BUILDINGS (คลังมีแค่เมืองหลัก เพราะทองเก็บรวมที่เมืองหลัก)
+  OWN_BCOST: 0.5,          // ค่าอัปสิ่งก่อสร้างเมืองที่ยึด = ราคาเมืองหลัก × ค่านี้
+  HOSTEL: [3, 0.5, 600],   // ค่ายรับรองทัพเสริม: สูงสุด 3 ระดับ · รับทัพเสริมเกินเพดานค่ายได้อีก 50% ของเพดานพื้นฐาน/ระดับ · ราคา (ระดับใหม่) × 600
   OWN_TOWER: [2, 2],       // หอสังเกตการณ์: สูงสุด 2 ระดับ ระดับละรู้ข่าวทัพศัตรูเร็วขึ้น 2 ชม.
   OWN_COST: [100, 15, 120], // ค่ากำแพง = (ระดับใหม่) × (ค่าแรก + ค่าที่สอง × บท) · ค่าหอ = (ระดับใหม่) × ค่าที่สาม
   /* ── การทูตกับลอร์ด NPC (V21.4) ── */
@@ -22631,6 +22638,7 @@ function vq21Box() {
   if (!Array.isArray(c.rt) || c.rt.length !== 2) c.rt = [0, 0];
   if (!Array.isArray(c.sc) || c.sc.length !== 2) c.sc = [0, 0];
   if (!Array.isArray(c.sp)) c.sp = [];
+  c.own.forEach(function (o) { vq21OwnX(o, c); });
   if (c.spy !== undefined && c.spy !== null && !Array.isArray(c.spy)) c.spy = null;
   if (!Array.isArray(c.intel) || c.intel.length !== VQ21_CITIES.length) c.intel = VQ21_CITIES.map(function () { return null; });
   return c;
@@ -22685,6 +22693,7 @@ function vq21Offer(ch) {
     c.t[2] = Math.floor(c.t[2] / 2);
   }
   var old = c.home, held = moving ? vq21OwnIdx(ch) : -1, guard = held >= 0 ? c.own[held][1] : 0;
+  if (guard) { var gk = vq21OwnX(c.own[held]).k; c.t[1] = Math.round((c.t[1] * c.t[0] + gk * guard) / Math.max(1, c.t[0] + guard)); }
   if (held >= 0) c.own.splice(held, 1);
   c.home = ch;
   if (guard) vq21HomeIn(guard);                    // ย้ายเข้าเมืองที่ยึดไว้: ทหารเฝ้ารวมเข้าทัพหลัก (ไม่เกินเพดานเมืองใหม่)
@@ -23265,6 +23274,7 @@ function vq21Withdraw(ch) {
   if (k < 0 || c.own[k][1] <= 0) return { ok: false, err: 'troops' };
   var n = Math.min(c.own[k][1], vq21Room());
   if (n <= 0) return { ok: false, err: 'cap' };
+  c.t[1] = Math.round((c.t[1] * c.t[0] + vq21OwnX(c.own[k]).k * n) / Math.max(1, c.t[0] + n));
   c.t[0] += n; c.own[k][1] -= n;
   vq21Touch();
   return { ok: true, n: n, left: c.own[k][1] };
@@ -23287,7 +23297,12 @@ function vq21Arrive() {
   c.march = null;
   var ch = m[0], name = VQ21_CITIES[ch].name, k = vq21OwnIdx(ch), out;
   if (m[3] === 'r' || k >= 0) {                    // เสริมกำลัง (หรือเมืองเป็นของเราแล้วระหว่างทาง)
-    if (k >= 0) { c.own[k][1] += m[1]; vq21Log('🛡️ ทัพ ' + m[1] + ' นายถึง' + name + ' เข้าประจำการแล้ว'); }
+    if (k >= 0) {
+      var o = c.own[k], room = Math.max(0, vq21OwnCap(o) + vq21OwnHostel(o) - o[1]), take = Math.min(m[1], room);
+      vq21OwnMix(o, take, c.t[1]);
+      vq21Log('🛡️ ทัพ ' + take + ' นายถึง' + name + ' เข้าประจำการแล้ว' + (take < m[1] ? ' · ที่พักเต็ม อีก ' + (m[1] - take) + ' นายเดินทางกลับเมืองหลัก (สร้างค่ายรับรองทัพเสริมเพื่อรับเพิ่ม)' : ''));
+      if (take < m[1]) vq21HomeIn(m[1] - take);
+    }
     else { vq21Log('🛡️ ทัพ ' + m[1] + ' นายไปถึง' + name + ' แต่เมืองไม่ใช่ของเราแล้ว จึงเดินทางกลับเมืองหลัก'); vq21HomeIn(m[1]); }
     out = { kind: 'r', ch: ch, n: m[1] };
   } else {
@@ -23296,7 +23311,7 @@ function vq21Arrive() {
     if (b.win) {
       vq21Np()[ch] = null;                         // เมืองนี้ไม่ใช่ NPC แล้ว · เมืองขึ้นของเมืองนี้เป็นอิสระ
       vq21NpcFixOwners();
-      c.own.push([ch, left, vq21Day()]);
+      c.own.push([ch, left, vq21Day(), 0, 0, vq21OwnFresh(c.t[1])]);
       vq21WorldNews(vq21Day(), 'เจ้าเมือง' + (save.name || 'ผู้กล้า') + 'ยกทัพยึด' + vq21Short(ch) + 'ได้');
       vq21Log('🚩 ยึด' + name + 'ได้! ' + vq21Intel(b.r) + ' · เสียทหาร ' + (m[1] - left) + ' นาย · เหลือเฝ้าเมือง ' + left + ' นาย');
     } else {
@@ -23318,7 +23333,7 @@ function vq21TributeOf(ch) { return Math.round((VQ21.TRIB_BASE + VQ21.TRIB_PER *
 function vq21TributeDue() {
   var day = vq21Day(), sum = 0;
   if (day === null) return 0;
-  vq21Box().own.forEach(function (o) { sum += Math.max(0, Math.min(VQ21.TAX_DAYS, day - o[2])) * vq21TributeOf(o[0]); });
+  vq21Box().own.forEach(function (o) { sum += Math.max(0, Math.min(VQ21.TAX_DAYS, day - o[2])) * vq21OwnTribute(o); });
   return sum + vq21RoyalDue();
 }
 function vq21CollectTribute() {
@@ -23346,8 +23361,7 @@ function vq21TargetPower(tg) {
   if (tg < 0) return vq21Power(true);
   var k = vq21OwnIdx(tg);
   if (k < 0) return 0;
-  var o = vq21Box().own[k];
-  return vq21SquadPower(o[1]) * (1 + VQ21.OWN_WALL[1] * (o[3] || 0)) * (1 + vq21General().def);
+  return vq21GarrisonPower(vq21Box().own[k]);
 }
 function vq21TargetCh(tg) { return tg < 0 ? vq21Box().home : tg; }
 
@@ -23381,7 +23395,7 @@ function vq21RaidAnnounce() {
   var sent = Math.max(1, Math.min(best.avail, want)), pow = Math.round(sent * best.unit);
   var s0 = np[best.src];
   if (best.party) best.take(sent); else s0[1] -= sent;
-  var tk = vq21OwnIdx(best.tg), tower = best.tg >= 0 && tk >= 0 ? (c.own[tk][4] || 0) * VQ21.OWN_TOWER[1] : 0;
+  var tk = vq21OwnIdx(best.tg), tower = best.tg >= 0 && tk >= 0 ? vq21OwnX(c.own[tk]).tw * VQ21.OWN_TOWER[1] : 0;
   var eta = vq21Between(VQ21.RAID_ETA[0], VQ21.RAID_ETA[1], n, 4) + vq21Buff('warn') + tower;
   var ch = vq21TargetCh(best.tg), lord = s0[8] !== best.src ? ' (ในนามของ' + VQ21_CITIES[s0[8]].name + ')' : '';
   c.raid = [best.tg, n, now + Math.round(eta * 3600000), pow, Math.floor(vq21Rand(n, 7) * VQ21_RAIDERS.length), best.src, sent];
@@ -23846,29 +23860,6 @@ function vq21General() {
   return out;
 }
 
-/* ══════════ V21.4 · พัฒนาเมืองที่ยึด ══════════
-   c.own[k] = [บท, ทหาร, วันที่ยึด, ระดับกำแพง, ระดับหอสังเกตการณ์] · เสียเมือง = สิ่งก่อสร้างหายไปด้วย */
-function vq21OwnCost(ch, kind) {
-  var k = vq21OwnIdx(ch); if (k < 0) return 0;
-  var o = vq21Box().own[k], lv = kind === 'tower' ? (o[4] || 0) : (o[3] || 0), max = kind === 'tower' ? VQ21.OWN_TOWER[0] : VQ21.OWN_WALL[0];
-  if (lv >= max) return 0;
-  return kind === 'tower' ? (lv + 1) * VQ21.OWN_COST[2] : (lv + 1) * (VQ21.OWN_COST[0] + VQ21.OWN_COST[1] * (ch + 1));
-}
-function vq21OwnBuild(ch, kind) {
-  var c = vq21Box(), k = vq21OwnIdx(ch);
-  if (!vq21Ready()) return { ok: false, err: 'offline' };
-  if (k < 0) return { ok: false, err: 'bad' };
-  var cost = vq21OwnCost(ch, kind);
-  if (!cost) return { ok: false, err: 'max' };
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
-  var o = c.own[k], i = kind === 'tower' ? 4 : 3;
-  while (o.length <= i) o.push(0);
-  o[i] = (o[i] || 0) + 1;
-  vq21Touch();
-  return { ok: true, lv: o[i], cost: cost };
-}
-
 /* ══════════ V21.4 · การทูตกับลอร์ด NPC ══════════
    c.dp = [[ลอร์ด, ชนิด 1 ไม่รุกราน / 2 พันธมิตร, หมดอายุ(ms), จำนวนเมืองตอนเซ็น]] · c.dh = [[ลอร์ด, ไม่คุยด้วยถึง(ms)]]
    ลอร์ด = บทของเมืองหลวง (ช่อง 8 ของเมือง NPC) · ลอร์ดล่ม (เมืองหลวงถูกยึด) = สัญญาเป็นโมฆะ */
@@ -23964,6 +23955,113 @@ function vq21AllyHelp(ch) {
     if (pow > best.pow) best = { pow: Math.round(pow), n: n, lord: p[0] };
   });
   return best;
+}
+
+/* ══════════ V21.5 · เมืองที่ยึดเป็นเมืองเต็มรูปแบบ ══════════
+   c.own[k] = [บท, ทหาร, วันเก็บส่วยล่าสุด, 0, 0, x] · x = { b: [กำแพง, ค่าย, ตลาด] (ระดับ 1-3), k: ฝีมือ×10, tw: หอสังเกตการณ์ 0-2,
+   h: ค่ายรับรองทัพเสริม 0-3, tr: [วัน, รอบฝึก] } · ทองใช้ร่วมกับเมืองหลัก · ขวัญใช้ร่วมกันทั้งกองทัพ (เลี้ยงดูรวม)
+   เพดานค่าย = (CAP_BASE + CAP_PER × บท) × ค่าย · ทัพเสริมเข้าได้ถึง เพดานค่าย + ที่พักของค่ายรับรอง (เกณฑ์ในเมืองได้แค่เพดานค่าย)
+   เสียเมือง = ทุกอย่างของเมืองนั้นหาย */
+var VQ21_OWN_KEYS = ['wall', 'camp', 'market', 'tower', 'hostel'];
+function vq21OwnFresh(skill) { return { b: [1, 1, 1], k: skill || 0, tw: 0, h: 0, tr: [0, 0] }; }
+/* สถานะเมืองที่ยึด (สร้าง/ย้ายเซฟเก่าครั้งแรก) · เซฟ V21.4: กำแพงเดิม +15%/ระดับ → ระดับที่ไม่อ่อนกว่าเดิม · ทหารเฝ้าเดิมใช้ฝีมือของทัพหลัก */
+function vq21OwnX(o, c) {
+  if (o[5] && typeof o[5] === 'object' && Array.isArray(o[5].b)) return o[5];
+  var old = o[3] || 0, tw = o[4] || 0;              // อ่านค่าเดิมก่อน (vq21Box() อาจย้ายเซฟทั้งก้อนระหว่างนี้)
+  var box = c || vq21Box();
+  if (o[5] && typeof o[5] === 'object' && Array.isArray(o[5].b)) return o[5];
+  var x = vq21OwnFresh(box.t[1]);
+  x.b[0] = old >= 3 ? 3 : old >= 2 ? 2 : 1;           // 0-1 (≤1.15) → ×1.2 · 2 (1.30) → ×1.4 · 3 (1.45) → ×1.6
+  x.tw = Math.min(VQ21.OWN_TOWER[0], tw);
+  while (o.length < 5) o.push(0);
+  o[3] = 0; o[4] = 0; o[5] = x;
+  return x;
+}
+function vq21OwnEff(o, slot) { var i = VQ21.OWN_BLD[slot]; return VQ21_BUILDINGS[i].eff[vq21OwnX(o).b[slot] - 1]; }
+function vq21OwnBaseCap(ch) { return VQ21.CAP_BASE + VQ21.CAP_PER * (ch + 1); }
+function vq21OwnCap(o) { return Math.floor(vq21OwnBaseCap(o[0]) * vq21OwnEff(o, 1)); }
+function vq21OwnHostel(o) { return Math.floor(vq21OwnBaseCap(o[0]) * VQ21.HOSTEL[1] * vq21OwnX(o).h); }
+function vq21OwnIncoming(ch) { var m = vq21Box().march; return m && m[0] === ch && m[3] === 'r' ? m[1] : 0; }
+/* ที่ว่างสำหรับเกณฑ์ในเมือง (ไม่นับที่พักทัพเสริม · กันที่ให้ทัพเสริมที่กำลังเดินทางมา) */
+function vq21OwnRoom(o) { return Math.max(0, vq21OwnCap(o) - o[1] - vq21OwnIncoming(o[0])); }
+function vq21OwnMix(o, n, skill) {                 // ทหาร n นายฝีมือ skill เข้าเมือง: ฝีมือเฉลี่ยตามจำนวน
+  if (n <= 0) return;
+  var x = vq21OwnX(o);
+  x.k = Math.round((x.k * o[1] + skill * n) / (o[1] + n));
+  o[1] += n;
+}
+function vq21GarrisonPower(o) {
+  var t = vq21Box().t, x = vq21OwnX(o);
+  return o[1] * (1 + x.k / 10 / 50) * (0.5 + t[2] / 200) * vq21OwnEff(o, 0) * (1 + vq21General().def);
+}
+function vq21OwnTribute(o) { return Math.round(vq21TributeOf(o[0]) * vq21OwnEff(o, 2)); }
+/* ราคาอัป · key: wall camp market tower hostel · 0 = สูงสุดแล้ว */
+function vq21OwnUpCost(ch, key) {
+  var k = vq21OwnIdx(ch); if (k < 0) return 0;
+  var x = vq21OwnX(vq21Box().own[k]), slot = ['wall', 'camp', 'market'].indexOf(key);
+  if (slot >= 0) {
+    var lv = x.b[slot], def = VQ21_BUILDINGS[VQ21.OWN_BLD[slot]];
+    return lv >= def.eff.length ? 0 : Math.round(def.cost[lv - 1] * VQ21.OWN_BCOST);
+  }
+  if (key === 'tower') return x.tw >= VQ21.OWN_TOWER[0] ? 0 : (x.tw + 1) * VQ21.OWN_COST[2];
+  if (key === 'hostel') return x.h >= VQ21.HOSTEL[0] ? 0 : (x.h + 1) * VQ21.HOSTEL[2];
+  return 0;
+}
+function vq21OwnUpgrade(ch, key) {
+  var c = vq21Box(), k = vq21OwnIdx(ch);
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (k < 0 || VQ21_OWN_KEYS.indexOf(key) < 0) return { ok: false, err: 'bad' };
+  var cost = vq21OwnUpCost(ch, key);
+  if (!cost) return { ok: false, err: 'max' };
+  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
+  save.gold -= cost;
+  var x = vq21OwnX(c.own[k]), slot = ['wall', 'camp', 'market'].indexOf(key), lv;
+  if (slot >= 0) lv = ++x.b[slot]; else if (key === 'tower') lv = ++x.tw; else lv = ++x.h;
+  vq21Touch();
+  return { ok: true, lv: lv, cost: cost };
+}
+function vq21OwnRecruit(ch, n) {
+  var c = vq21Box(), k = vq21OwnIdx(ch);
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (k < 0) return { ok: false, err: 'bad' };
+  var o = c.own[k];
+  n = Math.min(Math.floor(n), vq21OwnRoom(o));
+  if (n <= 0) return { ok: false, err: 'cap' };
+  var cost = vq21RecruitCost(n);
+  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
+  save.gold -= cost;
+  vq21OwnMix(o, n, 0);                               // ทหารใหม่ฝีมือ 0
+  vq21Touch();
+  return { ok: true, n: n, cost: cost };
+}
+function vq21OwnDrillsLeft(ch) {
+  var k = vq21OwnIdx(ch); if (k < 0) return 0;
+  var x = vq21OwnX(vq21Box().own[k]), d = vq21Day();
+  return Math.max(0, VQ21.DRILLS - (x.tr[0] === d ? x.tr[1] : 0));
+}
+function vq21OwnDrillCost(ch) { var k = vq21OwnIdx(ch); return VQ21.DRILL_BASE + (k < 0 ? 0 : vq21Box().own[k][1]); }
+function vq21OwnDrillStart(ch) {
+  var c = vq21Box(), k = vq21OwnIdx(ch), d = vq21Day();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (k < 0) return { ok: false, err: 'bad' };
+  var o = c.own[k], x = vq21OwnX(o);
+  if (o[1] <= 0) return { ok: false, err: 'notroops' };
+  if (x.k >= vq21SkillCap() * 10) return { ok: false, err: 'skillmax' };
+  if (!vq21OwnDrillsLeft(ch)) return { ok: false, err: 'drills' };
+  var cost = vq21OwnDrillCost(ch);
+  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
+  save.gold -= cost;
+  x.tr = [d, (x.tr[0] === d ? x.tr[1] : 0) + 1];
+  vq21Touch();
+  return { ok: true, cost: cost };
+}
+function vq21OwnDrillDone(ch, correct) {
+  var k = vq21OwnIdx(ch), gain = vq21DrillGain(correct);
+  if (k < 0 || !gain || vq21Box().own[k][1] <= 0) return { ok: true, gain: 0 };
+  var x = vq21OwnX(vq21Box().own[k]), before = x.k;
+  x.k = Math.min(vq21SkillCap() * 10, x.k + Math.round(gain * 10));
+  vq21Touch();
+  return { ok: true, gain: (x.k - before) / 10 };
 }
 
 // 8 × 8 sprite sheet, in row order. Keep save data and rank tags as plain text.
@@ -24465,14 +24563,43 @@ function vq21SpyButton(ch) {
     Math.round(VQ21.SPY_PER * 100) + '% โอกาสรอด และรายงานแม่นขึ้น · ถูกจับ = ไม่ได้รายงาน และเมืองนั้นตื่นตัว ' + VQ21.SPY_ALERT_H + ' ชม.</small>';
 }
 
-/* ── V21.4 พัฒนาเมืองที่ยึด ── */
+/* ── V21.5 เมืองที่ยึดเต็มรูปแบบ: ทหาร ฝีมือ สิ่งก่อสร้าง เกณฑ์ ฝึก (ทองร่วมกับเมืองหลัก) ── */
 function vq21OwnDevView(ch, oi) {
-  var o = vq21Box().own[oi], wl = o[3] || 0, tw = o[4] || 0, wc = vq21OwnCost(ch, 'wall'), tc = vq21OwnCost(ch, 'tower');
-  var html = '<div class="vq21-dev"><div><b>[[wall]] กำแพงเมือง Lv ' + wl + '/' + VQ21.OWN_WALL[0] + '</b><small>ทหารเฝ้าแข็งขึ้น +' + Math.round(VQ21.OWN_WALL[1] * 100 * wl) + '%</small></div>' +
-    (wc ? '<button class="btn vq21-sm" data-act="ownwall" data-i="' + ch + '"' + ((save.gold || 0) < wc ? ' disabled' : '') + '>Lv ' + (wl + 1) + ' (+' + Math.round(VQ21.OWN_WALL[1] * 100 * (wl + 1)) + '%) [[coin]] ' + vq21Fmt(wc) + '</button>' : '<span class="vq21-tag">สูงสุด</span>') + '</div>';
-  html += '<div class="vq21-dev"><div><b>[[map]] หอสังเกตการณ์ Lv ' + tw + '/' + VQ21.OWN_TOWER[0] + '</b><small>รู้ข่าวทัพศัตรูที่มาตีเมืองนี้เร็วขึ้น ' + (VQ21.OWN_TOWER[1] * tw) + ' ชม.</small></div>' +
-    (tc ? '<button class="btn vq21-sm" data-act="owntower" data-i="' + ch + '"' + ((save.gold || 0) < tc ? ' disabled' : '') + '>Lv ' + (tw + 1) + ' (+' + (VQ21.OWN_TOWER[1] * (tw + 1)) + ' ชม.) [[coin]] ' + vq21Fmt(tc) + '</button>' : '<span class="vq21-tag">สูงสุด</span>') + '</div>';
-  return html + '<small class="vq21-note">เสียเมืองนี้ไป สิ่งก่อสร้างที่สร้างไว้จะหายไปด้วย</small>';
+  var o = vq21Box().own[oi], x = vq21OwnX(o), cap = vq21OwnCap(o), hs = vq21OwnHostel(o), room = vq21OwnRoom(o);
+  var html = '<div class="vq21-troop vq21-ownc">';
+  html += vq21Bar('[[troops]] ทหารเฝ้า', o[1], cap + hs, false);
+  html += '<small class="vq21-note">เพดานค่าย ' + vq21Fmt(cap) + (hs ? ' + ที่พักทัพเสริม ' + vq21Fmt(hs) : '') + ' · เกณฑ์ในเมืองได้ถึงเพดานค่าย · ทัพเสริมจากเมืองหลักเข้าได้ถึง ' + vq21Fmt(cap + hs) + '</small>';
+  html += vq21Bar('[[target]] ฝีมือ', x.k / 10, vq21SkillCap(), false);
+  html += '<div class="vq21-power">พลังป้องกัน <b>' + vq21Fmt(Math.round(vq21GarrisonPower(o))) + '</b> · ส่วย ' + vq21Fmt(vq21OwnTribute(o)) + ' ทอง/วัน · ขวัญใช้ร่วมกับทัพหลัก</div>';
+  // เกณฑ์
+  html += '<div class="vq21-row"><div><b>[[helmet]] เกณฑ์ทหารในเมืองนี้</b><small>นายละ ' + vq21RecruitCost(1) + ' ทอง (ทองร่วม) · ว่าง ' + vq21Fmt(room) + ' ที่' +
+    (vq21OwnIncoming(ch) ? ' (จองไว้ให้ทัพเสริมที่กำลังมา ' + vq21Fmt(vq21OwnIncoming(ch)) + ' นาย)' : '') + '</small></div><div class="vq21-btns">';
+  [10, 50].forEach(function (n) {
+    html += '<button class="btn vq21-sm" data-act="orec" data-i="' + n + '"' + (room <= 0 || (save.gold || 0) < vq21RecruitCost(Math.min(n, room)) ? ' disabled' : '') + '>+' + n + '</button>';
+  });
+  var can = Math.max(0, Math.min(room, Math.floor((save.gold || 0) / Math.max(1, vq21RecruitCost(1)))));
+  html += '<button class="btn vq21-sm" data-act="orec" data-i="' + can + '"' + (can <= 0 ? ' disabled' : '') + '>เต็ม (' + can + ')</button></div></div>';
+  // ฝึก
+  if (o[1] > 0) {
+    var left = vq21OwnDrillsLeft(ch), dc = vq21OwnDrillCost(ch), full = x.k >= vq21SkillCap() * 10;
+    html += '<div class="vq21-row"><div><b>[[book]] ฝึกทหารเมืองนี้</b><small>ตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ · ถูกข้อละ +' + vq21DrillGain(1) + ' ฝีมือ · เหลือวันนี้ ' + left + '/' + VQ21.DRILLS + ' รอบ (แยกจากเมืองหลัก)</small></div>' +
+      (full ? '<span class="vq21-tag">ฝีมือเต็ม</span>' : '<button class="btn" data-act="odrill"' + (!left || (save.gold || 0) < dc ? ' disabled' : '') + '>ฝึก [[coin]] ' + vq21Fmt(dc) + '</button>') + '</div>';
+  }
+  html += '</div><h3 class="vq21-h">สิ่งก่อสร้างของเมืองนี้</h3><div class="vq21-blds">';
+  var rows = [
+    { key: 'wall', icon: 'wall', name: 'กำแพง', lv: x.b[0], max: 3, eff: VQ21_BUILDINGS[0].text(vq21OwnEff(o, 0)), next: x.b[0] < 3 ? VQ21_BUILDINGS[0].text(VQ21_BUILDINGS[0].eff[x.b[0]]) : '' },
+    { key: 'camp', icon: 'camp', name: 'ค่ายทหาร', lv: x.b[1], max: 3, eff: VQ21_BUILDINGS[1].text(vq21OwnEff(o, 1)), next: x.b[1] < 3 ? VQ21_BUILDINGS[1].text(VQ21_BUILDINGS[1].eff[x.b[1]]) : '' },
+    { key: 'market', icon: 'market', name: 'ตลาด', lv: x.b[2], max: 3, eff: 'ส่วย ×' + vq21OwnEff(o, 2), next: x.b[2] < 3 ? 'ส่วย ×' + VQ21_BUILDINGS[3].eff[x.b[2]] : '' },
+    { key: 'hostel', icon: 'troops', name: 'ค่ายรับรองทัพเสริม', lv: x.h, max: VQ21.HOSTEL[0], eff: 'รับทัพเสริมเกินเพดาน +' + vq21Fmt(hs) + ' นาย', next: x.h < VQ21.HOSTEL[0] ? '+' + vq21Fmt(Math.floor(vq21OwnBaseCap(ch) * VQ21.HOSTEL[1] * (x.h + 1))) + ' นาย' : '' },
+    { key: 'tower', icon: 'map', name: 'หอสังเกตการณ์', lv: x.tw, max: VQ21.OWN_TOWER[0], eff: 'รู้ข่าวทัพที่มาตีเมืองนี้เร็วขึ้น ' + (VQ21.OWN_TOWER[1] * x.tw) + ' ชม.', next: x.tw < VQ21.OWN_TOWER[0] ? '+' + (VQ21.OWN_TOWER[1] * (x.tw + 1)) + ' ชม.' : '' }
+  ];
+  rows.forEach(function (r) {
+    var cost = vq21OwnUpCost(ch, r.key);
+    html += '<div class="vq21-bld"><div class="vq21-bh"><span>' + vq21Icon(r.icon) + '</span><b>' + r.name + '</b><em>Lv ' + r.lv + '/' + r.max + '</em></div><small>' + r.eff + '</small>' +
+      (cost ? '<button class="btn vq21-sm" data-act="oup" data-i="' + VQ21_OWN_KEYS.indexOf(r.key) + '"' + ((save.gold || 0) < cost ? ' disabled' : '') + '>[[upgrade]] Lv ' + (r.lv + 1) + ' · ' + r.next + ' [[coin]] ' + vq21Fmt(cost) + '</button>'
+        : '<span class="vq21-tag">ระดับสูงสุด</span>') + '</div>';
+  });
+  return html + '</div><small class="vq21-note">ราคาครึ่งหนึ่งของเมืองหลัก · คลังมีแค่เมืองหลัก (ทองเก็บรวมที่นั่น) · เสียเมืองนี้ไป ทหารและสิ่งก่อสร้างของเมืองนี้หายไปด้วย</small>';
 }
 /* ── V21.4 การทูต ── */
 function vq21DaysLeft(ms) { var d = Math.floor(ms / 86400000); return d >= 1 ? d + ' วัน ' + Math.floor(ms % 86400000 / 3600000) + ' ชม.' : vq21Left(ms); }
@@ -24495,8 +24622,7 @@ function vq21TargetView(ch) {
     ' · ' + city.name + '</b>';
   if (oi < 0) html += '<small>เขตปกครองของ' + vq21RulerOf(ch).name + (vq21LordText(ch) ? ' · ' + vq21LordText(ch) : '') + '</small>';
   if (oi >= 0) {
-    html += '<small>เมืองที่เจ้ายึดไว้ · ส่วย ' + vq21Fmt(vq21TributeOf(ch)) + ' ทอง/วัน · ทหารเฝ้า ' + vq21Fmt(c.own[oi][1]) +
-      ' นาย (พลังป้องกัน ' + vq21Fmt(Math.round(vq21TargetPower(ch))) + ')</small>';
+    html += '<small>เมืองที่เจ้ายึดไว้ · บริหารได้เหมือนเมืองหลัก ใช้ทองร่วมกัน</small>';
     if (!c.own[oi][1]) html += '<div class="vq21-warn">[[warning]] เมืองนี้ไม่มีทหารเฝ้า ศัตรูชิงคืนได้ง่าย</div>';
     html += vq21OwnDevView(ch, oi);
   } else {
@@ -24515,7 +24641,7 @@ function vq21TargetView(ch) {
     html += '<label class="vq21-send">ส่งทหาร <b id="vq21-sendn">' + vq21Fmt(vq21Send) + '</b> / ' + vq21Fmt(max) + ' นาย' +
       '<input type="range" id="vq21-range" min="1" max="' + max + '" value="' + vq21Send + '"></label>' +
       '<small>เดินทาง ' + vq21Hours(hrs) + ' · ' + (oi < 0 ? 'พลังบุกของเรา <b id="vq21-sendp">' + vq21Fmt(Math.round(p)) + '</b> · ' +
-      'ชนะเมื่อพลังบุกมากกว่าพลังป้องกันของเมือง (มีดวง ±10%) · หลังรบจะรู้คร่าว ๆ ว่าห่างกันแค่ไหน' : 'ทหารที่ส่งไปจะเข้าเฝ้าเมืองนี้') +
+      'ชนะเมื่อพลังบุกมากกว่าพลังป้องกันของเมือง (มีดวง ±10%) · หลังรบจะรู้คร่าว ๆ ว่าห่างกันแค่ไหน' : 'ทหารที่ส่งไปจะเข้าเฝ้าเมืองนี้ (รับได้อีก ' + vq21Fmt(Math.max(0, vq21OwnCap(c.own[oi]) + vq21OwnHostel(c.own[oi]) - c.own[oi][1] - vq21OwnIncoming(ch))) + ' นาย เกินกว่านั้นเดินทางกลับ)') +
       ' · ทหารที่เหลือ ' + vq21Fmt(max - vq21Send) + ' นายเฝ้าเมืองหลัก</small>';
     var np8 = oi < 0 && vq21Np()[ch] ? vq21Np()[ch][8] : -1;
     if (np8 >= 0 && vq21Pact(np8)) html += '<div class="vq21-warn">[[warning]] เรามีสัญญากับ' + VQ21_CITIES[np8].name + ' · ยกทัพบุกเมืองนี้ = ผิดสัญญา ลอร์ดไม่คุยด้วยอีก ' + VQ21.DIP_HOSTILE + ' วัน</div>';
@@ -24627,6 +24753,10 @@ function vq21QuizEnd() {
   } else if (q.mode === 'spy') {
     var b = vq21SpyBrief(q.ok);
     if (b.ok) { SFX.ready(); vq21Toast('[[target]] สายลับออกเดินทางแล้ว · ถึง ' + vq21ClockText(b.at) + ' น. กลับ ' + vq21ClockText(b.back) + ' น. · โอกาสรอดสูงสุด ' + Math.round(b.chance * 100) + '% (กำแพงเมืองนั้นยิ่งสูงยิ่งลดลง)'); }
+  } else if (q.city !== undefined) {
+    var orr = vq21OwnDrillDone(q.city, q.ok);
+    if (orr.gain) SFX.win();
+    vq21Toast('[[book]] ตอบถูก ' + q.ok + '/' + q.words.length + ' · ฝีมือทหาร' + VQ21_CITIES[q.city].name + ' +' + orr.gain);
   } else {
     var r = vq21DrillDone(q.ok);
     if (r.gain) SFX.win();
@@ -24679,9 +24809,17 @@ function vq21Act(act, i) {
   }
   if (act === 'say') { speak(VOCAB[vq21Quiz.words[vq21Quiz.i]][0]); return; }
   if (act === 'quit') { if (vq21Quiz) vq21QuizEnd(); return; }
-  if (act === 'ownwall' || act === 'owntower') {
-    res = vq21OwnBuild(i, act === 'ownwall' ? 'wall' : 'tower');
-    if (res.ok) { SFX.buy(); vq21Toast((act === 'ownwall' ? '[[wall]] กำแพงเมือง' : '[[map]] หอสังเกตการณ์') + ' Lv ' + res.lv + ' · ' + VQ21_CITIES[i].name); }
+  if (act === 'oup') {
+    var key = VQ21_OWN_KEYS[i];
+    res = vq21OwnUpgrade(vq21Sel, key);
+    if (res.ok) { SFX.buy(); vq21Toast('[[upgrade]] ' + { wall: 'กำแพง', camp: 'ค่ายทหาร', market: 'ตลาด', tower: 'หอสังเกตการณ์', hostel: 'ค่ายรับรองทัพเสริม' }[key] + ' Lv ' + res.lv + ' · ' + VQ21_CITIES[vq21Sel].name); }
+  }
+  if (act === 'orec') { res = vq21OwnRecruit(vq21Sel, i); if (res.ok) { SFX.buy(); vq21Toast('[[helmet]] เกณฑ์ทหาร +' + res.n + ' นาย · ' + VQ21_CITIES[vq21Sel].name); } }
+  if (act === 'odrill') {
+    var ow = vq21DrillWords(VQ21.DRILL_Q);
+    if (ow.length < 4) { vq21Toast('ต้องเรียนคำศัพท์ในด่านก่อน'); return; }
+    res = vq21OwnDrillStart(vq21Sel);
+    if (res.ok) { vq21Quiz = { words: ow, i: 0, ok: 0, mode: 'drill', city: vq21Sel }; SFX.ui(); renderHud(); vq21Render(); return; }
   }
   if (act === 'dip1' || act === 'dip2') {
     var kind = act === 'dip2' ? 2 : 1, dc = vq21DipCheck(i, kind);
