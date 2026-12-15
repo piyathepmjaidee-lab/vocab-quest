@@ -22951,7 +22951,7 @@ function vq21AutoFeed() {
   var c = vq21Box(), day = vq21Day();
   if (!c.af || day === null || c.home < 0) return null;
   if (typeof c.ds !== 'number') c.ds = day;
-  var days = 0, gold = 0, short = false, up = VQ21.MORALE_FED * (vq21Buff('rally') || 1);
+  var days = 0, gold = 0, short = false, up = VQ21.MORALE_FED * (vq21Buff('rally') || 1), m0 = c.t[2];
   for (var d = Math.max(c.ds, day - VQ21.SETTLE_MAX); d <= day; d++) {
     if (vq21IsFed(d) || vq21TotalTroops() <= 0) continue;
     var cost = vq21FeedCost();
@@ -22962,9 +22962,11 @@ function vq21AutoFeed() {
   }
   var warn = short && c.afx !== day;
   if (warn) { c.afx = day; vq21Log('ทองไม่พอเลี้ยงดูทหารอัตโนมัติ — เติมทองหรือเลี้ยงเองก่อนเที่ยงคืน'); }
+  // จ่ายแล้วต้องบอกเสมอ: เคยหักเงียบ ๆ หลังชนะศึก จนดูเหมือนทองรางวัลหาย (15 ธ.ค.)
+  if (days) vq21Log('เลี้ยงดูทหารอัตโนมัติ' + (days > 1 ? ' ' + days + ' วัน' : '') + ' −' + gold + ' ทอง · ขวัญ ' + m0 + ' → ' + c.t[2]);
   if (!days && !warn) return null;
   vq21Touch();
-  return { days: days, gold: gold, short: short };
+  return { days: days, gold: gold, short: short, morale: [m0, c.t[2]] };
 }
 
 function vq21DrillLimit() {
@@ -24383,6 +24385,11 @@ function vq21TickToast(t) {
   else if (t.feed && t.feed.short && !msg) msg = '[[warning]] ทองไม่พอเลี้ยงดูทหารอัตโนมัติ — เปิดหน้าเมืองเพื่อดูแล';
   else if (t.settle && !msg) msg = '[[scroll]] ขาดเลี้ยงดู ' + t.settle.missed + ' วัน · ขวัญ ' + t.settle.morale[0] + ' → ' + t.settle.morale[1] +
     (t.settle.fled ? ' · หนีทัพ ' + t.settle.fled + ' นาย' : '');
+  if (t.feed && t.feed.days) {                       // หักทองแล้วต้องบอก ไม่งั้นดูเหมือนทองรางวัลหาย
+    var fm = '[[food]] เลี้ยงดูทหารอัตโนมัติ −' + vq21Fmt(t.feed.gold) + ' ทอง' + (t.feed.days > 1 ? ' (' + t.feed.days + ' วัน)' : '') +
+      ' · ขวัญ ' + t.feed.morale[0] + ' → ' + t.feed.morale[1];
+    msg = msg ? fm + ' · ' + msg.replace(/^\[\[\w+\]\] /, '') : fm;
+  }
   if (msg) vq21Toast(msg);
 }
 function vq21When(ms) {
@@ -25062,7 +25069,7 @@ function vq21CitySetup() {
   function bg() {
     if (!save || window.isVisiting) return;
     var open = !$('vq21-city').hidden;
-    if (vq21Ready() && !open) { var t = vq21Tick(!!vq21Quiz); if (t.arrive || t.raid || t.announce || t.settle || (t.feed && t.feed.short) || t.spy || t.dis || t.news) { vq21TickToast(t); renderHud(); } }
+    if (vq21Ready() && !open) { var t = vq21Tick(!!vq21Quiz); if (t.arrive || t.raid || t.announce || t.settle || t.feed || t.spy || t.dis || t.news) { vq21TickToast(t); renderHud(); } }
     vq21Dot();
     var ph = vq21RaidPhase();
     if (open && ph === 'here' && !vq21Quiz && !document.querySelector('#vq21-body [data-act=defend]')) vq21Render();
