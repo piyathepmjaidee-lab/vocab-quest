@@ -5037,6 +5037,21 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-intel { margin: 8px 0; padding: 8px 10px; border-radius: 12px; background: #2f6fdc14; border: 1px dashed #2f6fdc66; }
 .vq21-intel b { display: block; font-size: 13px; }
 .vq21-intel small b { display: inline; }
+/* V21.3 ภารกิจประจำวัน · ภัยพิบัติ · ข่าวใหม่ */
+.vq21-quests { display: grid; gap: 8px; margin-bottom: 6px; }
+.vq21-quest { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 12px; background: #fff8e6; border: 1px solid #f0d9a2; }
+.vq21-quest > div { flex: 1; min-width: 0; }
+.vq21-quest b { display: block; font-size: 13.5px; }
+.vq21-quest small { display: block; opacity: .75; }
+.vq21-quest .vq21-bar { margin-top: 5px; }
+.vq21-quest.got { opacity: .6; }
+.vq21-quest.bonus { background: #f3ecff; border-color: #d6c4f5; }
+.vq21-note { display: block; opacity: .65; font-size: 11.5px; }
+.vq21-dis { background: linear-gradient(135deg, #fff1e6, #ffe0d1); border-color: #f2a37a; }
+.vq21-new { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: #e23d6d; color: #fff; font-size: 11px; vertical-align: middle; }
+.chip-vq21.has-quest::after, .chip-vq21.has-dis::after { content: ''; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: #f5a623; box-shadow: 0 0 0 2px #fff; }
+.chip-vq21.has-dis::after { background: #e8590c; }
+.chip-vq21.has-raid.has-raid::after { background: #ff5470; }
 
 </style>
 </head>
@@ -22507,12 +22522,14 @@ var VQ21 = {
   NPC_WAR: 0.15,            // เมืองที่ขวัญ ≥ 60 มีโอกาสคิดยกทัพวันละเท่านี้ (ยกจริงเมื่อมีเป้าที่สู้ไหว)
   NPC_SEND: 0.8,           // แต่ละเมืองส่งทหารร่วมทัพกี่ส่วน (ที่เหลือเฝ้าเมือง)
   NPC_REBEL: 0.006,        // เมืองขึ้นประกาศอิสรภาพ: โอกาสต่อวัน = ค่านี้ × จำนวนเมืองของลอร์ด
-  NPC_EVENT: 0.02,         // โอกาสเกิดภัย (โรคระบาด · กบฏ · ไฟไหม้) ต่อเมืองต่อวัน
+  NPC_EVENT: 0.03,         // โอกาสเกิดภัย (โรคระบาด · กบฏ · ไฟไหม้) ต่อเมืองต่อวัน
   NPC_SEED: 100000,        // แยก seed ศึกระหว่าง NPC ออกจากเลขศึกของผู้เล่น
   NEWS_MAX: 8,             // ข่าวสงครามระหว่างเมืองเก็บกี่ข่าว
   RAID_MIN: 0.8,           // ทัพบุกผู้เล่น: เมือง NPC ยกมาเมื่อพลังที่ส่งได้ ≥ ค่านี้ × พลังป้องกันเป้า
   RAID_SPARE: 0.7,         // ทัพบุกผู้เล่นส่งได้ไม่เกินกี่ส่วนของทหารเมืองต้นทาง
   RAID_RANGE: 5,           // เมืองต้นทางห่างจากเป้าได้ไม่เกินกี่บท
+  NPC_HISTORY: 14,         // โลกใหม่เริ่มด้วยประวัติศาสตร์กี่วัน (มีลอร์ดและข่าวตั้งแต่เปิดครั้งแรก)
+  NPC_TENSE: 0.35,         // ยกทัพแล้วพลังไม่พอ: โอกาสขึ้นข่าว "ตั้งทัพประชิดชายแดน" (ไม่เกินวันละข่าว)
   NPC_DAYS: 60,            // จำลองย้อนหลังได้ไม่เกินกี่วัน (หายไปนานกว่านั้น นับแค่ 60 วันล่าสุด)
   TRIB_BASE: 20,           // ส่วยรายวัน = BASE + PER × บท
   TRIB_PER: 8,
@@ -22534,6 +22551,14 @@ var VQ21 = {
   ROB: 0.15,               // แพ้ที่เมืองหลัก ถูกปล้นทอง 15% (หักส่วนที่คลังกัน)
   DMG: [20, 40],           // สิ่งก่อสร้างแต่ละหลังเสียความทนทาน
   MIRROR_GOLD: 0.2,        // บัฟมิเรอร์ฮอลโลว์: ป้องกันชนะได้ทอง = พลังศัตรู × ค่านี้
+  /* ── ภารกิจประจำวันของเมือง (V21.3) ── สุ่ม 3 ข้อทุกวัน (เที่ยงคืนไทย) นับจากตัวนับเดิมของเกม */
+  QUEST_N: 3,
+  QUEST_ALL: 1,            // ทำครบทุกข้อ: โบนัสทอง = ภาษีวันละกี่เท่า
+  /* ── ภัยพิบัติในเมืองผู้เล่น (V21.3) ── */
+  DIS_CHANCE: 0.10,        // โอกาสเกิดต่อวัน (สุ่มครั้งเดียวต่อวัน ตอนเปิดเกมครั้งแรกของวัน)
+  DIS_GAP: 3,              // หลังภัยจบ เว้นอย่างน้อยกี่วัน
+  DIS_HOURS: 24,           // ต้องรับมือภายในกี่ชั่วโมง ไม่งั้นโดนเต็ม
+  DIS_PER: 0.08,           // ตอบถูกข้อละลดความเสียหาย 8% (10 ข้อ = เหลือ 20%)
   /* ── สอดแนม (V21.2) ── ส่งได้ทีละคน · ตอบศัพท์ตอนเตรียมตัว ถูกมาก = สำเร็จง่าย ข้อมูลแม่น */
   SPY_COST: [80, 20],      // ค่าส่ง = ค่าแรก + ค่าที่สอง × บทของเป้า (1-20)
   SPY_SPEED: 0.5,          // เวลาเดินทางขาเดียว = เวลายกทัพ × ค่านี้ (บัฟทะเลทรายเพลิงมีผลด้วย)
@@ -22867,7 +22892,10 @@ function vq21AutoFeed() {
   return { days: days, gold: gold, short: short };
 }
 
-function vq21DrillLimit() { return vq21Buff('drills') || VQ21.DRILLS; }
+function vq21DrillLimit() {
+  var c = vq21Box(), extra = Array.isArray(c.qd) && c.qd[0] === vq21Day() ? c.qd[1] : 0;
+  return (vq21Buff('drills') || VQ21.DRILLS) + extra;
+}
 function vq21DrillsLeft() {
   var c = vq21Box(), d = vq21Day();
   return Math.max(0, vq21DrillLimit() - (c.tr[0] === d ? c.tr[1] : 0));
@@ -22978,6 +23006,7 @@ function vq21Short(ch) { return VQ21_CITIES[ch].name.split(' · ')[0]; }
 function vq21WorldNews(day, text) {
   var c = vq21Box();
   c.wn.unshift([day, text]);
+  c.wu = Math.min(VQ21.NEWS_MAX, (c.wu || 0) + 1);
   if (c.wn.length > VQ21.NEWS_MAX) c.wn.length = VQ21.NEWS_MAX;
 }
 
@@ -23074,6 +23103,7 @@ function vq21NpcEvent(s, ch, day) {
     s[0] = Math.floor(s[0] * 0.3);
     var i = Math.floor(vq21NpcR(day, ch, 63) * VQ21_BUILDINGS.length);
     if (s[4 + i] > 1) s[4 + i]--;
+    s[1] = Math.min(s[1], vq21NpcCap(s, ch));          // ค่ายเล็กลง ทหารที่เกินแยกย้าย
     vq21WorldNews(day, 'ไฟไหม้ใหญ่ใน' + name + ' ทองในคลังวอดวาย' + (VQ21_BUILDINGS[i].id !== 'vault' ? ' ' + VQ21_BUILDINGS[i].name + 'เสียหาย' : ''));
   }
 }
@@ -23095,6 +23125,7 @@ function vq21NpcWars(day) {
     });
     return out;
   }
+  var tense = false;
   for (var k = 0; k < np.length; k++) {
     var a = (start + k) % np.length, s = np[a];
     if (!s || busy[a] || s[3] < 60 || s[1] <= 0) continue;
@@ -23108,13 +23139,19 @@ function vq21NpcWars(day) {
       var r = atk / Math.max(1, vq21NpcDef(t));
       if (!best || r > best.r) best = { b: b, p: p, atk: atk, r: r };
     }
-    if (!best || best.r < 1.1 + 0.3 * vq21NpcR(day, a, 52)) continue;
+    if (!best || best.r < 1.1 + 0.3 * vq21NpcR(day, a, 52)) {
+      if (best && !tense && best.r >= 0.7 && vq21NpcR(day, a, 53) < VQ21.NPC_TENSE) {
+        tense = true;
+        vq21WorldNews(day, vq21Short(a) + (s[8] !== a ? ' (ขึ้นกับ' + vq21Short(s[8]) + ')' : '') + 'ตั้งทัพประชิดชายแดน' + vq21Short(best.b) + ' แต่ยังไม่กล้าบุก');
+      }
+      continue;
+    }
     var t2 = np[best.b], bt = vq21Battle(best.atk, vq21NpcDef(t2), VQ21.NPC_SEED + day * 20 + a);
     var lord = vq21Short(s[8]), bn = vq21Short(best.b), left = 0, lead = null;
     best.p.forEach(function (m) {
       var x = np[m.i], live = m.n - Math.round(m.n * bt.atkLoss);
       x[1] -= m.n; busy[m.i] = 1;
-      if (bt.win) { left += live; if (!lead || live > lead.live) lead = { s: x, live: live }; }
+      if (bt.win) { left += live; if (!lead || live > lead.live) lead = { s: x, live: live, i: m.i }; }
       else { x[1] += live; x[3] = Math.max(0, x[3] - VQ21.MORALE_LOSE); }
     });
     busy[best.b] = 1;
@@ -23122,7 +23159,8 @@ function vq21NpcWars(day) {
     if (bt.win) {
       var loot = Math.floor(t2[0] / 2);
       t2[0] -= loot; s[0] += loot;
-      t2[1] = left; t2[2] = lead.s[2]; t2[3] = lead.s[3]; t2[8] = s[8];
+      t2[1] = Math.min(left, vq21NpcCap(t2, best.b)); t2[2] = lead.s[2]; t2[3] = lead.s[3]; t2[8] = s[8];
+      if (left > t2[1]) vq21NpcHomeIn(lead.i, left - t2[1]);   // เฝ้าเมืองใหม่ไม่หมด ที่เหลือกลับเมืองเดิม
       vq21WorldNews(day, who + 'ยึด' + bn + 'ได้ · อิทธิพลของ' + lord + 'ขยายออก');
     } else {
       t2[1] = Math.floor(t2[1] * (1 - bt.defLoss)); if (!t2[1]) t2[2] = 0;
@@ -23141,13 +23179,17 @@ function vq21NpcSyncAll() {
     else if (!np[ch] && vq21IsNpc(ch)) { np[ch] = vq21NpcInit(ch, day); changed = true; }
   }
   vq21NpcFixOwners();
-  if (typeof c.nd !== 'number') { c.nd = day; return true; }
+  var fresh = false;
+  if (typeof c.nd !== 'number') { c.nd = day - VQ21.NPC_HISTORY; fresh = true; }
+  else if (!c.wh && !(c.wn && c.wn.length)) { c.nd = Math.min(c.nd, day - VQ21.NPC_HISTORY); fresh = true; }   // เซฟที่สร้างโลกก่อนมีประวัติศาสตร์
+  if (fresh) c.wh = 1;
   if (c.nd >= day) return changed;
   for (var d = Math.max(c.nd + 1, day - VQ21.NPC_DAYS + 1); d <= day; d++) {
     np.forEach(function (s, i) { if (s) { vq21NpcEconomy(s, i, d); vq21NpcEvent(s, i, d); } });
     vq21NpcWars(d);
   }
   c.nd = day;
+  if (fresh) c.wu = Math.min(3, c.wn.length);
   return true;
 }
 /* พลังป้องกันของเมือง NPC วันนี้ (สูตรเดียวกับ vq21Power(true) ของผู้เล่น) */
@@ -23232,6 +23274,7 @@ function vq21Arrive() {
       vq21Np()[ch] = null;                         // เมืองนี้ไม่ใช่ NPC แล้ว · เมืองขึ้นของเมืองนี้เป็นอิสระ
       vq21NpcFixOwners();
       c.own.push([ch, left, vq21Day()]);
+      vq21WorldNews(vq21Day(), 'เจ้าเมือง' + (save.name || 'ผู้กล้า') + 'ยกทัพยึด' + vq21Short(ch) + 'ได้');
       vq21Log('🚩 ยึด' + name + 'ได้! ' + vq21Intel(b.r) + ' · เสียทหาร ' + (m[1] - left) + ' นาย · เหลือเฝ้าเมือง ' + left + ' นาย');
     } else {
       var s = vq21Np()[ch];
@@ -23307,15 +23350,17 @@ function vq21RaidAnnounce() {
       if (!best || score > best.score) best = { score: score, src: src, tg: tg, def: def, avail: avail, unit: unit };
     });
   });
+  if (!best) best = vq21RaidParty(np, targets, n);   // ไม่มีเมืองเดี่ยวสู้ไหว: ลอร์ดรวมทัพหลายเมือง
   if (!best) { c.lw = now; c.n++; vq21Touch(); return null; }   // ไม่มีใครกล้ามา · เลขศึกขยับ = รอบพักถัดไปสุ่มใหม่
   var want = Math.ceil(best.def * vq21Between(1.1, 1.5, n, 6) / best.unit);
   var sent = Math.max(1, Math.min(best.avail, want)), pow = Math.round(sent * best.unit);
   var s0 = np[best.src];
-  s0[1] -= sent;
+  if (best.party) best.take(sent); else s0[1] -= sent;
   var eta = vq21Between(VQ21.RAID_ETA[0], VQ21.RAID_ETA[1], n, 4) + vq21Buff('warn');
   var ch = vq21TargetCh(best.tg), lord = s0[8] !== best.src ? ' (ในนามของ' + VQ21_CITIES[s0[8]].name + ')' : '';
   c.raid = [best.tg, n, now + Math.round(eta * 3600000), pow, Math.floor(vq21Rand(n, 7) * VQ21_RAIDERS.length), best.src, sent];
   vq21Log('📜 ทัพ' + VQ21_RAIDERS[c.raid[4]] + 'จาก' + VQ21_CITIES[best.src].name + lord + 'กำลังมุ่งหน้ามา' + VQ21_CITIES[ch].name);
+  vq21WorldNews(vq21Day(), (best.party ? 'ทัพผสม ' + best.party + ' เมืองของ' + vq21Short(best.src) : vq21Short(best.src)) + 'ยกทัพไปตี' + vq21Short(ch) + 'ของเจ้าเมือง' + (save.name || 'ผู้กล้า'));
   vq21Touch();
   return c.raid;
 }
@@ -23393,7 +23438,7 @@ function vq21RaidResolve(correct) {
       out.gone = vq21HomeIn(mine);                 // ผู้รอดหนีกลับเมืองหลัก
       // ผู้ชนะยึดเมืองไปเป็นของลอร์ดเมืองต้นทาง ทัพที่รอดเฝ้าเมืองนั้น
       var np = vq21Np(), from = np[src], t = vq21NpcInit(tg, vq21Day());
-      if (from && sent) { t[1] = back; t[2] = from[2]; t[3] = from[3]; t[8] = from[8]; }
+      if (from && sent) { t[1] = Math.min(back, vq21NpcCap(t, tg)); t[2] = from[2]; t[3] = from[3]; t[8] = from[8]; if (back > t[1]) vq21NpcHomeIn(src, back - t[1]); }
       np[tg] = t;
       vq21NpcFixOwners();
     }
@@ -23410,12 +23455,16 @@ function vq21Tick(defending) {
   out.feed = vq21AutoFeed();
   out.arrive = vq21Arrive();
   out.spy = vq21SpyTick(defending);
+  out.dis = vq21DisTick(defending);
+  out.quest = vq21QuestSync();
   if (c.raid && vq21RaidPhase() === 'late' && !defending) out.raid = vq21RaidResolve(null);
   out.sov = vq21SovCheck();
   if (vq21Box().home >= 0) {
     out.settle = vq21Settle();
+    var wu0 = c.wu || 0;
     if (vq21NpcSyncAll()) vq21Touch();
     out.announce = vq21RaidAnnounce();
+    if ((vq21Box().wu || 0) > wu0 && vq21Box().wn.length) out.news = vq21Box().wn[0][1];
   }
   return out;
 }
@@ -23571,6 +23620,181 @@ function vq21SpyTick(busy) {
   return null;
 }
 
+/* ทัพผสมของลอร์ด (ใช้เมื่อไม่มีเมืองเดี่ยวสู้ไหว): ทุกเมืองของลอร์ดเดียวกันที่อยู่ในระยะส่งทหาร RAID_SPARE มารวม
+   ผู้รอดกลับไปรวมที่เมืองหลวงของลอร์ด (เกินค่ายก็แยกย้าย) · คืนรูปแบบเดียวกับ best ของ vq21RaidAnnounce */
+function vq21RaidParty(np, targets, n) {
+  var best = null, lords = {};
+  np.forEach(function (s, i) { if (s && np[s[8]]) (lords[s[8]] = lords[s[8]] || []).push(i); });
+  Object.keys(lords).forEach(function (k) {
+    var cap = +k, mem = lords[k];
+    if (mem.length < 2) return;
+    targets.forEach(function (tg) {
+      var ch = vq21TargetCh(tg), avail = 0, pw = 0, used = [];
+      mem.forEach(function (i) {
+        var s = np[i];
+        if (Math.abs(i - ch) > VQ21.RAID_RANGE || s[3] < VQ21.DESERT_BELOW || s[1] <= 0) return;
+        var a = Math.floor(s[1] * VQ21.RAID_SPARE);
+        avail += a; pw += a * vq21NpcUnit(s); used.push([i, a]);
+      });
+      if (used.length < 2 || !avail) return;
+      var def = Math.max(1, vq21TargetPower(tg)), r = pw / def;
+      if (r < VQ21.RAID_MIN) return;
+      var score = Math.min(r, 2) * (0.8 + 0.4 * vq21Rand(n, 40 + cap));
+      if (!best || score > best.score) best = { score: score, src: cap, tg: tg, def: def, avail: avail, unit: pw / avail, party: used.length, used: used };
+    });
+  });
+  if (best) best.take = function (sent) {          // หักทหารจากแต่ละเมืองตามสัดส่วนที่ส่งได้
+    var left = sent;
+    best.used.forEach(function (u, j) {
+      var x = j === best.used.length - 1 ? left : Math.min(left, Math.round(sent * u[1] / best.avail));
+      np[u[0]][1] -= x; left -= x;
+    });
+  };
+  return best;
+}
+
+/* ══════════ V21.3 · ภารกิจประจำวันของเมือง ══════════
+   c.q = [วัน, [รหัสภารกิจ×3], [ค่าตั้งต้น×3], บิตที่รับรางวัลแล้ว (บิต 3 = โบนัสครบ)]
+   นับจากตัวนับเดิมของเกม (save.tot) ณ ตอนที่ภารกิจของวันนั้นถูกสร้าง (ระบบเมืองเดินอยู่เบื้องหลังตลอดที่เปิดเกม) */
+var VQ21_QUESTS = [
+  { id: 'ans', n: 30, txt: 'ตอบคำศัพท์ถูก 30 ข้อ (ที่ไหนก็ได้)', get: function () { return (save.tot && save.tot.correct) || 0; }, rw: 'gold' },
+  { id: 'rev', n: 10, txt: 'ทบทวนคำที่ถึงกำหนด 10 คำในด่าน', get: function () { return (save.tot && save.tot.reviewed) || 0; }, rw: 'morale' },
+  { id: 'bat', n: 3, txt: 'ออกต่อสู้ในด่าน 3 ครั้ง', get: function () { return (save.tot && save.tot.battles) || 0; }, rw: 'drill' },
+  { id: 'spl', n: 5, txt: 'ใช้ท่าจารอักษรสะกดถูก 5 คำ', get: function () { return (save.tot && save.tot.spelled) || 0; }, rw: 'repair' },
+  { id: 'ans2', n: 60, txt: 'ตอบคำศัพท์ถูก 60 ข้อ (ที่ไหนก็ได้)', get: function () { return (save.tot && save.tot.correct) || 0; }, rw: 'gold2' },
+  { id: 'drl', n: 1, txt: 'ฝึกทหารในเมือง 1 รอบ', get: function () { var c = vq21Box(); return c.tr[0] === vq21Day() ? c.tr[1] : 0; }, rw: 'morale', today: true }
+];
+var VQ21_QREWARD = {
+  gold: 'ทอง = ภาษี 1 วัน', gold2: 'ทอง = ภาษี 2 วัน', morale: 'ขวัญทหาร +15',
+  drill: 'ฝึกทหารได้เพิ่ม 1 รอบวันนี้', repair: 'ซ่อมสิ่งก่อสร้างทุกหลัง +20%'
+};
+function vq21QuestDef(id) { for (var i = 0; i < VQ21_QUESTS.length; i++) if (VQ21_QUESTS[i].id === id) return VQ21_QUESTS[i]; return null; }
+/* สร้างภารกิจของวันนี้ถ้ายังไม่มี · คืน true ถ้าสร้างใหม่ */
+function vq21QuestSync() {
+  var c = vq21Box(), day = vq21Day();
+  if (day === null || c.home < 0) return false;
+  if (Array.isArray(c.q) && c.q[0] === day) return false;
+  var pool = VQ21_QUESTS.map(function (q, i) { return i; }), ids = [], k = 0;
+  while (ids.length < VQ21.QUEST_N && pool.length) {
+    var j = Math.floor(vq21Rand(90000 + day, k++) * pool.length), q = VQ21_QUESTS[pool.splice(j, 1)[0]];
+    if (ids.some(function (x) { return x.slice(0, 3) === q.id.slice(0, 3); })) continue;   // ไม่ซ้ำประเภท (ans กับ ans2)
+    ids.push(q.id);
+  }
+  c.q = [day, ids, ids.map(function (id) { var q = vq21QuestDef(id); return q.today ? 0 : q.get(); }), 0];
+  vq21Touch();
+  return true;
+}
+/* สถานะภารกิจวันนี้: [{id, txt, n, have, done, got, rw}] */
+function vq21Quests() {
+  vq21QuestSync();
+  var c = vq21Box();
+  if (!Array.isArray(c.q)) return [];
+  return c.q[1].map(function (id, i) {
+    var q = vq21QuestDef(id); if (!q) return null;
+    var have = Math.max(0, q.get() - c.q[2][i]);
+    return { i: i, id: id, txt: q.txt, n: q.n, have: Math.min(q.n, have), done: have >= q.n, got: !!(c.q[3] & (1 << i)), rw: q.rw };
+  }).filter(Boolean);
+}
+function vq21QuestReward(rw) {
+  var c = vq21Box(), out = { rw: rw };
+  if (rw === 'gold' || rw === 'gold2') { out.gold = vq21TaxPerDay() * (rw === 'gold2' ? 2 : 1); save.gold = (save.gold || 0) + out.gold; }
+  else if (rw === 'morale') { c.t[2] = Math.min(100, c.t[2] + 15); }
+  else if (rw === 'drill') { var d = vq21Day(); c.qd = [d, (Array.isArray(c.qd) && c.qd[0] === d ? c.qd[1] : 0) + 1]; }
+  else if (rw === 'repair') { c.b.forEach(function (b) { b[1] = Math.min(100, b[1] + 20); }); }
+  return out;
+}
+/* รับรางวัล · i = 0-2 ภารกิจ · 'all' = โบนัสทำครบ */
+function vq21QuestClaim(i) {
+  var c = vq21Box();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  var list = vq21Quests();
+  if (i === 'all') {
+    if (c.q[3] & 8) return { ok: false, err: 'got' };
+    if (!list.length || !list.every(function (q) { return q.got; })) return { ok: false, err: 'notdone' };
+    c.q[3] |= 8;
+    var g = vq21TaxPerDay() * VQ21.QUEST_ALL;
+    save.gold = (save.gold || 0) + g;
+    vq21Touch();
+    return { ok: true, gold: g, all: true };
+  }
+  var q = list[i];
+  if (!q) return { ok: false, err: 'bad' };
+  if (q.got) return { ok: false, err: 'got' };
+  if (!q.done) return { ok: false, err: 'notdone' };
+  c.q[3] |= 1 << i;
+  var r = vq21QuestReward(q.rw);
+  vq21Touch();
+  r.ok = true;
+  return r;
+}
+
+/* ══════════ V21.3 · ภัยพิบัติในเมืองผู้เล่น ══════════
+   c.dz = [ชนิด, เวลาเกิด(ms), หมดเวลารับมือ(ms), ความรุนแรง 0-1, วัน] · c.dd = วันล่าสุดที่สุ่มแล้ว · c.dl = วันที่ภัยครั้งล่าสุดจบ
+   ชนิด 0 โรคระบาด (ทหารในเมืองหลักล้ม) · 1 ไฟไหม้ (ทองถูกเผา คลังช่วยกัน + สิ่งก่อสร้างเสียหาย) · 2 จลาจล (ขวัญตก)
+   รับมือ = ตอบศัพท์ 10 ข้อ ข้อละลด 8% · ไม่รับมือในเวลา = โดนเต็ม */
+var VQ21_DISASTERS = [
+  { name: 'โรคระบาด', icon: 'skull', how: 'ส่งหมอและแยกผู้ป่วย' },
+  { name: 'ไฟไหม้ใหญ่', icon: 'fire', how: 'ระดมคนดับไฟ' },
+  { name: 'จลาจล', icon: 'warning', how: 'ออกไปเจรจากับชาวเมือง' }
+];
+/* ความเสียหายเต็ม (ยังไม่หักจากการรับมือ) */
+function vq21DisFull(dz) {
+  var c = vq21Box(), sev = dz[3];
+  if (dz[0] === 0) return { troops: Math.floor(c.t[0] * (0.25 + 0.15 * sev)) };
+  if (dz[0] === 1) {
+    var guard = Math.min(1, vq21Eff(2) + vq21Buff('vault'));
+    return { gold: Math.floor((save.gold || 0) * (0.08 + 0.07 * sev) * (1 - guard)), dmg: Math.round(25 + 15 * sev) };
+  }
+  return { morale: Math.round(30 + 20 * sev) };
+}
+function vq21DisLeft(correct) { return correct === null ? 1 : Math.max(0, 1 - VQ21.DIS_PER * correct); }
+/* เรียกจาก vq21Tick: สุ่มภัยของวันนี้ (ครั้งเดียวต่อวัน) และตัดสินภัยที่เลยเวลา */
+function vq21DisTick(busy) {
+  var c = vq21Box(), now = vq21Now(), day = vq21Day();
+  if (now === null || c.home < 0) return null;
+  if (Array.isArray(c.dz)) {
+    if (now >= c.dz[2] && !busy) return vq21DisResolve(null);
+    return null;
+  }
+  if (c.dd === day) return null;
+  var first = typeof c.dd !== 'number';             // วันแรกที่ระบบเห็นเจ้าเมืองคนนี้ = ยังไม่เกิดภัย
+  c.dd = day;
+  if (first || (typeof c.dl === 'number' && day - c.dl < VQ21.DIS_GAP) || (c.t[0] <= 0 && (save.gold || 0) <= 0)) { vq21Touch(); return null; }
+  if (vq21Rand(95000 + day, 1) >= VQ21.DIS_CHANCE) { vq21Touch(); return null; }
+  var kind = Math.floor(vq21Rand(95000 + day, 2) * 3);
+  if (kind === 0 && c.t[0] < 10) kind = 2;          // ทหารแทบไม่มี โรคระบาดไม่มีผล ให้เป็นจลาจลแทน
+  c.dz = [kind, now, now + VQ21.DIS_HOURS * 3600000, vq21Rand(95000 + day, 3), day];
+  vq21Log('⚠️ เกิด' + VQ21_DISASTERS[kind].name + 'ใน' + VQ21_CITIES[c.home].name + '! รับมือภายใน ' + VQ21.DIS_HOURS + ' ชม. ไม่งั้นเสียหายเต็มที่');
+  vq21Touch();
+  return { start: true, kind: kind };
+}
+/* ตัดสินภัย · correct = ข้อที่ตอบถูกตอนรับมือ (null = ไม่ได้รับมือ) */
+function vq21DisResolve(correct) {
+  var c = vq21Box(), dz = c.dz;
+  if (!Array.isArray(dz)) return null;
+  var full = vq21DisFull(dz), m = vq21DisLeft(correct), out = { kind: dz[0], correct: correct, m: m };
+  if (full.troops) { out.troops = Math.round(full.troops * m); c.t[0] = Math.max(0, c.t[0] - out.troops); }
+  if (full.gold !== undefined) { out.gold = Math.round(full.gold * m); save.gold = Math.max(0, (save.gold || 0) - out.gold); }
+  if (full.dmg) {
+    out.dmg = Math.round(full.dmg * m);
+    var i = Math.floor(vq21Rand(95000 + dz[4], 4) * c.b.length), j = (i + 1 + Math.floor(vq21Rand(95000 + dz[4], 5) * (c.b.length - 1))) % c.b.length;
+    out.bld = [i, j];
+    [i, j].forEach(function (k) { c.b[k][1] = Math.max(0, c.b[k][1] - out.dmg); });
+  }
+  if (full.morale) { out.morale = Math.round(full.morale * m); c.t[2] = Math.max(0, c.t[2] - out.morale); }
+  var nm = VQ21_DISASTERS[dz[0]].name, parts = [];
+  if (out.troops) parts.push('ทหารล้ม ' + out.troops + ' นาย');
+  if (out.gold) parts.push('ทองถูกเผา ' + out.gold);
+  if (out.dmg) parts.push(VQ21_BUILDINGS[out.bld[0]].name + 'และ' + VQ21_BUILDINGS[out.bld[1]].name + ' −' + out.dmg + '%');
+  if (out.morale) parts.push('ขวัญ −' + out.morale);
+  vq21Log((correct === null ? '💥 ไม่ได้รับมือ' + nm + 'ทันเวลา' : '🧯 รับมือ' + nm + ' ตอบถูก ' + correct + ' ข้อ ลดความเสียหายเหลือ ' + Math.round(m * 100) + '%') +
+    (parts.length ? ' · ' + parts.join(' · ') : ' · ไม่เสียหาย'));
+  c.dz = null; c.dl = vq21Day();
+  vq21Touch();
+  return out;
+}
+
 // 8 × 8 sprite sheet, in row order. Keep save data and rank tags as plain text.
 var VQ21_ART = 'meadow forest cave dunes lotus volcano ice temple coral tower paper moon mirror sands dream forge glacier lantern wave archive wall camp vault market castle lock coin buff fire repair upgrade scroll compass shield skull surrender flag blast crown heart warning time battle map tribute fog march mystery return troops target food book helmet check sound offline queen sage star gem'.split(' ');
 function vq21Icon(key) {
@@ -23688,6 +23912,7 @@ function vq21Picker(mode) {
 function vq21CityView() {
   var c = vq21Box(), city = VQ21_CITIES[c.home], r = vq21RulerOf(c.home), due = vq21TaxDue(), html = vq21Tabs();
   html += vq21RaidCard();
+  html += vq21DisCard();
   if (vq21Tab === 'map') return html + vq21MapView();
   html += '<div class="vq21-home"><span class="vq21-hi">' + vq21Icon(city.icon) + '</span><div><b>' + city.name + '</b>' +
     '<small>บทที่ ' + (c.home + 1) + ' · ใต้การปกครองของ' + r.name + '</small>' +
@@ -23696,6 +23921,8 @@ function vq21CityView() {
     ' ทอง/วัน · เก็บค้างได้ ' + VQ21.TAX_DAYS + ' วัน</small></div>' +
     (due ? '<button class="btn btn-primary" data-act="tax">เก็บ [[coin]] ' + vq21Fmt(due) + '</button>'
          : '<span class="vq21-tag">เก็บแล้ว</span>') + '</div>';
+  html += vq21QuestView();
+  html += vq21NewsPeek();
   html += vq21ThroneView();
   html += vq21TroopView();
   html += '<h3 class="vq21-h">สิ่งก่อสร้าง</h3><div class="vq21-blds">';
@@ -23731,6 +23958,51 @@ function vq21Bar(label, val, max, low) {
     Math.max(0, Math.min(100, val / max * 100)) + '%"></i><span>' + val + ' / ' + max + '</span></div></div>';
 }
 /* ── ทัพศัตรู ── */
+/* ── V21.3 ภัยพิบัติ ── */
+function vq21DisText(f) {
+  var p = [];
+  if (f.troops) p.push('ทหารในเมืองหลักล้ม ' + vq21Fmt(f.troops) + ' นาย');
+  if (f.gold) p.push('ทองถูกเผา ' + vq21Fmt(f.gold));
+  if (f.dmg) p.push('สิ่งก่อสร้าง 2 หลัง −' + f.dmg + '%');
+  if (f.morale) p.push('ขวัญ −' + f.morale);
+  return p.join(' · ') || 'ไม่มีอะไรให้เสียหาย';
+}
+function vq21DisCard() {
+  var dz = vq21Box().dz, now = vq21Now();
+  if (!Array.isArray(dz)) return '';
+  var d = VQ21_DISASTERS[dz[0]];
+  return '<div class="vq21-raid vq21-dis"><b>[[' + d.icon + ']] ' + d.name + 'ใน' + VQ21_CITIES[vq21Box().home].name + '!</b>' +
+    '<small>ถ้าปล่อยไว้: ' + vq21DisText(vq21DisFull(dz)) + '</small>' +
+    '<small>เหลือเวลารับมือ ' + vq21Left(dz[2] - now) + ' (ถึง ' + vq21ClockText(dz[2]) + ' น.) · ตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ ถูกข้อละลดความเสียหาย ' +
+    Math.round(VQ21.DIS_PER * 100) + '% · รับมือได้ครั้งเดียว</small>' +
+    '<button class="btn btn-primary" data-act="dis">[[' + d.icon + ']] ' + d.how + ' (ตอบศัพท์)</button></div>';
+}
+/* ── V21.3 ภารกิจประจำวัน ── */
+function vq21QuestView() {
+  var list = vq21Quests(), c = vq21Box();
+  if (!list.length) return '';
+  var html = '<h3 class="vq21-h">[[star]] ภารกิจประจำวันของเมือง</h3><div class="vq21-quests">';
+  list.forEach(function (q) {
+    html += '<div class="vq21-quest' + (q.got ? ' got' : '') + '"><div><b>' + q.txt + '</b><small>รางวัล: ' + VQ21_QREWARD[q.rw] + '</small>' +
+      '<div class="vq21-bar"><i style="width:' + Math.round(q.have / q.n * 100) + '%"></i><span>' + q.have + '/' + q.n + '</span></div></div>' +
+      (q.got ? '<span class="vq21-tag">[[check]] รับแล้ว</span>' : q.done ? '<button class="btn btn-primary vq21-sm" data-act="quest" data-i="' + q.i + '">รับรางวัล</button>' : '') + '</div>';
+  });
+  var all = list.every(function (q) { return q.got; }), bonus = c.q[3] & 8;
+  html += '<div class="vq21-quest bonus' + (bonus ? ' got' : '') + '"><div><b>ทำครบทั้ง ' + list.length + ' ข้อ</b><small>โบนัส: ทอง = ภาษี ' + VQ21.QUEST_ALL + ' วัน (' + vq21Fmt(vq21TaxPerDay() * VQ21.QUEST_ALL) + ')</small></div>' +
+    (bonus ? '<span class="vq21-tag">[[check]] รับแล้ว</span>' : all ? '<button class="btn btn-primary vq21-sm" data-act="quest" data-i="3">รับโบนัส</button>' : '') + '</div>';
+  return html + '<small class="vq21-note">ภารกิจใหม่ทุกเที่ยงคืน · นับตั้งแต่ภารกิจของวันขึ้น · รางวัลที่ไม่กดรับหายไปเมื่อขึ้นวันใหม่</small></div>';
+}
+function vq21QuestDot() { return vq21Quests().some(function (q) { return q.done && !q.got; }); }
+/* ── V21.3 ข่าวแผ่นดินล่าสุดในหน้าเมือง ── */
+function vq21NewsPeek() {
+  var c = vq21Box();
+  if (!c.wn || !c.wn.length) return '';
+  var u = c.wu || 0;
+  return '<h3 class="vq21-h">[[scroll]] ข่าวแผ่นดิน' + (u ? ' <span class="vq21-new">ใหม่ ' + u + '</span>' : '') + '</h3><div class="vq21-log">' +
+    c.wn.slice(0, 2).map(function (l) { return '<div><small>' + vq21DayName(l[0]) + '</small>' + esc(l[1]) + '</div>'; }).join('') +
+    '</div><button class="btn vq21-move" data-act="tab" data-i="1">[[map]] ดูแผนที่และข่าวทั้งหมด</button>';
+}
+
 function vq21RaidToast(o) {
   if (!o || o.none) return;
   var name = VQ21_CITIES[o.ch].name;
@@ -23757,6 +24029,11 @@ function vq21TickToast(t) {
     var sn = VQ21_CITIES[t.spy.ch].name;
     msg = t.spy.kind === 1 ? '[[target]] สายลับกลับจาก' + sn + 'แล้ว · เปิดแผนที่ดูรายงาน' : t.spy.kind === 0 ? '[[skull]] สายลับที่ไป' + sn + 'ไม่กลับมา' : '[[target]] สายลับกลับมาแล้ว · ' + sn + 'ไม่ใช่เมือง NPC แล้ว';
   }
+  if (t.dis && !msg) {
+    if (t.dis.start) { SFX.ready(); msg = '[[warning]] เกิด' + VQ21_DISASTERS[t.dis.kind].name + 'ในเมืองหลัก! รับมือภายใน ' + VQ21.DIS_HOURS + ' ชม. · เปิดหน้าเมือง'; }
+    else msg = '[[blast]] ไม่ได้รับมือ' + VQ21_DISASTERS[t.dis.kind].name + 'ทันเวลา · ' + vq21DisText(t.dis);
+  }
+  if (t.news && !msg) msg = '[[scroll]] ข่าวแผ่นดิน: ' + t.news;
   if (t.announce) { SFX.ready(); msg = '[[scroll]] ข่าวด่วน! ทัพศัตรูกำลังมุ่งหน้ามา · เปิดหน้าเมืองเพื่อดูรายละเอียด'; }
   else if (t.feed && t.feed.short && !msg) msg = '[[warning]] ทองไม่พอเลี้ยงดูทหารอัตโนมัติ — เปิดหน้าเมืองเพื่อดูแล';
   else if (t.settle && !msg) msg = '[[scroll]] ขาดเลี้ยงดู ' + t.settle.missed + ' วัน · ขวัญ ' + t.settle.morale[0] + ' → ' + t.settle.morale[1] +
@@ -23899,6 +24176,7 @@ function vq21LordText(ch) {
 function vq21WarNews() {
   var c = vq21Box();
   if (!c.wn || !c.wn.length) return '';
+  if (c.wu) { c.wu = 0; persist(); }                 // เปิดดูข่าวแล้ว (ไม่ต้องขยับ rev)
   return '<h3 class="vq21-h">[[scroll]] ข่าวแผ่นดิน</h3><div class="vq21-log">' + c.wn.map(function (l) {
     return '<div><small>' + vq21DayName(l[0]) + '</small>' + esc(l[1]) + '</div>';
   }).join('') + '</div>';
@@ -24094,15 +24372,16 @@ function vq21TroopView() {
 function vq21QuizView() {
   var q = vq21Quiz, i = q.words[q.i], v = VOCAB[i];
   q.order = shuffled([0, 1, 2, 3]);
-  var letters = ['ก', 'ข', 'ค', 'ง'], html = '<div class="vq21-quiz' + (q.mode === 'def' ? ' def' : '') + '"><div class="vq21-qtop"><span>' + (q.mode === 'def' ? '[[shield]] ป้องกันเมือง · ข้อ ' : q.mode === 'spy' ? '[[target]] เตรียมสายลับ · ข้อ ' : '[[book]] ฝึกทหาร · ข้อ ') + (q.i + 1) + '/' +
+  var letters = ['ก', 'ข', 'ค', 'ง'], html = '<div class="vq21-quiz' + (q.mode === 'def' ? ' def' : '') + '"><div class="vq21-qtop"><span>' + (q.mode === 'def' ? '[[shield]] ป้องกันเมือง · ข้อ ' : q.mode === 'dis' ? '[[warning]] รับมือภัยพิบัติ · ข้อ ' : q.mode === 'spy' ? '[[target]] เตรียมสายลับ · ข้อ ' : '[[book]] ฝึกทหาร · ข้อ ') + (q.i + 1) + '/' +
     q.words.length + '</span><span>[[check]] ' + q.ok + '</span></div>' +
     '<div class="vq21-qword">' + esc(v[0]) + ' <button class="vq21-say" data-act="say" aria-label="ฟังคำศัพท์">[[sound]]</button></div><div class="choices">';
   q.order.forEach(function (ci, pos) {
     html += '<button class="choice" data-act="ans" data-i="' + ci + '"><i>' + letters[pos] + '</i><span>' + esc(v[1][ci]) + '</span></button>';
   });
   if (q.mode === 'def') html += '</div><div class="vq21-power">โบนัสป้องกันตอนนี้ +' + Math.round(vq21DefBonus(q.ok) * 100) + '%';
+  if (q.mode === 'dis') html += '</div><div class="vq21-power">ความเสียหายตอนนี้เหลือ ' + Math.round(vq21DisLeft(q.ok) * 100) + '% · ' + vq21DisText((function (f) { var m = vq21DisLeft(q.ok), o = {}; for (var k in f) o[k] = Math.round(f[k] * m); return o; })(vq21DisFull(vq21Box().dz)));
   if (q.mode === 'spy') html += '</div><div class="vq21-power">โอกาสรอดตอนนี้ราว ' + Math.round(vq21SpyChance(q.ok) * 100) + '% (กำแพงสูงจับง่ายขึ้น) · รายงานคลาดเคลื่อน ±' + Math.round(vq21SpyErr(q.ok) * 100) + '%';
-  return html + '</div><button class="btn vq21-move" data-act="quit">' + (q.mode === 'def' ? 'หยุดตอบแล้วเข้าสู่ศึก (ใช้โบนัสเท่าที่ได้)' : q.mode === 'spy' ? 'ส่งสายลับออกไปเลย (ใช้ผลเท่าที่ตอบ)' :
+  return html + '</div><button class="btn vq21-move" data-act="quit">' + (q.mode === 'def' ? 'หยุดตอบแล้วเข้าสู่ศึก (ใช้โบนัสเท่าที่ได้)' : q.mode === 'dis' ? 'หยุดตอบ (ใช้ผลเท่าที่ตอบ)' : q.mode === 'spy' ? 'ส่งสายลับออกไปเลย (ใช้ผลเท่าที่ตอบ)' :
     'ออกจากการฝึก (ได้ฝีมือตามข้อที่ตอบถูกแล้ว)') + '</button></div>';
 }
 function vq21QuizAnswer(ci, btn) {
@@ -24129,6 +24408,9 @@ function vq21QuizEnd() {
   vq21Quiz = null;
   if (q.mode === 'def') {
     vq21RaidToast(vq21RaidResolve(q.ok));
+  } else if (q.mode === 'dis') {
+    var dr = vq21DisResolve(q.ok);
+    if (dr) { if (dr.m <= 0.4) SFX.win(); vq21Toast('[[check]] รับมือ' + VQ21_DISASTERS[dr.kind].name + ' ตอบถูก ' + q.ok + ' ข้อ · เสียหายเหลือ ' + Math.round(dr.m * 100) + '% · ' + vq21DisText(dr)); }
   } else if (q.mode === 'spy') {
     var b = vq21SpyBrief(q.ok);
     if (b.ok) { SFX.ready(); vq21Toast('[[target]] สายลับออกเดินทางแล้ว · ถึง ' + vq21ClockText(b.at) + ' น. กลับ ' + vq21ClockText(b.back) + ' น. · โอกาสรอดสูงสุด ' + Math.round(b.chance * 100) + '% (กำแพงเมืองนั้นยิ่งสูงยิ่งลดลง)'); }
@@ -24184,6 +24466,19 @@ function vq21Act(act, i) {
   }
   if (act === 'say') { speak(VOCAB[vq21Quiz.words[vq21Quiz.i]][0]); return; }
   if (act === 'quit') { if (vq21Quiz) vq21QuizEnd(); return; }
+  if (act === 'dis') {
+    if (!Array.isArray(vq21Box().dz)) { vq21Render(); return; }
+    var dw2 = vq21DrillWords(VQ21.DRILL_Q);
+    if (dw2.length < 4) { vq21Toast('ต้องเรียนคำศัพท์ในด่านก่อน'); return; }
+    vq21Quiz = { words: dw2, i: 0, ok: 0, mode: 'dis' }; SFX.ready(); vq21Render(); return;
+  }
+  if (act === 'quest') {
+    res = vq21QuestClaim(i === 3 ? 'all' : i);
+    if (res.ok) {
+      SFX.win();
+      vq21Toast(res.all ? '[[star]] ทำภารกิจครบ! +' + vq21Fmt(res.gold) + ' ทอง' : '[[star]] รับรางวัลภารกิจ · ' + VQ21_QREWARD[res.rw] + (res.gold ? ' (+' + vq21Fmt(res.gold) + ')' : ''));
+    }
+  }
   if (act === 'spy') {
     var sw = vq21DrillWords(VQ21.DRILL_Q);
     if (sw.length < 4) { vq21Toast('ต้องเรียนคำศัพท์ในด่านก่อน'); return; }
@@ -24227,6 +24522,8 @@ function vq21Dot() {
   if (!chip) return;
   chip.classList.toggle('has-raid', !!vq21Box().raid);
   chip.classList.toggle('raid-here', vq21RaidPhase() === 'here');
+  chip.classList.toggle('has-dis', Array.isArray(vq21Box().dz));
+  chip.classList.toggle('has-quest', vq21Ready() && vq21Box().home >= 0 && vq21QuestDot());
 }
 
 function vq21CitySetup() {
@@ -24244,7 +24541,7 @@ function vq21CitySetup() {
   function bg() {
     if (!save || window.isVisiting) return;
     var open = !$('vq21-city').hidden;
-    if (vq21Ready() && !open) { var t = vq21Tick(!!vq21Quiz); if (t.arrive || t.raid || t.announce || t.settle || (t.feed && t.feed.short) || t.spy) { vq21TickToast(t); renderHud(); } }
+    if (vq21Ready() && !open) { var t = vq21Tick(!!vq21Quiz); if (t.arrive || t.raid || t.announce || t.settle || (t.feed && t.feed.short) || t.spy || t.dis || t.news) { vq21TickToast(t); renderHud(); } }
     vq21Dot();
     var ph = vq21RaidPhase();
     if (open && ph === 'here' && !vq21Quiz && !document.querySelector('#vq21-body [data-act=defend]')) vq21Render();
