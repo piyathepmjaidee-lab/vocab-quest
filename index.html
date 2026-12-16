@@ -5071,6 +5071,7 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 /* Live travel overlay */
 .trip0 { --route:#ffb549; }
 .trip1 { --route:#61efff; }
+.trip2 { --route:#3ddc84; }
 .vq21-trips { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:6px; }
 .vq21-trip {
   font:inherit; font-size:12px; text-align:left; background:#12233e; color:#f1f6ff; padding:7px 10px;
@@ -5132,6 +5133,96 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-join > b { flex-basis:100%; font-size:13px; }
 .vq21-join > small { flex-basis:100%; font-size:12px; line-height:1.5; }
 .vq21-join .btn.on { background:#193557; color:#fff; border-color:#193557; }
+
+/* ── V21.8 E1 คลังเมือง · สมุดบัญชี ── */
+.vq21-tgchip { margin-left: 8px; padding-left: 8px; border-left: 1px solid var(--line); }
+.vq21-vault { padding: 12px; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.vq21-vault.ok { border-color: rgba(61, 220, 132, .45); }
+.vq21-vault.mid { border-color: rgba(255, 181, 73, .6); }
+.vq21-vault.low { border-color: rgba(255, 84, 112, .7); background: rgba(255, 84, 112, .06); }
+.vq21-vault > small { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.vq21-vault .vq21-warn { margin: 0; }
+.vq21-vh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vq21-vh > span { color: var(--gold); font-weight: 700; font-size: 17px; }
+.vq21-run { height: 18px; border-radius: 9px; }
+.vq21-run span { font-size: 11.5px; line-height: 18px; font-weight: 700; }
+.vq21-vault.mid .vq21-run i { background: #ffb549; }
+.vq21-don { padding: 8px 0 0; border-top: 1px dashed var(--line); }
+.vq21-don .vq21-btns { flex-wrap: wrap; justify-content: flex-end; }
+.pos { color: #3ddc84; }
+.neg { color: #ff5470; }
+.vq21-booktop { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 10px; }
+.vq21-book, .vq21-days { display: grid; gap: 4px 10px; font-size: 12.5px; align-items: baseline;
+  padding: 8px 10px; border-radius: 10px; background: rgba(127, 127, 127, .08); margin-bottom: 12px; }
+.vq21-book { grid-template-columns: minmax(0, 1.8fr) minmax(0, .8fr) minmax(0, .9fr); }
+.vq21-days { grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); }
+.vq21-book > b, .vq21-days > b { font-size: 11px; opacity: .7; }
+.vq21-book .n,
+.vq21-days > b:not(:first-child), .vq21-days > span:not(:nth-child(4n+1)) { text-align: right; }
+.vq21-bg { grid-column: 1 / -1; font-style: normal; font-weight: 700; color: var(--gold); margin-top: 8px; }
+.vq21-bg small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+.vq21-bsum { font-weight: 700; border-top: 1px solid var(--line); padding-top: 3px; }
+.vq21-btot { font-weight: 800; font-size: 13.5px; border-top: 2px solid var(--line); padding-top: 5px; margin-top: 6px; }
+.vq21-lesson { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 207, 92, .45); background: rgba(255, 207, 92, .07); margin-bottom: 12px; font-size: 13px; line-height: 1.6; }
+.vq21-lesson p { margin: 0 0 4px; }
+.vq21-lesson p:last-child { margin: 0; }
+.vq21-book .l { text-align: left; }
+@media (max-width: 520px) {
+  .vq21-don { flex-direction: column; align-items: stretch; gap: 6px; }
+  .vq21-don .vq21-btns { justify-content: flex-start; }
+}
+
+/* ── V21.8 E4 ตลาด · คำร้อง · ระหว่างรอ ── */
+.vq21-mk-head, .vq21-pets > .vq21-vh { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.vq21-mk-head small, .vq21-pets > .vq21-vh small { display: block; font-size: 12px; color: var(--muted); }
+.vq21-store { margin-bottom: 12px; }
+.vq21-good, .vq21-pet { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+.vq21-good > small, .vq21-pet small { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.vq21-gh { display: flex; gap: 10px; align-items: flex-start; }
+.vq21-gh small { display: block; }
+.vq21-price { font-weight: 700; color: #ffcf5c; }
+.vq21-why { color: #ffb549 !important; }
+.vq21-spark { width: 100%; max-width: 260px; height: 34px; }
+.vq21-spark polyline { fill: none; stroke: #6cc4ff; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.vq21-lohi { margin-top: -4px; }
+.vq21-pets { padding: 12px; border-radius: 14px; border: 1px solid rgba(108, 196, 255, .4); margin-bottom: 12px; }
+.vq21-pchoice { display: flex; flex-direction: column; gap: 6px; }
+.vq21-pchoice .btn { text-align: left; white-space: normal; }
+.vq21-hint { font-size: 13px; padding: 8px 10px; border-radius: 10px; background: rgba(108, 196, 255, .1); line-height: 1.5; }
+.vq21-wait { padding: 10px 12px; border-radius: 12px; border: 1px dashed rgba(255, 207, 92, .5); margin-bottom: 12px; font-size: 13px; }
+.vq21-wait .vq21-btns { margin-top: 6px; }
+.vq21-tabs { flex-wrap: wrap; }
+.vq21-spark { display: block; }
+
+/* ── V21.8 E2 ธนาคารหลวง ── */
+.vq21-bank { padding: 12px; border-radius: 14px; border: 1px solid rgba(160, 140, 255, .45); margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.vq21-bank > .vq21-vh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.vq21-bank > small, .vq21-bank .vq21-row small { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.vq21-grade { font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: rgba(61, 220, 132, .15); }
+.vq21-grade.g1 { background: rgba(108, 196, 255, .15); } .vq21-grade.g2 { background: rgba(255, 181, 73, .18); }
+.vq21-grade.g3, .vq21-grade.g4 { background: rgba(255, 84, 112, .18); }
+.vq21-crbar.g1 i { background: #6cc4ff; } .vq21-crbar.g2 i { background: #ffb549; } .vq21-crbar.g3 i, .vq21-crbar.g4 i { background: #ff5470; }
+.vq21-loan { padding: 8px 10px; border-radius: 10px; background: rgba(160, 140, 255, .1); font-size: 13px; }
+.vq21-loan.late { background: rgba(255, 84, 112, .1); border: 1px solid rgba(255, 84, 112, .6); }
+.vq21-loan .vq21-btns { margin-top: 6px; }
+.vq21-bondrow { align-items: center; }
+@media (max-width: 520px) {
+  .vq21-bank .vq21-row { flex-direction: column; align-items: stretch; gap: 6px; }
+  .vq21-bank .vq21-row .vq21-btns { justify-content: flex-start; flex-wrap: wrap; }
+}
+
+/* ── V21.8 E3 โครงการลงทุน ── */
+.vq21-proj { padding: 12px; border-radius: 14px; border: 1px solid rgba(61, 220, 132, .4); margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.vq21-proj > .vq21-vh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.vq21-proj > .vq21-vh small, .vq21-proj small { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.vq21-quote { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .04); border: 1px dashed var(--line); }
+.vq21-quote span { color: var(--muted); }
+.vq21-quote b { font-weight: 600; }
+.vq21-cvpick { display: flex; flex-direction: column; gap: 6px; }
+.vq21-proj .vq21-row { align-items: center; }
+@media (max-width: 520px) {
+  .vq21-proj .vq21-row { flex-direction: column; align-items: stretch; gap: 4px; }
+}
 
 </style>
 </head>
@@ -22668,7 +22759,46 @@ var VQ21 = {
   DEF_WINDOW: 30,          // นาทีหลังทัพถึงที่ยังลงมือป้องกันเองได้
   DEF_PER: 0.03,           // ตอบถูกข้อละ +3% พลังป้องกัน
   DEF_MAX: 0.30,
-  ROB: 0.15,               // แพ้ที่เมืองหลัก ถูกปล้นทอง 15% (หักส่วนที่คลังกัน)
+  ROB: 0.25,               // แพ้ที่เมืองหลัก ถูกปล้นทองในคลังเมือง 25% (หักส่วนที่คลังกัน) · V21.8 เดิม 15% ของกระเป๋า
+  /* ── V21.8 E1 คลังเมือง (สเปก V21.8-ECONOMY-PROPOSAL.md) ── */
+  DONATE_TAX: 0.10,        // บริจาคทองจากฮีโร่เข้าคลังเมือง หักภาษีหลวงส่วนนี้ (ครูเลือกให้มีภาษี · ตั้ง 0 = ไม่หัก)
+  WITHDRAW_MAX: 0.5,       // เบิกคลังเข้ากระเป๋าได้วันละครั้ง ไม่เกินส่วนนี้ของคลัง
+  GRACE_DAYS: 7,           // ช่วงผ่อนผัน: คลังไม่พอจ่ายรายจ่ายอัตโนมัติ (เลี้ยงดู · ค่าบำรุง) ดึงจากกระเป๋าแทน (แจ้งทุกครั้ง)
+  GRACE_SEED: 5,           // ย้ายเซฟเก่า: โอนจากกระเป๋าเข้าคลังให้เท่ารายจ่ายประจำกี่วัน (ไม่หักภาษี)
+  KEEP: [10, 0.5],         // ค่าบำรุงกำแพง/ค่าย = (ระดับ − 1) × ค่าแรก ทอง/วัน/หลัง · เมืองที่ยึด × ค่าที่สอง
+  KEEP_DECAY: 10,          // คลังไม่พอจ่ายค่าบำรุง: กำแพง/ค่ายที่ค้างทรุด −% ต่อวัน (เมืองที่ยึด: ส่วยหาย 1 วันแทน)
+  LEDGER_DAYS: 7,          // สมุดบัญชีเก็บกี่วัน
+  RUNWAY: [5, 2],          // เกจเงินพอใช้: ≥ ค่าแรก = เขียว · ≥ ค่าที่สอง = เหลือง · น้อยกว่า = แดง
+  /* ── V21.8 E4 ตลาดสินค้า · คำร้องชาวเมือง ── */
+  MK_SLOT_H: 6,            // ราคาสินค้าเปลี่ยนทุกกี่ชั่วโมง (นับจากเที่ยงคืนไทย)
+  MK_SPREAD: 0.05,         // ส่วนต่างซื้อ-ขาย (ซื้อแพงกว่าราคากลาง 2.5% ขายถูกกว่า 2.5%)
+  MK_WAVE: [0.15, 0.08, 0.10], // ราคา = ฐาน × (1 + คลื่นช้า + คลื่นเร็ว + สุ่ม) ±
+  MK_STORE: 50,            // โกดังเก็บสินค้าได้ (หน่วยรวม) × ระดับคลัง
+  MK_DAYS: 7,              // กราฟราคาย้อนหลังกี่วัน (คำนวณจาก seed ไม่เก็บในเซฟ)
+  PET_SLOT_H: 4,           // คำร้องใหม่ทุกกี่ชั่วโมง
+  PET_MAX: 2,              // รอได้พร้อมกันกี่ใบ
+  PET_LIFE_H: 12,          // ไม่ตอบภายในกี่ชั่วโมง = ถือว่าปฏิเสธ
+  PET_Q: 3,                // ตรวจสอบข้อมูล = ตอบศัพท์กี่ข้อ
+  PET_REVEAL: 2,           // ถูกกี่ข้อขึ้นไปได้ข้อมูลจากที่ปรึกษา
+  /* ── V21.8 E2 เครดิตเมือง · เงินกู้ · พันธบัตรหลวง ── */
+  CR_START: 60,            // เครดิตเริ่มต้น (0-100)
+  CR_GRADE: [80, 60, 40, 20],  // เกณฑ์เกรด A B C D (ต่ำกว่าสุดท้าย = E)
+  CR_UP: 2,                // จบวันไม่ค้างจ่ายและเงินสำรอง ≥ CR_SAFE วัน
+  CR_SAFE: 3,
+  CR_MISS: 10,             // ค้างจ่ายเลี้ยงดู/ค่าบำรุง ต่อวัน
+  CR_LATE: [20, 5],        // เงินกู้เลยกำหนด วันแรก / วันต่อไป
+  CR_EARLY: 5,             // คืนเงินกู้ก่อนกำหนด
+  LOAN_X: 10,              // วงเงิน = ภาษีพื้นฐาน × 10 × (เครดิต ÷ 60)
+  LOAN_DAYS: 5,
+  LOAN_RATE: [0.10, 0.14, 0.18, 0.22, 0.25],   // ดอกเบี้ยรวมตามเกรด A-E คิดตอนกู้
+  LOAN_LATE: 0.05,         // เลยกำหนด ดอกเพิ่มต่อวัน (ของเงินต้นที่กู้)
+  LOAN_SEIZE: 5,           // เลยกำหนดครบกี่วัน ธนาคารยึดตลาดลด 1 ระดับ (ทุก ๆ 5 วัน)
+  BOND_MIN: 5, BOND_MAX: 60,   // × ภาษีพื้นฐาน
+  BOND_DAYS: 7, BOND_RATE: 0.06, BOND_EARLY: 0.03, BOND_SLOTS: 2,
+  /* ── V21.8 E3 นาข้าว · เหมือง · คาราวาน (ราคาเป็นหน่วย U = ภาษีพื้นฐานเมืองหลัก) ── */
+  FARM_COST: 15, FARM_YIELD: 1, FARM_MAX: 3, FARM_PAUSE: 3, FARM_RESALE: 0.5,
+  MINE_SURVEY: 8, MINE_OPEN: 20, MINE_YIELD: 4, MINE_DAYS: 12, MINE_Q: 10, MINE_CHANCE: [0.30, 0.05, 0.80], MINE_CR: 40,
+  CV_MAX_U: 20, CV_Q: 5, CV_QBONUS: 0.01, CV_ESC: [10, 0.01, 0.10], CV_WAR: 0.05, CV_ROB: [0.5, 1], CV_RISK_MIN: 0.01,
   DMG: [20, 40],           // สิ่งก่อสร้างแต่ละหลังเสียความทนทาน
   MIRROR_GOLD: 0.2,        // บัฟมิเรอร์ฮอลโลว์: ป้องกันชนะได้ทอง = พลังศัตรู × ค่านี้
   /* ── แม่ทัพตามคลาสฮีโร่ (V21.4) ── ตัวคูณของคลาส 4 = ค่าคลาส 3 × GEN_T4 */
@@ -22715,6 +22845,21 @@ var VQ21 = {
 };
 
 /* ชื่อทัพศัตรู (แต่งใหม่ ไม่ทับบอสในเนื้อเรื่อง) */
+/* สินค้าในตลาด · news: วันที่มีข่าวชนิดนี้ (1 ศึก · 2 ภัย/โรคระบาด) ราคา +bump · calm: วันที่ไม่มีศึก ราคา +calm
+   ห้ามเรียงใหม่ (save.city.gd อ้างด้วยลำดับ) */
+var VQ21_GOODS = [
+  { id: 'rice', name: 'ข้าว', icon: 'food', base: 10, news: 2, bump: 0.15, why: 'ภัยพิบัติ/โรคระบาด คนแห่ซื้อข้าวตุน' },
+  { id: 'iron', name: 'เหล็ก', icon: 'repair', base: 30, news: 1, bump: 0.15, why: 'มีศึก ทุกเมืองต้องการอาวุธ' },
+  { id: 'silk', name: 'ผ้าไหม', icon: 'gem', base: 60, calm: 0.10, why: 'บ้านเมืองสงบ คนมีเงินซื้อของสวย' }
+];
+
+/* เส้นทางคาราวาน: ระยะ = ห่างกันกี่บท (ข้ามอาณาจักร = ไกลเสมอ) · ผลตอบแทน = gain ± spread · risk = โอกาสถูกปล้น */
+var VQ21_ROUTES = [
+  { name: 'ใกล้', hours: 12, gain: 0.08, spread: 0.04, risk: 0.03 },
+  { name: 'กลาง', hours: 24, gain: 0.18, spread: 0.08, risk: 0.08 },
+  { name: 'ไกล', hours: 48, gain: 0.40, spread: 0.20, risk: 0.18 }
+];
+
 var VQ21_RAIDERS = ['หมาป่าเงา', 'โจรทรายแดง', 'อัศวินสนิม', 'ค้างคาวราตรี', 'หุ่นกระดาษไร้นาม',
   'พรานหมอกดำ', 'ทหารรับจ้างเขี้ยวเหล็ก', 'เผ่าหินคำราม'];
 
@@ -22753,6 +22898,8 @@ function vq21Box() {
   c.own.forEach(function (o) { vq21OwnX(o, c); });
   if (c.spy !== undefined && c.spy !== null && !Array.isArray(c.spy)) c.spy = null;
   if (!Array.isArray(c.intel) || c.intel.length !== VQ21_CITIES.length) c.intel = VQ21_CITIES.map(function () { return null; });
+  if (typeof c.tg !== 'number' || !(c.tg >= 0)) c.tg = 0;          // V21.8 คลังเมือง
+  if (!Array.isArray(c.lg)) c.lg = [];
   return c;
 }
 function vq21FreshBuildings() { return VQ21_BUILDINGS.map(function () { return [1, 100]; }); }
@@ -22801,6 +22948,8 @@ function vq21Offer(ch) {
     c.b = vq21FreshBuildings();
     c.tx = vq21Day();               // ภาษีเริ่มนับจากวันที่รับตำแหน่ง ไม่มีย้อนหลัง
     c.ds = vq21Day();               // ช่วงที่ไม่มีเมือง ไม่นับเป็นวันขาดเลี้ยงดู
+    c.e1 = vq21Day();               // V21.8 ค่าบำรุงเริ่มนับจากวันนี้ · ผ่อนผันให้ดึงกระเป๋าได้ช่วงแรก
+    c.gr = vq21Day() + VQ21.GRACE_DAYS - 1;   // วันสุดท้ายของช่วงผ่อนผัน (รวมวันนี้ = GRACE_DAYS วัน)
   } else {
     c.t[2] = Math.floor(c.t[2] / 2);
   }
@@ -22834,8 +22983,7 @@ function vq21Upgrade(i) {
   var cost = vq21UpgradeCost(i);
   if (!cost) return { ok: false, err: 'max' };
   if (c.b[i][1] < 100) return { ok: false, err: 'damaged' };
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'build')) return { ok: false, err: 'tg', need: cost };
   c.b[i][0]++;
   vq21Touch();
   return { ok: true, cost: cost };
@@ -22850,8 +22998,7 @@ function vq21Repair(i) {
   if (c.home < 0) return { ok: false, err: 'nohome' };
   var cost = vq21RepairCost(i);
   if (!cost) return { ok: false, err: 'full' };
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'fix')) return { ok: false, err: 'tg', need: cost };
   c.b[i][1] = 100;
   vq21Touch();
   return { ok: true, cost: cost };
@@ -22867,14 +23014,16 @@ function vq21TaxDue() {
   var c = vq21Box(), day = vq21Day();
   if (c.home < 0 || day === null) return 0;
   if (typeof c.tx !== 'number') return 0;
-  return Math.max(0, Math.min(VQ21.TAX_DAYS, day - c.tx)) * vq21TaxPerDay();
+  var n = Math.max(0, Math.min(VQ21.TAX_DAYS, day - c.tx)), sum = 0;
+  for (var d = day - n + 1; d <= day; d++) sum += Math.round(vq21TaxPerDay() * vq21TaxMul(d));   // V21.8 E4 ผลจากคำร้อง
+  return Math.max(0, sum);
 }
 function vq21CollectTax() {
   var c = vq21Box();
   if (!vq21Ready()) return { ok: false, err: 'offline' };
   var due = vq21TaxDue();
   if (!due) return { ok: false, err: 'none' };
-  save.gold = (save.gold || 0) + due;
+  vq21Earn(due, 'tax');
   c.tx = vq21Day();
   vq21Touch();
   return { ok: true, gold: due };
@@ -22883,6 +23032,8 @@ function vq21CollectTax() {
 /* ── เมืองตั้งต้นแตก (เฟส 6 เรียก) ── เสียตำแหน่ง เมืองที่ยึดหลุดหมด ทหารแตกทัพ · ทองกับของจากการเรียนไม่แตะ */
 function vq21Fall() {
   var c = vq21Box();
+  vq21E3Fall();                                     // V21.8 E3 นา/เหมือง/คาราวาน (ต้องก่อน home = -1 ราคาคิดจากเมืองนี้)
+  vq21E2Fall();                                     // V21.8 E2 พันธบัตรคืนทุน · หักหนี้ก่อนคืนทองเข้ากระเป๋า
   c.home = -1;
   c.fell = 1;
   c.own = [];
@@ -22890,6 +23041,13 @@ function vq21Fall() {
   c.raid = null;
   c.b = vq21FreshBuildings();
   c.t = [0, 0, c.t[2] || 0];
+  if (c.tg > 0) {                                   // V21.8 ทองที่เหลือในคลังกลับเข้ากระเป๋าฮีโร่ (เดิมเมืองแตกไม่แตะทอง)
+    var left = c.tg;
+    vq21Spend(left, 'wd');
+    c.wdn = (c.wdn || 0) + left;
+    vq21Reconcile();
+    vq21Log('ทองที่เหลือในคลังเมือง ' + left + ' ทอง ถูกส่งคืนกระเป๋าฮีโร่');
+  }
   vq21Touch();
 }
 
@@ -22935,12 +23093,19 @@ function vq21MarkFed(day) {
 function vq21Settle() {
   var c = vq21Box(), day = vq21Day();
   if (day === null || c.home < 0) return null;
+  vq21E2Init();                                    // V21.8 E2 วันเริ่มนับเครดิต = วันแรกที่ระบบนี้เห็นเมือง
   if (typeof c.ds !== 'number') c.ds = day;
   if (c.ds >= day) return null;
   var from = Math.max(c.ds, day - VQ21.SETTLE_MAX), missed = 0, fled = 0, before = c.t[2];
+  var kp = { paid: 0, days: 0, miss: 0 }, ev = { paid: 0, late: 0 }, crd = 0, yv = { farm: 0, mine: 0 };
   for (var d = from; d < day; d++) {
+    vq21YieldDay(d, yv);                             // V21.8 E3 ผลผลิตนา/เหมืองเข้าก่อน แล้วค่อยจ่ายหนี้
+    var late = vq21LoanDay(d, ev), km = kp.miss, fm = false;   // V21.8 E2 งวดเงินกู้จ่ายก่อน
+    vq21KeepDay(d, kp);                              // V21.8 ค่าบำรุงกำแพง/ค่าย (ไม่เกี่ยวกับว่ามีทหารไหม)
+    if (vq21TotalTroops() > 0 && !vq21IsFed(d)) fm = true;
+    crd += vq21CreditDay(d, fm || kp.miss > km, late);
     if (vq21TotalTroops() <= 0) continue;            // ไม่มีทหาร ไม่มีใครหิว
-    if (!vq21IsFed(d)) {
+    if (fm) {
       missed++;
       c.t[2] = Math.max(0, c.t[2] - Math.round(VQ21.MORALE_MISS * (1 - vq21Buff('morale'))));
     }
@@ -22952,11 +23117,16 @@ function vq21Settle() {
     }
   }
   c.ds = day;
+  if (kp.days) vq21Log('ค่าบำรุงกำแพง/ค่ายทหาร' + (kp.days > 1 ? ' ' + kp.days + ' วัน' : '') + ' −' + kp.paid + ' ทองจากคลังเมือง');
+  if (kp.miss) vq21Log('⚠️ คลังเมืองไม่พอจ่ายค่าบำรุง ' + kp.miss + ' วัน — กำแพง/ค่ายทรุดลง และเมืองที่ยึดหักส่วยไปแทน');
+  if (yv.farm || yv.mine) vq21Log('ผลผลิต' + (yv.farm ? ' นาข้าว +' + yv.farm : '') + (yv.mine ? ' เหมือง +' + yv.mine : '') + ' ทองเข้าคลังเมือง' + (yv.mineEnd ? ' · แร่ในเหมืองหมดแล้ว' : ''));
+  if (ev.paid) vq21Log('ธนาคารหลวงหักคลังเมืองคืนหนี้ ' + ev.paid + ' ทอง' + (ev.cleared ? ' · หนี้หมดแล้ว' : ''));
+  if (ev.late) vq21Log('⚠️ เงินกู้เลยกำหนด ' + ev.late + ' วัน · ค้าง ' + vq21LoanOwed() + ' ทอง (ดอกเพิ่มวันละ ' + Math.round(VQ21.LOAN_LATE * 100) + '%) · เครดิตเหลือ ' + vq21Cr() + (ev.seized ? ' · ธนาคารยึดตลาดลด 1 ระดับ' : ''));
   if (missed || fled) {
     vq21Log('ขาดเลี้ยงดู ' + missed + ' วัน · ขวัญ ' + before + ' → ' + c.t[2] + (fled ? ' · ทหารหนีทัพ ' + fled + ' นาย' : ''));
   }
   vq21Touch();
-  return (missed || fled) ? { missed: missed, fled: fled, morale: [before, c.t[2]] } : null;
+  return (missed || fled || kp.days || kp.miss || ev.paid || ev.late || yv.farm || yv.mine) ? { missed: missed, fled: fled, morale: [before, c.t[2]], keep: kp, loan: (ev.paid || ev.late) ? ev : null, cr: crd, yield: (yv.farm || yv.mine) ? yv : null } : null;
 }
 
 /* ที่ว่างในค่าย · ทัพที่ออกไปยังนับเป็นคนของค่าย (จองที่ไว้ให้ตอนกลับ) กันทหารล้นเมืองเมื่อทัพกลับมา */
@@ -22988,8 +23158,7 @@ function vq21Recruit(n) {
   n = Math.min(Math.floor(n), vq21Room());
   if (n <= 0) return { ok: false, err: 'cap' };
   var cost = vq21RecruitCost(n);
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'army')) return { ok: false, err: 'tg', need: cost };
   c.t[1] = Math.floor(c.t[1] * c.t[0] / (c.t[0] + n));   // ทหารใหม่ฝีมือ 0 ลากค่าเฉลี่ยลง
   c.t[0] += n;
   vq21Touch();
@@ -23005,8 +23174,7 @@ function vq21Feed() {
   if (vq21TotalTroops() <= 0) return { ok: false, err: 'notroops' };
   if (vq21FedToday()) return { ok: false, err: 'fed' };
   var cost = vq21FeedCost();
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'feed')) return { ok: false, err: 'tg', need: cost };
   vq21MarkFed(vq21Day());
   var up = VQ21.MORALE_FED * (vq21Buff('rally') || 1);
   c.t[2] = Math.min(100, c.t[2] + up);
@@ -23030,13 +23198,13 @@ function vq21AutoFeed() {
   for (var d = Math.max(c.ds, day - VQ21.SETTLE_MAX); d <= day; d++) {
     if (vq21IsFed(d) || vq21TotalTroops() <= 0) continue;
     var cost = vq21FeedCost();
-    if ((save.gold || 0) < cost) { short = true; break; }
-    save.gold -= cost; gold += cost; days++;
+    if (!vq21PayAuto(cost, 'feed', d)) { short = true; break; }
+    gold += cost; days++;
     vq21MarkFed(d);
     c.t[2] = Math.min(100, c.t[2] + up);
   }
   var warn = short && c.afx !== day;
-  if (warn) { c.afx = day; vq21Log('ทองไม่พอเลี้ยงดูทหารอัตโนมัติ — เติมทองหรือเลี้ยงเองก่อนเที่ยงคืน'); }
+  if (warn) { c.afx = day; vq21Log('ทองในคลังเมืองไม่พอเลี้ยงดูทหารอัตโนมัติ — บริจาคทองเข้าคลังหรือเลี้ยงเองก่อนเที่ยงคืน'); }
   // จ่ายแล้วต้องบอกเสมอ: เคยหักเงียบ ๆ หลังชนะศึก จนดูเหมือนทองรางวัลหาย (15 ธ.ค.)
   if (days) vq21Log('เลี้ยงดูทหารอัตโนมัติ' + (days > 1 ? ' ' + days + ' วัน' : '') + ' −' + gold + ' ทอง · ขวัญ ' + m0 + ' → ' + c.t[2]);
   if (!days && !warn) return null;
@@ -23062,8 +23230,7 @@ function vq21DrillStart() {
   if (c.t[1] >= vq21SkillCap() * 10) return { ok: false, err: 'skillmax' };
   if (!vq21DrillsLeft()) return { ok: false, err: 'drills' };
   var cost = vq21DrillCost();
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'army')) return { ok: false, err: 'tg', need: cost };
   c.tr = [d, (c.tr[0] === d ? c.tr[1] : 0) + 1];
   vq21Touch();
   return { ok: true, cost: cost };
@@ -23109,6 +23276,7 @@ function vq21TotalTroops() {
   var c = vq21Box(), n = c.t[0];
   c.own.forEach(function (o) { n += o[1]; });
   c.ms.forEach(function (m) { n += m[1]; });
+  if (Array.isArray(c.cv)) c.cv.forEach(function (v) { n += v[5]; });   // V21.8 E3 ทหารคุ้มกันคาราวานยังกินค่าเลี้ยงดู
   return n;
 }
 /* ลดทุกกองเหลือสัดส่วน keep (ปัดเศษลงทุกกอง = ไม่มีใครรอดฟรี) · คืนจำนวนที่หายไป */
@@ -23118,7 +23286,8 @@ function vq21Shrink(keep) {
   c.t[0] = cut(c.t[0]);
   c.own.forEach(function (o) { o[1] = cut(o[1]); });
   c.ms.forEach(function (m) { m[1] = cut(m[1]); });
-  c.ms = c.ms.filter(function (m) { return m[1] > 0; });   // ทัพที่หนีหมดแล้ว = ไม่มีทัพ (เมืองต้นทางยกใหม่ได้)
+  c.ms = c.ms.filter(function (m) { return m[1] > 0; });
+  if (Array.isArray(c.cv)) c.cv.forEach(function (v) { v[5] = cut(v[5]); });   // ทัพที่หนีหมดแล้ว = ไม่มีทัพ (เมืองต้นทางยกใหม่ได้)
   return lost;
 }
 
@@ -23158,8 +23327,9 @@ function vq21NpcDef(s) { return s[1] * vq21NpcUnit(s) * VQ21_BUILDINGS[0].eff[s[
 function vq21NpcR(day, ch, salt) { return vq21Rand(day * 20 + ch, 30 + salt); }
 function vq21NpcOwner(ch) { var s = vq21Np()[ch]; return s ? s[8] : -1; }
 function vq21Short(ch) { return VQ21_CITIES[ch].name.split(' · ')[0]; }
-function vq21WorldNews(day, text) {
+function vq21WorldNews(day, text, kind) {
   var c = vq21Box();
+  if (kind) vq21NewsFlag(day, kind);                 // V21.8 E4 ตลาดสินค้าอ่านว่าวันนั้นมีศึก/ภัยไหม
   c.wn.unshift([day, text]);
   c.wu = Math.min(VQ21.NEWS_MAX, (c.wu || 0) + 1);
   if (c.wn.length > VQ21.NEWS_MAX) c.wn.length = VQ21.NEWS_MAX;
@@ -23250,7 +23420,7 @@ function vq21NpcEvent(s, ch, day) {
   var kind = Math.floor(vq21NpcR(day, ch, 61) * 3), name = vq21Short(ch);
   if (kind === 0) {
     s[1] = Math.floor(s[1] * (0.5 + 0.2 * vq21NpcR(day, ch, 62))); if (!s[1]) s[2] = 0;
-    vq21WorldNews(day, 'เกิดโรคระบาดใน' + name + ' ทหารล้มป่วยจำนวนมาก');
+    vq21WorldNews(day, 'เกิดโรคระบาดใน' + name + ' ทหารล้มป่วยจำนวนมาก', 2);
   } else if (kind === 1) {
     s[3] = Math.max(0, s[3] - 50);
     vq21WorldNews(day, 'ชาว' + name + 'ก่อกบฏ ขวัญทหารตกต่ำ');
@@ -23259,7 +23429,7 @@ function vq21NpcEvent(s, ch, day) {
     var i = Math.floor(vq21NpcR(day, ch, 63) * VQ21_BUILDINGS.length);
     if (s[4 + i] > 1) s[4 + i]--;
     s[1] = Math.min(s[1], vq21NpcCap(s, ch));          // ค่ายเล็กลง ทหารที่เกินแยกย้าย
-    vq21WorldNews(day, 'ไฟไหม้ใหญ่ใน' + name + ' ทองในคลังวอดวาย' + (VQ21_BUILDINGS[i].id !== 'vault' ? ' ' + VQ21_BUILDINGS[i].name + 'เสียหาย' : ''));
+    vq21WorldNews(day, 'ไฟไหม้ใหญ่ใน' + name + ' ทองในคลังวอดวาย' + (VQ21_BUILDINGS[i].id !== 'vault' ? ' ' + VQ21_BUILDINGS[i].name + 'เสียหาย' : ''), 2);
   }
 }
 
@@ -23297,7 +23467,7 @@ function vq21NpcWars(day) {
     if (!best || best.r < 1.1 + 0.3 * vq21NpcR(day, a, 52)) {
       if (best && !tense && best.r >= 0.7 && vq21NpcR(day, a, 53) < VQ21.NPC_TENSE) {
         tense = true;
-        vq21WorldNews(day, vq21Short(a) + (s[8] !== a ? ' (ขึ้นกับ' + vq21Short(s[8]) + ')' : '') + 'ตั้งทัพประชิดชายแดน' + vq21Short(best.b) + ' แต่ยังไม่กล้าบุก');
+        vq21WorldNews(day, vq21Short(a) + (s[8] !== a ? ' (ขึ้นกับ' + vq21Short(s[8]) + ')' : '') + 'ตั้งทัพประชิดชายแดน' + vq21Short(best.b) + ' แต่ยังไม่กล้าบุก', 1);
       }
       continue;
     }
@@ -23316,10 +23486,10 @@ function vq21NpcWars(day) {
       t2[0] -= loot; s[0] += loot;
       t2[1] = Math.min(left, vq21NpcCap(t2, best.b)); t2[2] = lead.s[2]; t2[3] = lead.s[3]; t2[8] = s[8];
       if (left > t2[1]) vq21NpcHomeIn(lead.i, left - t2[1]);   // เฝ้าเมืองใหม่ไม่หมด ที่เหลือกลับเมืองเดิม
-      vq21WorldNews(day, who + 'ยึด' + bn + 'ได้ · อิทธิพลของ' + lord + 'ขยายออก');
+      vq21WorldNews(day, who + 'ยึด' + bn + 'ได้ · อิทธิพลของ' + lord + 'ขยายออก', 1);
     } else {
       t2[1] = Math.floor(t2[1] * (1 - bt.defLoss)); if (!t2[1]) t2[2] = 0;
-      vq21WorldNews(day, who + 'บุก' + bn + 'ไม่สำเร็จ ทัพถอยกลับไป');
+      vq21WorldNews(day, who + 'บุก' + bn + 'ไม่สำเร็จ ทัพถอยกลับไป', 1);
     }
     vq21NpcFixOwners();
   }
@@ -23490,7 +23660,7 @@ function vq21Resolve(grp) {
     vq21Np()[ch] = null;                           // เมืองนี้ไม่ใช่ NPC แล้ว · เมืองขึ้นของเมืองนี้เป็นอิสระ
     vq21NpcFixOwners();
     c.own.push([ch, left, vq21Day(), 0, 0, vq21OwnFresh(sk)]);
-    vq21WorldNews(vq21Day(), 'เจ้าเมือง' + (save.name || 'ผู้กล้า') + 'ยกทัพยึด' + vq21Short(ch) + 'ได้');
+    vq21WorldNews(vq21Day(), 'เจ้าเมือง' + (save.name || 'ผู้กล้า') + 'ยกทัพยึด' + vq21Short(ch) + 'ได้', 1);
     vq21Log('🚩 ' + who + 'ยึด' + name + 'ได้! ' + vq21Intel(b.r) + ' · เสียทหาร ' + (sent - left) + ' นาย · เหลือเฝ้าเมือง ' + left + ' นาย');
   } else {
     var s = vq21Np()[ch];
@@ -23515,7 +23685,7 @@ function vq21CollectTribute() {
   if (!vq21Ready()) return { ok: false, err: 'offline' };
   var due = vq21TributeDue();
   if (!due) return { ok: false, err: 'none' };
-  save.gold = (save.gold || 0) + due;
+  vq21Earn(due, 'trib');
   var day = vq21Day(), c = vq21Box();
   c.own.forEach(function (o) { o[2] = day; });
   [0, 1].forEach(function (k) { if (c.sov[k]) c.rt[k] = day; });
@@ -23575,7 +23745,7 @@ function vq21RaidAnnounce() {
   var ch = vq21TargetCh(best.tg), lord = s0[8] !== best.src ? ' (ในนามของ' + VQ21_CITIES[s0[8]].name + ')' : '';
   c.raid = [best.tg, n, now + Math.round(eta * 3600000), pow, Math.floor(vq21Rand(n, 7) * VQ21_RAIDERS.length), best.src, sent];
   vq21Log('📜 ทัพ' + VQ21_RAIDERS[c.raid[4]] + 'จาก' + VQ21_CITIES[best.src].name + lord + 'กำลังมุ่งหน้ามา' + VQ21_CITIES[ch].name);
-  vq21WorldNews(vq21Day(), (best.party ? 'ทัพผสม ' + best.party + ' เมืองของ' + vq21Short(best.src) : vq21Short(best.src)) + 'ยกทัพไปตี' + vq21Short(ch) + 'ของเจ้าเมือง' + (save.name || 'ผู้กล้า'));
+  vq21WorldNews(vq21Day(), (best.party ? 'ทัพผสม ' + best.party + ' เมืองของ' + vq21Short(best.src) : vq21Short(best.src)) + 'ยกทัพไปตี' + vq21Short(ch) + 'ของเจ้าเมือง' + (save.name || 'ผู้กล้า'), 1);
   vq21Touch();
   return c.raid;
 }
@@ -23622,7 +23792,7 @@ function vq21RaidResolve(correct) {
   var back = sent - Math.round(sent * b.atkLoss);   // ทัพศัตรูที่รอด
   if (out.win) {
     var bounty = vq21Buff('mirror') ? Math.round(enemy * VQ21.MIRROR_GOLD) : 0;
-    if (bounty) save.gold = (save.gold || 0) + bounty;
+    if (bounty) vq21Earn(bounty, 'bonus');
     vq21NpcHomeIn(src, back);
     out.gold = bounty;
     vq21Log('🛡️ ป้องกัน' + name + 'สำเร็จ! เสียทหาร ' + lostTroops + ' นาย' + (bounty ? ' · ได้ทองจากทัพที่แตก ' + bounty : ''));
@@ -23630,8 +23800,10 @@ function vq21RaidResolve(correct) {
     c.t[2] = Math.max(0, c.t[2] - Math.round(VQ21.MORALE_LOSE * (1 - vq21General().mercy)));
     if (tg < 0) {
       var guard = Math.min(1, vq21Eff(2) + vq21Buff('vault'));
-      var rob = Math.floor((save.gold || 0) * VQ21.ROB * (1 - guard));
-      save.gold = Math.max(0, (save.gold || 0) - rob);
+      var rob = Math.floor(vq21Box().tg * VQ21.ROB * (1 - guard));
+      vq21Lose(rob);
+      var gl = vq21GoodsRob(VQ21.ROB * (1 - guard));
+      out.farm = vq21FarmHit();                       // V21.8 E3 นาข้าวหยุดผลิต   // V21.8 E4 สินค้าในโกดังถูกปล้นสัดส่วนเดียวกัน (กันแปลงทองเป็นของหลบการปล้น)
       if (vq21Np()[src]) vq21Np()[src][0] += rob;   // ทองที่ถูกปล้นเข้าคลังเมืองต้นทาง
       vq21NpcHomeIn(src, back);
       var dmg = [];
@@ -23639,8 +23811,8 @@ function vq21RaidResolve(correct) {
         var d = Math.round(vq21Between(VQ21.DMG[0], VQ21.DMG[1], n, 10 + i) * (1 - vq21Buff('sturdy')));
         bd[1] = Math.max(0, bd[1] - d); dmg.push(d);
       });
-      out.gold = -rob; out.dmg = dmg;
-      vq21Log('🔥 ' + name + 'ถูกตีแตกพ่าย! ถูกปล้น ' + rob + ' ทอง · เสียทหาร ' + lostTroops + ' นาย · สิ่งก่อสร้างเสียหาย');
+      out.gold = -rob; out.dmg = dmg; if (gl) out.goods = gl;
+      vq21Log('🔥 ' + name + 'ถูกตีแตกพ่าย! ถูกปล้น ' + rob + ' ทอง' + (gl ? ' + สินค้า ' + gl + ' หน่วย' : '') + ' · เสียทหาร ' + lostTroops + ' นาย · สิ่งก่อสร้างเสียหาย');
       if (c.b.every(function (bd) { return bd[1] <= 0; })) {
         out.fell = true;
         vq21Fall();
@@ -23669,6 +23841,8 @@ function vq21RaidResolve(correct) {
 function vq21Tick(defending) {
   var c = vq21Box(), out = {};
   if (!vq21Ready() || c.home < 0) return out;
+  vq21Reconcile();
+  out.e1 = vq21E1Migrate();
   out.feed = vq21AutoFeed();
   out.arrive = vq21Arrive();
   out.spy = vq21SpyTick(defending);
@@ -23683,6 +23857,10 @@ function vq21Tick(defending) {
     out.announce = vq21RaidAnnounce();
     if ((vq21Box().wu || 0) > wu0 && vq21Box().wn.length) out.news = vq21Box().wn[0][1];
   }
+  out.pet = vq21PetTick();
+  out.bond = vq21BondTick();
+  out.cv = vq21CvTick();
+  out.grace = vq21GraceNote();
   return out;
 }
 
@@ -23777,8 +23955,7 @@ function vq21SpyStart(ch) {
   if (!vq21Cleared(ch)) return { ok: false, err: 'locked' };
   if (c.spy) return { ok: false, err: 'spybusy' };
   var cost = vq21SpyCost(ch);
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'gov')) return { ok: false, err: 'tg', need: cost };
   c.sn = (c.sn || 0) + 1;
   c.spy = [ch, 0, 0, vq21Now(), 0, null, c.sn];
   vq21Touch();
@@ -23915,7 +24092,7 @@ function vq21Quests() {
 }
 function vq21QuestReward(rw) {
   var c = vq21Box(), out = { rw: rw };
-  if (rw === 'gold' || rw === 'gold2') { out.gold = vq21TaxPerDay() * (rw === 'gold2' ? 2 : 1); save.gold = (save.gold || 0) + out.gold; }
+  if (rw === 'gold' || rw === 'gold2') { out.gold = vq21TaxPerDay() * (rw === 'gold2' ? 2 : 1); vq21Earn(out.gold, 'bonus'); }
   else if (rw === 'morale') { c.t[2] = Math.min(100, c.t[2] + 15); }
   else if (rw === 'drill') { var d = vq21Day(); c.qd = [d, (Array.isArray(c.qd) && c.qd[0] === d ? c.qd[1] : 0) + 1]; }
   else if (rw === 'repair') { c.b.forEach(function (b) { b[1] = Math.min(100, b[1] + 20); }); }
@@ -23932,7 +24109,7 @@ function vq21QuestClaim(i) {
     if (!list.length || !list.every(function (q) { return q.got; })) return { ok: false, err: 'notdone' };
     c.q[3] |= 8;
     var g = vq21TaxPerDay() * VQ21.QUEST_ALL;
-    save.gold = (save.gold || 0) + g;
+    vq21Earn(g, 'bonus');
     vq21Touch();
     return { ok: true, gold: g, all: true };
   }
@@ -23962,7 +24139,7 @@ function vq21DisFull(dz) {
   if (dz[0] === 0) return { troops: Math.floor(c.t[0] * (0.25 + 0.15 * sev)) };
   if (dz[0] === 1) {
     var guard = Math.min(1, vq21Eff(2) + vq21Buff('vault'));
-    return { gold: Math.floor((save.gold || 0) * (0.08 + 0.07 * sev) * (1 - guard)), dmg: Math.round(25 + 15 * sev) };
+    return { gold: Math.floor(c.tg * (0.08 + 0.07 * sev) * (1 - guard)), dmg: Math.round(25 + 15 * sev) };
   }
   return { morale: Math.round(30 + 20 * sev) };
 }
@@ -23978,7 +24155,7 @@ function vq21DisTick(busy) {
   if (c.dd === day) return null;
   var first = typeof c.dd !== 'number';             // วันแรกที่ระบบเห็นเจ้าเมืองคนนี้ = ยังไม่เกิดภัย
   c.dd = day;
-  if (first || (typeof c.dl === 'number' && day - c.dl < VQ21.DIS_GAP) || (c.t[0] <= 0 && (save.gold || 0) <= 0)) { vq21Touch(); return null; }
+  if (first || (typeof c.dl === 'number' && day - c.dl < VQ21.DIS_GAP) || (c.t[0] <= 0 && c.tg <= 0)) { vq21Touch(); return null; }
   if (vq21Rand(95000 + day, 1) >= VQ21.DIS_CHANCE) { vq21Touch(); return null; }
   var kind = Math.floor(vq21Rand(95000 + day, 2) * 3);
   if (kind === 0 && c.t[0] < 10) kind = 2;          // ทหารแทบไม่มี โรคระบาดไม่มีผล ให้เป็นจลาจลแทน
@@ -23993,13 +24170,14 @@ function vq21DisResolve(correct) {
   if (!Array.isArray(dz)) return null;
   var full = vq21DisFull(dz), m = vq21DisLeft(correct), out = { kind: dz[0], correct: correct, m: m };
   if (full.troops) { out.troops = Math.round(full.troops * m); c.t[0] = Math.max(0, c.t[0] - out.troops); }
-  if (full.gold !== undefined) { out.gold = Math.round(full.gold * m); save.gold = Math.max(0, (save.gold || 0) - out.gold); }
+  if (full.gold !== undefined) { out.gold = Math.round(full.gold * m); vq21Lose(out.gold); }
   if (full.dmg) {
     out.dmg = Math.round(full.dmg * m);
     var i = Math.floor(vq21Rand(95000 + dz[4], 4) * c.b.length), j = (i + 1 + Math.floor(vq21Rand(95000 + dz[4], 5) * (c.b.length - 1))) % c.b.length;
     out.bld = [i, j];
     [i, j].forEach(function (k) { c.b[k][1] = Math.max(0, c.b[k][1] - out.dmg); });
   }
+  if (VQ21_DISASTERS[dz[0]].icon === 'fire' && m > 0.4) out.farm = vq21FarmHit();   // V21.8 E3 ไฟไหม้ที่รับมือไม่ดี นาหยุดผลิต
   if (full.morale) { out.morale = Math.round(full.morale * m); c.t[2] = Math.max(0, c.t[2] - out.morale); }
   var nm = VQ21_DISASTERS[dz[0]].name, parts = [];
   if (out.troops) parts.push('ทหารล้ม ' + out.troops + ' นาย');
@@ -24070,7 +24248,7 @@ function vq21DipCheck(ch, kind) {
   var p = vq21Pact(lord);
   if (kind === 2 && p !== 1) return { ok: false, err: 'needpact' };
   if (p >= kind) return { ok: false, err: 'haspact' };
-  if ((save.gold || 0) < vq21DipPrice(lord, kind, 10)) return { ok: false, err: 'gold', need: vq21DipPrice(lord, kind, 10) };
+  if (vq21Box().tg < vq21DipPrice(lord, kind, 10)) return { ok: false, err: 'tg', need: vq21DipPrice(lord, kind, 10) };
   return { ok: true, lord: lord };
 }
 /* เซ็นสัญญาหลังตอบแบบทดสอบ · ทองไม่พอจ่ายราคาจริง = ทูตกลับมามือเปล่า (ไม่เสียทอง) */
@@ -24079,8 +24257,7 @@ function vq21DipSign(lord, kind, correct) {
   if (!vq21LordAlive(lord) || vq21Hostile(lord)) return { ok: false, err: 'bad' };
   if (kind === 2 && vq21Pact(lord) !== 1) return { ok: false, err: 'needpact' };
   var price = vq21DipPrice(lord, kind, correct);
-  if ((save.gold || 0) < price) return { ok: false, err: 'gold', need: price };
-  save.gold -= price;
+  if (!vq21Spend(price, 'gov')) return { ok: false, err: 'tg', need: price };
   if (!Array.isArray(c.dp)) c.dp = [];
   c.dp = c.dp.filter(function (p) { return p[0] !== lord && now < p[2]; });
   c.dp.push([lord, kind, now + VQ21.DIP_DAYS * 86400000, vq21LordCities(lord)]);
@@ -24190,8 +24367,7 @@ function vq21OwnUpgrade(ch, key) {
   if (k < 0 || VQ21_OWN_KEYS.indexOf(key) < 0) return { ok: false, err: 'bad' };
   var cost = vq21OwnUpCost(ch, key);
   if (!cost) return { ok: false, err: 'max' };
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'build')) return { ok: false, err: 'tg', need: cost };
   var x = vq21OwnX(c.own[k]), slot = ['wall', 'camp', 'market'].indexOf(key), lv;
   if (slot >= 0) lv = ++x.b[slot]; else if (key === 'tower') lv = ++x.tw; else lv = ++x.h;
   vq21Touch();
@@ -24205,8 +24381,7 @@ function vq21OwnRecruit(ch, n) {
   n = Math.min(Math.floor(n), vq21OwnRoom(o));
   if (n <= 0) return { ok: false, err: 'cap' };
   var cost = vq21RecruitCost(n);
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'army')) return { ok: false, err: 'tg', need: cost };
   vq21OwnMix(o, n, 0);                               // ทหารใหม่ฝีมือ 0
   vq21Touch();
   return { ok: true, n: n, cost: cost };
@@ -24226,8 +24401,7 @@ function vq21OwnDrillStart(ch) {
   if (x.k >= vq21SkillCap() * 10) return { ok: false, err: 'skillmax' };
   if (!vq21OwnDrillsLeft(ch)) return { ok: false, err: 'drills' };
   var cost = vq21OwnDrillCost(ch);
-  if ((save.gold || 0) < cost) return { ok: false, err: 'gold', need: cost };
-  save.gold -= cost;
+  if (!vq21Spend(cost, 'army')) return { ok: false, err: 'tg', need: cost };
   x.tr = [d, (x.tr[0] === d ? x.tr[1] : 0) + 1];
   vq21Touch();
   return { ok: true, cost: cost };
@@ -24239,6 +24413,818 @@ function vq21OwnDrillDone(ch, correct) {
   x.k = Math.min(vq21SkillCap() * 10, x.k + Math.round(gain * 10));
   vq21Touch();
   return { ok: true, gain: (x.k - before) / 10 };
+}
+
+/* ══════════ V21.8 E1 · คลังเมือง · บริจาคจากฮีโร่ · สมุดบัญชี · ค่าบำรุง ══════════
+   สเปก: V21.8-ECONOMY-PROPOSAL.md (ครูตัดสินแล้ว หัวข้อ 9)
+   c.tg  = ทองในคลังเมือง · รายจ่ายทุกอย่างของเมืองจ่ายจากที่นี่ · รายรับของเมืองเข้าที่นี่ · ถูกปล้น/ไฟไหม้ตัดจากที่นี่
+   ถวายทองรับตำแหน่งยังจ่ายจากกระเป๋าฮีโร่ (save.gold) เพราะเป็นเงินส่วนตัวของผู้เล่น
+   เงินข้ามกระเป๋า ⇄ คลังใช้ตัวนับสะสมสองฝั่ง เพราะเซฟหลักรวมตาม seen ส่วนก้อน city รวมตาม rev (เครื่องอื่นอาจทับก้อน city ได้):
+     บริจาค: save.cdn (ยอดสุทธิสะสม ฝั่งเซฟหลัก ขยับพร้อมการหักกระเป๋า) → คลังรับส่วนต่างเทียบ c.dn
+     เบิก:   c.wdn (ยอดสะสม ฝั่ง city ขยับพร้อมการหักคลัง) → กระเป๋ารับส่วนต่างเทียบ save.cwg
+     ก้อน city ถูกแทนด้วยของเก่า = รับส่วนต่างซ้ำได้ถูกต้อง ไม่มีทองหายระหว่างทาง
+   c.e1 = วันที่เริ่มใช้ระบบคลัง (ค่าบำรุงนับตั้งแต่วันนี้) · c.gr = วันสุดท้ายของช่วงผ่อนผัน · c.gp = ทองที่ดึงจากกระเป๋าช่วงผ่อนผัน รอแจ้ง
+   c.wd = วันที่เบิกล่าสุด · c.lg = สมุดบัญชี [[วัน, ...ยอดตามหมวด VQ21_LG]] ใหม่สุดก่อน */
+
+/* หมวดบัญชี · g: 0 ดำเนินงาน · 1 ลงทุน · 2 จัดหาเงิน · s: +1 เงินเข้า −1 เงินออก
+   ห้ามเรียงใหม่หรือลบ (ช่องในเซฟอ้างด้วยลำดับ) เฟสต่อไปเพิ่มต่อท้าย */
+var VQ21_LG = [
+  { id: 'tax', g: 0, s: 1, name: 'ภาษี' },
+  { id: 'trib', g: 0, s: 1, name: 'ส่วยเมืองที่ยึด/ส่วยหลวง' },
+  { id: 'bonus', g: 0, s: 1, name: 'รางวัลภารกิจ/ศึก' },
+  { id: 'feed', g: 0, s: -1, name: 'เลี้ยงดูทหาร' },
+  { id: 'army', g: 0, s: -1, name: 'เกณฑ์/ฝึกทหาร' },
+  { id: 'fix', g: 0, s: -1, name: 'ซ่อมสิ่งก่อสร้าง' },
+  { id: 'keep', g: 0, s: -1, name: 'ค่าบำรุงกำแพง/ค่าย' },
+  { id: 'gov', g: 0, s: -1, name: 'สอดแนม/การทูต' },
+  { id: 'loss', g: 0, s: -1, name: 'ถูกปล้น/ภัยพิบัติ' },
+  { id: 'build', g: 1, s: -1, name: 'อัปเกรดสิ่งก่อสร้าง' },
+  { id: 'don', g: 2, s: 1, name: 'บริจาคจากฮีโร่' },
+  { id: 'wd', g: 2, s: -1, name: 'เบิกเข้ากระเป๋าฮีโร่' },
+  /* V21.8 E4 */
+  { id: 'goodsBuy', g: 1, s: -1, name: 'ซื้อสินค้า' },
+  { id: 'goodsSell', g: 1, s: 1, name: 'ขายสินค้า' },
+  { id: 'pet', g: 0, s: -1, name: 'คำร้องชาวเมือง' },
+  { id: 'lend', g: 1, s: -1, name: 'ให้ยืม/ร่วมลงทุนตามคำร้อง' },
+  { id: 'lendIn', g: 1, s: 1, name: 'รับคืนเงินยืม/ผลตอบแทน' },
+  /* V21.8 E2 */
+  { id: 'loan', g: 2, s: 1, name: 'กู้จากธนาคารหลวง' },
+  { id: 'repay', g: 2, s: -1, name: 'คืนเงินต้น' },
+  { id: 'int', g: 2, s: -1, name: 'ดอกเบี้ยเงินกู้' },
+  { id: 'bondBuy', g: 1, s: -1, name: 'ซื้อพันธบัตรหลวง' },
+  { id: 'bondOut', g: 1, s: 1, name: 'ไถ่ถอนพันธบัตร' },
+  /* V21.8 E3 */
+  { id: 'proj', g: 1, s: -1, name: 'สร้างนา/สำรวจ/เปิดเหมือง' },
+  { id: 'yield', g: 1, s: 1, name: 'ผลผลิตนาข้าว/เหมือง' },
+  { id: 'projSell', g: 1, s: 1, name: 'ขายนาคืน' },
+  { id: 'cvOut', g: 1, s: -1, name: 'ทุนคาราวาน' },
+  { id: 'cvIn', g: 1, s: 1, name: 'คาราวานกลับมา' }
+];
+var VQ21_LG_GROUP = ['ดำเนินงาน', 'ลงทุน', 'จัดหาเงิน'];
+
+function vq21LgIdx(key) { for (var i = 0; i < VQ21_LG.length; i++) if (VQ21_LG[i].id === key) return i; return -1; }
+/* บันทึกยอดลงสมุด (ค่าบวกเสมอ ทิศทางดูจากหมวด) · day ไม่ใส่ = วันนี้ */
+function vq21Ledger(key, n, day) {
+  var c = vq21Box(), i = vq21LgIdx(key);
+  if (day === undefined || day === null) day = vq21Day();
+  n = Math.round(n || 0);
+  if (i < 0 || !n || day === null) return;
+  var row = null;
+  for (var r = 0; r < c.lg.length; r++) if (c.lg[r][0] === day) { row = c.lg[r]; break; }
+  if (!row) {
+    row = [day];
+    c.lg.push(row);
+    c.lg.sort(function (a, b) { return b[0] - a[0]; });
+    if (c.lg.length > VQ21.LEDGER_DAYS) c.lg.length = VQ21.LEDGER_DAYS;
+    if (c.lg.indexOf(row) < 0) return;               // วันเก่ากว่าที่สมุดเก็บไว้ ไม่ต้องบันทึก
+  }
+  while (row.length <= i + 1) row.push(0);
+  row[i + 1] += n;
+}
+function vq21Earn(n, key, day) {
+  var c = vq21Box();
+  n = Math.max(0, Math.round(n || 0));
+  if (!n) return 0;
+  c.tg += n;
+  vq21Ledger(key, n, day);
+  vq21LoanSweep(n, key);                         // V21.8 E2 หนี้เลยกำหนด หักภาษี/ส่วยก่อน
+  return n;
+}
+/* จ่ายจากคลัง · ไม่พอ = ไม่หักอะไร คืน false */
+function vq21Spend(cost, key, day) {
+  var c = vq21Box();
+  cost = Math.max(0, Math.round(cost || 0));
+  if (c.tg < cost) return false;
+  c.tg -= cost;
+  vq21Ledger(key, cost, day);
+  return true;
+}
+/* เสียทองจากคลัง (ถูกปล้น ไฟไหม้) · ไม่ติดลบ */
+function vq21Lose(n) {
+  var c = vq21Box(), x = Math.min(c.tg, Math.max(0, Math.round(n || 0)));
+  c.tg -= x;
+  vq21Ledger('loss', x);
+  return x;
+}
+/* ทองข้ามกระเป๋า ⇄ คลังที่ค้างอยู่ (ดูหัวข้อบนสุด) · คืน true ถ้ามีการเปลี่ยน */
+function vq21Reconcile() {
+  var c = vq21Box(), cdn = save.cdn || 0, dn = c.dn || 0, wdn = c.wdn || 0, cwg = save.cwg || 0, moved = false;
+  if (cdn > dn) { vq21Earn(cdn - dn, 'don'); c.dn = cdn; moved = true; }
+  else if (cdn < dn) c.dn = cdn;                   // เซฟหลักถอยไปเครื่องที่ไม่รู้จักการบริจาคนั้น · เริ่มนับใหม่จากตรงนี้
+  if (wdn > cwg) { save.gold = (save.gold || 0) + (wdn - cwg); save.cwg = wdn; moved = true; }
+  else if (wdn < cwg) save.cwg = wdn;
+  return moved;
+}
+/* โอนกระเป๋า → คลัง (ไม่ผ่าน UI) · tax = หักภาษีบริจาคไหม · คืนยอดที่เข้าคลัง */
+function vq21MoveIn(amount, tax) {
+  amount = Math.max(0, Math.floor(Math.min(amount || 0, save.gold || 0)));
+  if (!amount) return { paid: 0, net: 0, tax: 0 };
+  var t = tax ? Math.floor(amount * VQ21.DONATE_TAX) : 0, net = amount - t;
+  save.gold -= amount;
+  save.cdn = (save.cdn || 0) + net;
+  vq21Reconcile();
+  return { paid: amount, net: net, tax: t };
+}
+function vq21DonateNet(amount) { return amount - Math.floor(amount * VQ21.DONATE_TAX); }
+/* บริจาคทองจากฮีโร่เข้าคลังเมือง */
+function vq21Donate(amount) {
+  var c = vq21Box();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  amount = Math.floor(amount || 0);
+  if (amount <= 0) return { ok: false, err: 'bad' };
+  if ((save.gold || 0) < amount) return { ok: false, err: 'gold', need: amount };
+  var r = vq21MoveIn(amount, true);
+  vq21Log((save.name || 'ฮีโร่') + 'บริจาค ' + r.paid + ' ทอง · ภาษีหลวง ' + r.tax + ' · เข้าคลังเมือง ' + r.net);
+  vq21Touch();
+  return { ok: true, paid: r.paid, net: r.net, tax: r.tax };
+}
+function vq21WithdrawMax() {
+  var c = vq21Box();
+  return c.wd === vq21Day() ? 0 : Math.floor(c.tg * VQ21.WITHDRAW_MAX);
+}
+/* เบิกคลังเมืองเข้ากระเป๋าฮีโร่ · วันละครั้ง ไม่เกินครึ่งคลัง */
+function vq21TakeOut(amount) {
+  var c = vq21Box();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  amount = Math.floor(amount || 0);
+  if (amount <= 0) return { ok: false, err: 'bad' };
+  if (c.wd === vq21Day()) return { ok: false, err: 'wdtoday' };
+  if (amount > vq21WithdrawMax()) return { ok: false, err: 'wdmax', need: vq21WithdrawMax() };
+  vq21Spend(amount, 'wd');
+  c.wdn = (c.wdn || 0) + amount;
+  c.wd = vq21Day();
+  vq21Reconcile();
+  vq21Log('เบิกจากคลังเมืองเข้ากระเป๋าฮีโร่ ' + amount + ' ทอง');
+  vq21Touch();
+  return { ok: true, n: amount };
+}
+
+/* ── ช่วงผ่อนผัน ── จ่ายอัตโนมัติ (เลี้ยงดู · ค่าบำรุง) ไม่พอ: ช่วงผ่อนผันดึงส่วนที่ขาดจากกระเป๋า (ไม่หักภาษี) */
+function vq21InGrace(day) { var c = vq21Box(); return typeof c.gr === 'number' && day <= c.gr; }
+function vq21PayAuto(cost, key, day) {
+  var c = vq21Box();
+  if (c.tg >= cost) return vq21Spend(cost, key, day);
+  if (vq21InGrace(day) && c.tg + (save.gold || 0) >= cost) {
+    var r = vq21MoveIn(cost - c.tg, false);
+    c.gp = (c.gp || 0) + r.net;
+    return vq21Spend(cost, key, day);
+  }
+  return false;
+}
+function vq21GraceNote() {
+  var c = vq21Box(), n = c.gp || 0;
+  if (!n) return null;
+  c.gp = 0;
+  vq21Log('ช่วงผ่อนผัน: คลังเมืองไม่พอ ดึงทองจากกระเป๋าฮีโร่ ' + n + ' ทองมาจ่ายแทน (ถึง ' + vq21GraceLeftText() + ')');
+  vq21Touch();
+  return { gold: n };
+}
+function vq21GraceLeft() { var c = vq21Box(), d = vq21Day(); return typeof c.gr === 'number' && d !== null ? Math.max(0, c.gr - d + 1) : 0; }
+function vq21GraceLeftText() { var n = vq21GraceLeft(); return n ? 'อีก ' + n + ' วัน' : 'วันนี้'; }
+
+/* ── ค่าบำรุง ── กำแพง/ค่าย ระดับ 2 ขึ้นไป · เมืองที่ยึดคิดครึ่งเดียว */
+function vq21KeepHome() {
+  var c = vq21Box();
+  if (c.home < 0) return 0;
+  return [0, 1].reduce(function (s, i) { return s + Math.max(0, c.b[i][0] - 1) * VQ21.KEEP[0]; }, 0);
+}
+function vq21KeepOwn(o) {
+  var x = vq21OwnX(o);
+  return Math.round([0, 1].reduce(function (s, slot) { return s + Math.max(0, x.b[slot] - 1) * VQ21.KEEP[0]; }, 0) * VQ21.KEEP[1]);
+}
+function vq21KeepCost() {
+  return vq21KeepHome() + vq21Box().own.reduce(function (s, o) { return s + vq21KeepOwn(o); }, 0);
+}
+/* เรียกจาก vq21Settle ทีละวันที่ผ่านไป · ไม่คิดย้อนก่อนวันเริ่มใช้ระบบคลัง (c.e1) */
+function vq21KeepDay(d, kp) {
+  var c = vq21Box(), cost = vq21KeepCost();
+  if (!cost || typeof c.e1 !== 'number' || d < c.e1) return;
+  if (vq21PayAuto(cost, 'keep', d)) { kp.paid += cost; kp.days++; return; }
+  kp.miss++;
+  [0, 1].forEach(function (i) { if (c.b[i][0] > 1) c.b[i][1] = Math.max(0, c.b[i][1] - VQ21.KEEP_DECAY); });
+  var today = vq21Day();
+  c.own.forEach(function (o) { if (vq21KeepOwn(o)) o[2] = Math.min(today, o[2] + 1); });   // ส่วยค้างหายไป 1 วัน
+}
+
+/* รายจ่ายประจำต่อวัน (เลี้ยงดู + ค่าบำรุง) · เงินพอใช้อีกกี่วัน */
+function vq21FixedCost() { return (vq21TotalTroops() > 0 ? vq21FeedCost() : 0) + vq21KeepCost(); }
+function vq21Runway() { var f = vq21FixedCost(); return f ? Math.floor(vq21Box().tg / f) : Infinity; }
+/* รายรับประจำต่อวันโดยประมาณ (ภาษี + ส่วย + ส่วยหลวง) */
+function vq21IncomePerDay() {
+  var c = vq21Box(), s = vq21TaxPerDay();
+  c.own.forEach(function (o) { s += vq21OwnTribute(o); });
+  [0, 1].forEach(function (k) { s += vq21RoyalPerDay(k); });
+  return s;
+}
+
+/* ย้ายเซฟก่อน V21.8: โอนจากกระเป๋าเข้าคลังให้เท่ารายจ่ายประจำ GRACE_SEED วัน (ไม่หักภาษี) + เปิดช่วงผ่อนผัน
+   ทองรวม (กระเป๋า + คลัง) ไม่ลดลง · ทำครั้งเดียวต่อก้อน city (ธง c.e1) */
+function vq21E1Migrate() {
+  var c = vq21Box(), day = vq21Day();
+  if (typeof c.e1 === 'number' || c.home < 0 || day === null) return null;
+  c.e1 = day;
+  c.gr = day + VQ21.GRACE_DAYS - 1;
+  var r = vq21MoveIn(vq21FixedCost() * VQ21.GRACE_SEED, false);
+  vq21Log('เปิดคลังเมือง! รายรับเมืองเข้าคลัง รายจ่ายเมืองจ่ายจากคลัง' + (r.net ? ' · โอนจากกระเป๋าฮีโร่ให้แล้ว ' + r.net + ' ทอง (พอจ่าย ' + VQ21.GRACE_SEED + ' วัน)' : '') +
+    ' · ' + VQ21.GRACE_DAYS + ' วันแรกถ้าคลังไม่พอ ระบบดึงจากกระเป๋าให้');
+  vq21Touch();
+  return { gold: r.net, days: VQ21.GRACE_DAYS };
+}
+
+/* ══════════ V21.8 E4 · ตลาดสินค้า · คำร้องชาวเมือง ══════════
+   สเปก: V21.8-ECONOMY-PROPOSAL.md หัวข้อ 5 · ทุกค่าสุ่มมาจาก seed รหัสผู้เล่น + ช่วงเวลา → ทุกเครื่องเห็นราคา/คำร้องเดียวกัน
+   c.pf = [[วัน, ธงข่าว]] ธง 1 = มีศึก · 2 = มีภัย/โรคระบาด (บันทึกตอนข่าวแผ่นดินขึ้น) เก็บ MK_DAYS + 2 วัน
+   c.gd = [ข้าว, เหล็ก, ผ้าไหม, ต้นทุนรวมข้าว, ต้นทุนรวมเหล็ก, ต้นทุนรวมผ้าไหม] · ต้นทุนใช้คิดกำไรตอนขาย
+   c.pt = [[ช่วงเวลาที่ขึ้น, แบบคำร้อง, ตรวจแล้ว (0 ยัง · 1 ตรวจแต่ไม่ได้ข้อมูล · 2 ได้ข้อมูล)]] · c.ps = ช่วงเวลาล่าสุดที่ดูแล้ว
+   c.fx = [[ชนิด 't' ภาษี, ค่า, วันแรก, วันสุดท้าย]] · c.rc = [[วันครบ, ทอง, แบบคำร้อง]] เงินที่จะได้คืน */
+
+function vq21NewsFlag(day, bit) {
+  var c = vq21Box();
+  if (!Array.isArray(c.pf)) c.pf = [];
+  var row = null;
+  c.pf.forEach(function (r) { if (r[0] === day) row = r; });
+  if (!row) { row = [day, 0]; c.pf.unshift(row); c.pf.sort(function (a, b) { return b[0] - a[0]; }); }
+  row[1] |= bit;
+  if (c.pf.length > VQ21.MK_DAYS + 2) c.pf.length = VQ21.MK_DAYS + 2;
+}
+function vq21NewsFlags(day) {
+  var pf = vq21Box().pf, f = 0;
+  if (Array.isArray(pf)) pf.forEach(function (r) { if (r[0] === day) f = r[1]; });
+  return f;
+}
+/* ── ตลาด ── */
+function vq21MkSlot(t) { var n = t === undefined ? vq21Now() : t; return n === null ? null : Math.floor((n + VQ21.DAY_OFFSET) / (VQ21.MK_SLOT_H * 3600000)); }
+function vq21MkSlotDay(slot) { return Math.floor(slot * VQ21.MK_SLOT_H / 24); }
+function vq21MkSlotStart(slot) { return slot * VQ21.MK_SLOT_H * 3600000 - VQ21.DAY_OFFSET; }
+/* ราคากลางของสินค้า g ในช่วงเวลา slot · ผลจากข่าวคืนมาด้วย */
+function vq21MkInfo(g, slot) {
+  var d = VQ21_GOODS[g], W = VQ21.MK_WAVE, TAU = Math.PI * 2;
+  var x = 1 + W[0] * Math.sin(TAU * slot / (11 + 3 * g) + vq21Rand(60000 + g, 1) * TAU) +
+    W[1] * Math.sin(TAU * slot / 5 + vq21Rand(60000 + g, 2) * TAU) +
+    W[2] * (2 * vq21Rand(61000 + slot * 3 + g, 1) - 1);
+  var f = vq21NewsFlags(vq21MkSlotDay(slot)), mod = 0;
+  if (d.news && (f & d.news)) mod += d.bump;
+  if (d.calm && !(f & 1)) mod += d.calm;
+  return { p: Math.max(1, Math.round(d.base * x * (1 + mod))), mod: mod };
+}
+function vq21MkPrice(g, slot) { return vq21MkInfo(g, slot === undefined ? vq21MkSlot() : slot).p; }
+/* ส่วนต่างคิดจากยอดรวม ไม่ปัดทีละหน่วย (ของราคาถูกปัดทีละหน่วยแล้วส่วนต่างพองเป็น 20%) · ราคาต่อหน่วยโชว์ทศนิยม 1 ตำแหน่ง */
+function vq21MkBuyCost(g, q) { return Math.ceil(vq21MkPrice(g) * q * (1 + VQ21.MK_SPREAD / 2)); }
+function vq21MkSellGain(g, q) { return Math.floor(vq21MkPrice(g) * q * (1 - VQ21.MK_SPREAD / 2)); }
+function vq21MkBuyUnit(g) { return Math.round(vq21MkPrice(g) * (1 + VQ21.MK_SPREAD / 2) * 10) / 10; }
+function vq21MkSellUnit(g) { return Math.round(vq21MkPrice(g) * (1 - VQ21.MK_SPREAD / 2) * 10) / 10; }
+function vq21Gd() {
+  var c = vq21Box();
+  if (!Array.isArray(c.gd) || c.gd.length !== VQ21_GOODS.length * 2) c.gd = VQ21_GOODS.map(function () { return 0; }).concat(VQ21_GOODS.map(function () { return 0; }));
+  return c.gd;
+}
+function vq21MkStore() { return VQ21.MK_STORE * vq21Box().b[2][0]; }
+function vq21MkHeld() { var gd = vq21Gd(), n = 0; for (var i = 0; i < VQ21_GOODS.length; i++) n += gd[i]; return n; }
+function vq21MkRoom() { return Math.max(0, vq21MkStore() - vq21MkHeld()); }
+function vq21MkAvg(g) { var gd = vq21Gd(); return gd[g] ? gd[VQ21_GOODS.length + g] / gd[g] : 0; }
+/* ใส่สินค้าเข้าโกดัง (ซื้อในตลาด หรือได้จากคำร้อง) · cost = ทองที่จ่ายจริง */
+function vq21GoodsIn(g, qty, cost) { var gd = vq21Gd(); gd[g] += qty; gd[VQ21_GOODS.length + g] += cost; }
+/* เอาสินค้าออก · คืนต้นทุนส่วนที่ออกไป */
+function vq21GoodsOut(g, qty) {
+  var gd = vq21Gd(), N = VQ21_GOODS.length, basis = gd[g] ? Math.round(gd[N + g] * qty / gd[g]) : 0;
+  gd[g] -= qty; gd[N + g] = gd[g] ? gd[N + g] - basis : 0;
+  return basis;
+}
+function vq21MkBuy(g, qty) {
+  var c = vq21Box();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  if (!VQ21_GOODS[g]) return { ok: false, err: 'bad' };
+  qty = Math.floor(qty || 0);
+  if (qty <= 0) return { ok: false, err: 'bad' };
+  if (qty > vq21MkRoom()) return { ok: false, err: 'store', need: vq21MkRoom() };
+  var unit = vq21MkBuyUnit(g), cost = vq21MkBuyCost(g, qty);
+  if (!vq21Spend(cost, 'goodsBuy')) return { ok: false, err: 'tg', need: cost };
+  vq21GoodsIn(g, qty, cost);
+  vq21Log('ซื้อ' + VQ21_GOODS[g].name + ' ' + qty + ' หน่วย หน่วยละ ' + unit + ' · −' + cost + ' ทอง');
+  vq21Touch();
+  return { ok: true, qty: qty, unit: unit, cost: cost };
+}
+function vq21MkSell(g, qty) {
+  var c = vq21Box(), gd = vq21Gd();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  if (!VQ21_GOODS[g]) return { ok: false, err: 'bad' };
+  qty = Math.min(Math.floor(qty || 0), gd[g]);
+  if (qty <= 0) return { ok: false, err: 'nogoods' };
+  var unit = vq21MkSellUnit(g), gain = vq21MkSellGain(g, qty), basis = vq21GoodsOut(g, qty);
+  vq21Earn(gain, 'goodsSell');
+  vq21Log('ขาย' + VQ21_GOODS[g].name + ' ' + qty + ' หน่วย หน่วยละ ' + unit + ' · +' + gain + ' ทอง (' + (gain - basis >= 0 ? 'กำไร ' : 'ขาดทุน ') + Math.abs(gain - basis) + ')');
+  vq21Touch();
+  return { ok: true, qty: qty, unit: unit, gain: gain, profit: gain - basis };
+}
+/* แพ้ศึกที่เมืองหลัก: สินค้าถูกปล้นสัดส่วนเดียวกับทอง · คืนจำนวนหน่วยที่เสีย */
+function vq21GoodsRob(frac) {
+  var gd = vq21Gd(), lost = 0;
+  for (var g = 0; g < VQ21_GOODS.length; g++) {
+    var n = Math.floor(gd[g] * frac);
+    if (n > 0) { vq21GoodsOut(g, n); lost += n; }
+  }
+  return lost;
+}
+/* มูลค่าสินค้าในโกดังถ้าขายตอนนี้ */
+function vq21MkValue() { var gd = vq21Gd(), v = 0; for (var g = 0; g < VQ21_GOODS.length; g++) v += vq21MkSellGain(g, gd[g]); return v; }
+
+/* ── ผลที่มีระยะเวลา (จากคำร้อง) ── */
+function vq21Fx() { var c = vq21Box(); if (!Array.isArray(c.fx)) c.fx = []; return c.fx; }
+function vq21AddFx(kind, val, from, to) { vq21Fx().push([kind, val, from, to]); }
+function vq21TaxMul(day) {
+  var m = 1;
+  vq21Fx().forEach(function (f) { if (f[0] === 't' && day >= f[2] && day <= f[3]) m += f[1]; });
+  return Math.max(0, m);
+}
+
+/* ── คำร้องชาวเมือง ── U = ภาษีพื้นฐานของเมืองหลัก (ไม่รวมตลาด) ใช้ตั้งราคาให้เมืองบทท้ายไม่ง่ายเกิน
+   แต่ละแบบ: a / b = ตัวเลือก (b = ปฏิเสธ · ไม่ตอบจนหมดเวลา = b) · hint(slot) = สิ่งที่ที่ปรึกษาบอกเมื่อตรวจสอบผ่าน */
+function vq21U() { var c = vq21Box(); return VQ21.TAX_BASE + VQ21.TAX_PER * (Math.max(0, c.home) + 1); }
+function vq21PetR(slot, salt) { return vq21Rand(90000 + slot, 40 + salt); }
+var VQ21_PETS = [
+  { id: 'bridge', icon: 'repair', title: 'สะพานข้ามแม่น้ำพัง',
+    text: 'พ่อค้าข้ามแม่น้ำไม่ได้ ขอให้เจ้าเมืองซ่อมสะพาน',
+    a: function () { return 'ซ่อมสะพาน ' + vq21Fmt0(2 * vq21U()) + ' ทอง → ภาษี +30% นาน 7 วัน'; },
+    b: 'ไม่ซ่อม → ภาษี −20% นาน 5 วัน',
+    hint: function () { var t = vq21TaxPerDay(); return 'ที่ปรึกษาคำนวณ: ซ่อมจ่าย ' + vq21Fmt0(2 * vq21U()) + ' ได้ภาษีเพิ่มราว ' + vq21Fmt0(Math.round(t * 0.3 * 7)) + ' · ไม่ซ่อมเสียภาษีราว ' + vq21Fmt0(Math.round(t * 0.2 * 5)); } },
+  { id: 'shop', icon: 'market', title: 'พ่อค้าขอลดภาษีช่วงเปิดร้าน',
+    text: 'ร้านใหม่ขอลดภาษี 3 วันแรก สัญญาว่าจะขายดีจนจ่ายภาษีเพิ่มทีหลัง',
+    a: function () { return 'ยอมลด → ภาษี −20% 3 วัน แล้ว +15% อีก 7 วัน'; },
+    b: 'ไม่ยอม → ภาษีเท่าเดิม',
+    hint: function () { var t = vq21TaxPerDay(); return 'ที่ปรึกษาคำนวณ: เสียตอนแรกราว ' + vq21Fmt0(Math.round(t * 0.6)) + ' ได้คืนทีหลังราว ' + vq21Fmt0(Math.round(t * 1.05)) + ' — ยอมเสียตอนนี้เพื่อได้มากกว่าในวันหน้า'; } },
+  { id: 'farmer', icon: 'food', title: 'ชาวนาขอยืมเงินซื้อเมล็ดพันธุ์',
+    text: 'ขอยืมไปซื้อเมล็ดพันธุ์ เก็บเกี่ยวแล้วจะคืนพร้อมดอกเบี้ยใน 3 วัน',
+    a: function () { return 'ให้ยืม ' + vq21Fmt0(3 * vq21U()) + ' ทอง → คืน ' + vq21Fmt0(4 * vq21U()) + ' ใน 3 วัน (ถ้าเก็บเกี่ยวได้)'; },
+    b: 'ไม่ให้ยืม',
+    hint: function (slot) { return vq21PetR(slot, 2) < 0.8 ? 'ที่ปรึกษาไปดูนามาแล้ว: ข้าวงามดี ชาวนาน่าจะคืนได้' : 'ที่ปรึกษาไปดูนามาแล้ว: นาแห้งแล้ง ปีนี้คงไม่มีเงินคืน'; } },
+  { id: 'fest', icon: 'star', title: 'ชาวเมืองขอจัดเทศกาล',
+    text: 'จัดงานรื่นเริงให้ทหารและชาวเมืองได้พักผ่อน',
+    a: function () { return 'จัดเทศกาล ' + vq21Fmt0(3 * vq21U()) + ' ทอง → ขวัญทหาร +15'; },
+    b: 'ไม่จัด',
+    hint: function () { return 'ที่ปรึกษา: ขวัญ +15 เท่ากับเลี้ยงดูเกือบ 1 วัน (ค่าเลี้ยง ' + vq21Fmt0(vq21FeedCost()) + ') — คุ้มเมื่อขวัญใกล้ต่ำกว่า ' + VQ21.DESERT_BELOW; } },
+  { id: 'scam', icon: 'mystery', title: 'ชายแปลกหน้าเสนอโอกาสรวย',
+    text: '“ลงทุนกับข้าวันนี้ พรุ่งนี้ได้คืน 3 เท่า รับรองไม่มีขาดทุน!”',
+    a: function () { return 'ลงทุน ' + vq21Fmt0(8 * vq21U()) + ' ทอง → พรุ่งนี้ได้ ' + vq21Fmt0(24 * vq21U()) + ' (ถ้าเป็นเรื่องจริง)'; },
+    b: 'ปฏิเสธ',
+    hint: function (slot) { return vq21PetR(slot, 2) < 0.1 ? 'ที่ปรึกษาสืบมา: ดูเหมือนเป็นพ่อค้าจริง แต่ก็ยังเสี่ยงมาก' : 'ที่ปรึกษาสืบมา: ชายคนนี้เคยหลอกเมืองข้างเคียงแล้วหนีไป — ผลตอบแทนสูงเกินจริงมักเป็นการหลอกลวง'; } },
+  { id: 'advance', icon: 'helmet', title: 'ทหารขอเงินเดือนล่วงหน้า',
+    text: 'ครอบครัวทหารเดือดร้อน ขอเบิกเงินล่วงหน้าเล็กน้อย',
+    a: function () { return 'ให้ ' + vq21Fmt0(2 * vq21U()) + ' ทอง → ขวัญ +10'; },
+    b: 'ไม่ให้ → ขวัญ −5',
+    hint: function () { return 'ที่ปรึกษา: จ่าย ' + vq21Fmt0(2 * vq21U()) + ' ต่างกับไม่จ่าย 15 ขวัญ · ทหารที่ขวัญต่ำกว่า ' + VQ21.DESERT_BELOW + ' จะเริ่มหนีทัพ'; } },
+  { id: 'grain', icon: 'food', title: 'พ่อค้าเร่ขายข้าวราคาถูก',
+    text: 'มีข้าว 20 หน่วย ขายถูกกว่าตลาด 30% ต้องการเงินด่วน',
+    a: function () { return 'ซื้อข้าว 20 หน่วย ' + vq21Fmt0(vq21GrainCost()) + ' ทอง (ราคาตลาดตอนนี้หน่วยละ ' + vq21MkPrice(0) + ')'; },
+    b: 'ไม่ซื้อ',
+    hint: function () { return 'ที่ปรึกษา: ถ้าขายในตลาดตอนนี้ได้ ' + vq21Fmt0(vq21MkSellGain(0, 20)) + ' ทอง · โกดังว่าง ' + vq21MkRoom() + ' หน่วย'; } },
+  { id: 'guild', icon: 'repair', title: 'สมาคมช่างตีเหล็กขอซื้อเหล็ก',
+    text: 'ต้องการเหล็กด่วน ยอมจ่ายแพงกว่าตลาด 25% ไม่เกิน 20 หน่วย',
+    a: function () { return 'ขายเหล็กให้ (มี ' + vq21Gd()[1] + ' หน่วย) หน่วยละ ' + vq21GuildUnit(); },
+    b: 'ไม่ขาย',
+    hint: function () { var avg = vq21MkAvg(1); return 'ที่ปรึกษา: ขายในตลาดได้หน่วยละ ' + vq21MkSellUnit(1) + (avg ? ' · เหล็กของเราต้นทุนเฉลี่ยหน่วยละ ' + Math.round(avg) : ' · ยังไม่มีเหล็ก ซื้อในตลาดก่อนได้'); } },
+  { id: 'well', icon: 'warning', title: 'บ่อน้ำกลางเมืองแห้ง',
+    text: 'ชาวเมืองขอให้ขุดบ่อใหม่ ไม่งั้นต้องเดินไปตักน้ำไกล',
+    a: function () { return 'ขุดบ่อใหม่ ' + vq21Fmt0(3 * vq21U()) + ' ทอง → ภาษี +15% 10 วัน ขวัญ +5'; },
+    b: 'ไม่ขุด → ภาษี −15% 4 วัน ขวัญ −10',
+    hint: function () { var t = vq21TaxPerDay(); return 'ที่ปรึกษาคำนวณ: ขุดได้ภาษีคืนราว ' + vq21Fmt0(Math.round(t * 1.5)) + ' จากที่จ่าย ' + vq21Fmt0(3 * vq21U()) + ' · ไม่ขุดเสียราว ' + vq21Fmt0(Math.round(t * 0.6)) + ' และขวัญ 10 — บางครั้งเงินไม่ใช่สิ่งเดียวที่ต้องคิด'; } }
+];
+function vq21Fmt0(n) { return Number(n || 0).toLocaleString('en-US'); }
+function vq21GrainCost() { return Math.round(20 * vq21MkPrice(0) * 0.7); }
+function vq21GuildUnit() { return Math.round(vq21MkPrice(1) * 1.25); }
+function vq21PetSlot() { var n = vq21Now(); return n === null ? null : Math.floor((n + VQ21.DAY_OFFSET) / (VQ21.PET_SLOT_H * 3600000)); }
+function vq21PetLife() { return Math.ceil(VQ21.PET_LIFE_H / VQ21.PET_SLOT_H); }
+function vq21PetEnds(p) { return (p[0] + vq21PetLife()) * VQ21.PET_SLOT_H * 3600000 - VQ21.DAY_OFFSET; }
+function vq21Pt() { var c = vq21Box(); if (!Array.isArray(c.pt)) c.pt = []; return c.pt; }
+/* เรียกจาก vq21Tick: คำร้องหมดเวลา = ปฏิเสธ · คำร้องใหม่ทุก PET_SLOT_H ชม. · เงินยืมที่ครบกำหนด */
+function vq21PetTick() {
+  var c = vq21Box(), slot = vq21PetSlot(), day = vq21Day(), out = null, changed = false;
+  if (slot === null || c.home < 0) return null;
+  var pt = vq21Pt();
+  for (var i = pt.length - 1; i >= 0; i--) {
+    if (slot >= pt[i][0] + vq21PetLife()) {
+      var p = pt.splice(i, 1)[0];
+      vq21PetApply(p, 'b', true);
+      (out = out || {}).expired = (out.expired || 0) + 1;
+      changed = true;
+    }
+  }
+  if (c.ps !== slot) {
+    c.ps = slot; changed = true;
+    if (pt.length < VQ21.PET_MAX) {
+      pt.push([slot, Math.floor(vq21PetR(slot, 1) * VQ21_PETS.length), 0]);
+      (out = out || {}).fresh = VQ21_PETS[pt[pt.length - 1][1]].title;
+    }
+  }
+  if (Array.isArray(c.rc)) {
+    for (var k = c.rc.length - 1; k >= 0; k--) {
+      var r = c.rc[k];
+      if (day < r[0]) continue;
+      c.rc.splice(k, 1); changed = true;
+      var nm = VQ21_PETS[r[2]] ? VQ21_PETS[r[2]].id : '';
+      if (r[1] > 0) {
+        vq21Earn(r[1], 'lendIn');
+        vq21Log((nm === 'scam' ? 'ชายแปลกหน้ากลับมาจริง! ได้คืน ' : 'ชาวนาคืนเงินยืมพร้อมดอกเบี้ย ') + r[1] + ' ทองเข้าคลังเมือง');
+      } else vq21Log(nm === 'scam' ? 'ชายแปลกหน้าหายไปพร้อมเงินลงทุน — ผลตอบแทนสูงเกินจริงมักเป็นการหลอกลวง' : 'ชาวนาเก็บเกี่ยวไม่ได้ ไม่มีเงินคืน — การให้ยืมมีความเสี่ยงเสมอ');
+      (out = out || {}).back = (out.back || 0) + r[1];
+    }
+  }
+  var fx = vq21Fx();
+  for (var j = fx.length - 1; j >= 0; j--) if (fx[j][3] < day) { fx.splice(j, 1); changed = true; }
+  if (changed) vq21Touch();
+  return out;
+}
+/* ใช้ผลของตัวเลือก · choice 'a' | 'b' · auto = หมดเวลา (ไม่หักทองที่ไม่มี) · คืน { ok, err?, text } */
+function vq21PetApply(p, choice, auto) {
+  var c = vq21Box(), d = VQ21_PETS[p[1]], U = vq21U(), day = vq21Day(), T = vq21TaxPerDay(), txt = '';
+  function pay(n, key) { return vq21Spend(n, key); }
+  if (choice === 'b') {
+    if (d.id === 'bridge') { vq21AddFx('t', -0.2, day + 1, day + 5); txt = 'ไม่ซ่อมสะพาน ภาษี −20% นาน 5 วัน'; }
+    else if (d.id === 'advance') { c.t[2] = Math.max(0, c.t[2] - 5); txt = 'ไม่ให้เงินล่วงหน้า ขวัญ −5'; }
+    else if (d.id === 'well') { vq21AddFx('t', -0.15, day + 1, day + 4); c.t[2] = Math.max(0, c.t[2] - 10); txt = 'ไม่ขุดบ่อ ภาษี −15% นาน 4 วัน ขวัญ −10'; }
+    else txt = 'ปฏิเสธ' + d.title;
+    vq21Log((auto ? 'ไม่ได้ตอบคำร้อง “' + d.title + '” ทันเวลา ถือว่าปฏิเสธ · ' : 'คำร้อง: ') + txt);
+    return { ok: true, text: txt };
+  }
+  if (d.id === 'bridge') { if (!pay(2 * U, 'pet')) return { ok: false, err: 'tg', need: 2 * U }; vq21AddFx('t', 0.3, day + 1, day + 7); txt = 'ซ่อมสะพานแล้ว ภาษี +30% นาน 7 วัน'; }
+  else if (d.id === 'shop') { vq21AddFx('t', -0.2, day + 1, day + 3); vq21AddFx('t', 0.15, day + 4, day + 10); txt = 'ลดภาษีให้ร้านใหม่ 3 วัน แล้วภาษี +15% อีก 7 วัน'; }
+  else if (d.id === 'farmer') {
+    if (!pay(3 * U, 'lend')) return { ok: false, err: 'tg', need: 3 * U };
+    if (!Array.isArray(c.rc)) c.rc = [];
+    c.rc.push([day + 3, vq21PetR(p[0], 2) < 0.8 ? 4 * U : 0, p[1]]); txt = 'ให้ชาวนายืม ' + 3 * U + ' ทอง รอคืนใน 3 วัน';
+  }
+  else if (d.id === 'fest') { if (!pay(3 * U, 'pet')) return { ok: false, err: 'tg', need: 3 * U }; c.t[2] = Math.min(100, c.t[2] + 15); txt = 'จัดเทศกาลแล้ว ขวัญ +15'; }
+  else if (d.id === 'scam') {
+    if (!pay(8 * U, 'lend')) return { ok: false, err: 'tg', need: 8 * U };
+    if (!Array.isArray(c.rc)) c.rc = [];
+    c.rc.push([day + 1, vq21PetR(p[0], 2) < 0.1 ? 24 * U : 0, p[1]]); txt = 'ลงทุนกับชายแปลกหน้า ' + 8 * U + ' ทอง รอผลพรุ่งนี้';
+  }
+  else if (d.id === 'advance') { if (!pay(2 * U, 'pet')) return { ok: false, err: 'tg', need: 2 * U }; c.t[2] = Math.min(100, c.t[2] + 10); txt = 'ให้เงินล่วงหน้าแล้ว ขวัญ +10'; }
+  else if (d.id === 'grain') {
+    if (vq21MkRoom() < 20) return { ok: false, err: 'store', need: vq21MkRoom() };
+    var gc = vq21GrainCost();
+    if (!pay(gc, 'goodsBuy')) return { ok: false, err: 'tg', need: gc };
+    vq21GoodsIn(0, 20, gc); txt = 'ซื้อข้าว 20 หน่วย ' + gc + ' ทอง (ถูกกว่าตลาด 30%)';
+  }
+  else if (d.id === 'guild') {
+    var n = Math.min(20, vq21Gd()[1]);
+    if (n <= 0) return { ok: false, err: 'nogoods' };
+    var unit = vq21GuildUnit(), gain = unit * n, basis = vq21GoodsOut(1, n);
+    vq21Earn(gain, 'goodsSell'); txt = 'ขายเหล็ก ' + n + ' หน่วยให้สมาคม +' + gain + ' ทอง (' + (gain - basis >= 0 ? 'กำไร ' : 'ขาดทุน ') + Math.abs(gain - basis) + ')';
+  }
+  else if (d.id === 'well') { if (!pay(3 * U, 'pet')) return { ok: false, err: 'tg', need: 3 * U }; vq21AddFx('t', 0.15, day + 1, day + 10); c.t[2] = Math.min(100, c.t[2] + 5); txt = 'ขุดบ่อใหม่แล้ว ภาษี +15% 10 วัน ขวัญ +5'; }
+  vq21Log('คำร้อง: ' + txt);
+  return { ok: true, text: txt };
+}
+function vq21PetIdx(slot) { var pt = vq21Pt(); for (var i = 0; i < pt.length; i++) if (pt[i][0] === slot) return i; return -1; }
+/* slot = ช่วงเวลาที่คำร้องขึ้น (ใช้เป็นรหัสคำร้อง กันกดผิดใบเมื่อใบเก่าหมดเวลาระหว่างเปิดหน้าจอ) */
+function vq21PetDecide(slot, choice) {
+  var pt = vq21Pt(), i = vq21PetIdx(slot);
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (!pt[i] || (choice !== 'a' && choice !== 'b')) return { ok: false, err: 'bad' };
+  var r = vq21PetApply(pt[i], choice, false);
+  if (!r.ok) return r;
+  pt.splice(i, 1);
+  vq21Touch();
+  return r;
+}
+/* ตรวจสอบข้อมูลด้วยการตอบศัพท์ PET_Q ข้อ · ตรวจได้ครั้งเดียวต่อคำร้อง */
+function vq21PetCheck(slot, correct) {
+  var p = vq21Pt()[vq21PetIdx(slot)];
+  if (!p || p[2]) return { ok: false, err: 'bad' };
+  p[2] = correct >= VQ21.PET_REVEAL ? 2 : 1;
+  vq21Touch();
+  return { ok: true, revealed: p[2] === 2 };
+}
+
+/* ══════════ V21.8 E2 · เครดิตเมือง · เงินกู้ธนาคารหลวง · พันธบัตรหลวง ══════════
+   c.cr เครดิต 0-100 · c.e2 วันแรกที่นับเครดิต (เซฟเก่าไม่โดนย้อนหลัง)
+   c.ln = [เงินต้นคงค้าง, ดอกเบี้ยคงค้าง, วันครบกำหนด (วันสุดท้ายที่จ่ายได้), เลยกำหนดกี่วัน, เงินต้นที่กู้] หรือไม่มี
+   c.bd = [[ทุน, วันที่ซื้อ], ...] ครบ BOND_DAYS วันไถ่ถอนเข้าคลังอัตโนมัติ · ไม่อยู่ในคลังจึงถูกปล้น/ไฟไหม้ไม่ได้ */
+var vq21Swept = 0;          // ภาษี/ส่วยที่ถูกหักคืนหนี้เลยกำหนดในการเก็บครั้งล่าสุด (UI อ่านไปบอกผู้เล่น)
+function vq21E2Init() {
+  var c = vq21Box(), day = vq21Day();
+  if (typeof c.cr === 'number' || day === null) return;
+  c.cr = VQ21.CR_START; c.e2 = day;
+}
+function vq21Cr() { vq21E2Init(); var cr = vq21Box().cr; return typeof cr === 'number' ? cr : VQ21.CR_START; }
+function vq21GradeIdx(cr) { var g = VQ21.CR_GRADE, v = cr === undefined ? vq21Cr() : cr; for (var i = 0; i < g.length; i++) if (v >= g[i]) return i; return g.length; }
+function vq21Grade(cr) { return 'ABCDE'.charAt(vq21GradeIdx(cr)); }
+function vq21CrAdd(n) { var c = vq21Box(); vq21E2Init(); c.cr = Math.max(0, Math.min(100, (c.cr || 0) + n)); return c.cr; }
+function vq21LoanLimit() { return Math.floor(vq21U() * VQ21.LOAN_X * vq21Cr() / VQ21.CR_START); }
+function vq21LoanRate() { return VQ21.LOAN_RATE[vq21GradeIdx()]; }
+function vq21LoanOwed() { var l = vq21Box().ln; return l ? l[0] + l[1] : 0; }
+/* ใบเสนอเงินกู้: ยอดคืน วันครบ ก่อนกดกู้ */
+function vq21LoanQuote(n) {
+  var rate = vq21LoanRate(), int = Math.round(n * rate);
+  return { n: n, rate: rate, int: int, owe: n + int, due: vq21Day() + VQ21.LOAN_DAYS - 1 };
+}
+function vq21LoanTake(n) {
+  var c = vq21Box();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  if (c.ln) return { ok: false, err: 'hasloan' };
+  n = Math.floor(n || 0);
+  if (n <= 0) return { ok: false, err: 'bad' };
+  if (n > vq21LoanLimit()) return { ok: false, err: 'limit', need: vq21LoanLimit() };
+  var q = vq21LoanQuote(n);
+  c.ln = [n, q.int, q.due, 0, n];
+  vq21Earn(n, 'loan');
+  vq21Log('กู้ธนาคารหลวง ' + n + ' ทอง (เกรด ' + vq21Grade() + ' ดอกเบี้ย ' + Math.round(q.rate * 100) + '%) · ต้องคืน ' + q.owe + ' ทอง');
+  vq21Touch();
+  return { ok: true, n: n, owe: q.owe, due: q.due, int: q.int };
+}
+/* จ่ายหนี้จากคลัง (ดอกก่อน แล้วเงินต้น) · คืนยอดที่จ่ายจริง */
+function vq21LoanPayRaw(n, day) {
+  var c = vq21Box(), l = c.ln;
+  if (!l) return 0;
+  n = Math.max(0, Math.min(Math.floor(n), c.tg, l[0] + l[1]));
+  if (!n) return 0;
+  var pi = Math.min(n, l[1]), pp = n - pi;
+  if (pi) { vq21Spend(pi, 'int', day); l[1] -= pi; }
+  if (pp) { vq21Spend(pp, 'repay', day); l[0] -= pp; }
+  if (l[0] + l[1] <= 0) c.ln = null;
+  return n;
+}
+function vq21LoanRepay(n) {
+  var c = vq21Box(), l = c.ln, day = vq21Day();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (!l) return { ok: false, err: 'noloan' };
+  var owed = l[0] + l[1];
+  n = n === undefined || n >= owed ? owed : Math.floor(n);
+  if (n <= 0) return { ok: false, err: 'bad' };
+  if (c.tg < n) return { ok: false, err: 'tg', need: n };
+  var early = day < l[2] && n >= owed;
+  vq21LoanPayRaw(n);
+  if (early) vq21CrAdd(VQ21.CR_EARLY);
+  vq21Log((c.ln ? 'ผ่อนคืนเงินกู้ ' : 'คืนเงินกู้ครบ ') + n + ' ทอง' + (early ? ' ก่อนกำหนด · เครดิต +' + VQ21.CR_EARLY : '') + (c.ln ? ' · เหลือ ' + vq21LoanOwed() : ''));
+  vq21Touch();
+  return { ok: true, n: n, early: early, left: vq21LoanOwed() };
+}
+/* ตัดสินเงินกู้ของวัน d ที่จบไปแล้ว (เรียกจาก vq21Settle ก่อนเลี้ยงดู/ค่าบำรุง) · คืน true ถ้าวันนั้นค้างหนี้ */
+function vq21LoanDay(d, ev) {
+  var c = vq21Box(), l = c.ln;
+  if (!l || d < l[2]) return false;
+  var paid = vq21LoanPayRaw(c.tg, d);
+  if (paid) ev.paid += paid;
+  if (!c.ln) { ev.cleared = 1; return false; }
+  l[3]++;
+  ev.late = l[3];
+  vq21CrAdd(-(l[3] === 1 ? VQ21.CR_LATE[0] : VQ21.CR_LATE[1]));
+  l[1] += Math.round(l[4] * VQ21.LOAN_LATE);
+  if (l[3] % VQ21.LOAN_SEIZE === 0 && c.b[3][0] > 1) { c.b[3][0]--; ev.seized = (ev.seized || 0) + 1; }
+  return true;
+}
+/* เลยกำหนดแล้ว ภาษี/ส่วยที่เข้าคลังถูกหักคืนหนี้ก่อน */
+function vq21LoanSweep(n, key) {
+  var l = vq21Box().ln;
+  if (!l || !l[3] || (key !== 'tax' && key !== 'trib')) return 0;
+  var p = vq21LoanPayRaw(Math.min(n, l[0] + l[1]));
+  if (p) { vq21Swept += p; vq21Log('ธนาคารหลวงหัก' + (key === 'tax' ? 'ภาษี' : 'ส่วย') + ' ' + p + ' ทองคืนหนี้ที่เลยกำหนด' + (vq21Box().ln ? ' · ยังค้าง ' + vq21LoanOwed() : ' · หนี้หมดแล้ว')); }
+  return p;
+}
+/* เครดิตรายวัน (วันที่จบไปแล้ว) · bad = วันนั้นค้างจ่ายเลี้ยงดู/ค่าบำรุง · late = เงินกู้เลยกำหนด (หักไปแล้วใน vq21LoanDay) */
+function vq21CreditDay(d, bad, late) {
+  var c = vq21Box();
+  if (typeof c.e2 !== 'number' || d < c.e2) return 0;
+  if (bad) { vq21CrAdd(-VQ21.CR_MISS); return -VQ21.CR_MISS; }
+  if (late) return 0;
+  var f = vq21FixedCost();
+  if (!f || c.tg >= f * VQ21.CR_SAFE) { vq21CrAdd(VQ21.CR_UP); return VQ21.CR_UP; }
+  return 0;
+}
+/* ── พันธบัตรหลวง ── */
+function vq21Bd() { var c = vq21Box(); if (!Array.isArray(c.bd)) c.bd = []; return c.bd; }
+function vq21BondRange() { return [VQ21.BOND_MIN * vq21U(), VQ21.BOND_MAX * vq21U()]; }
+function vq21BondBuy(n) {
+  var c = vq21Box(), r = vq21BondRange();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  if (vq21Bd().length >= VQ21.BOND_SLOTS) return { ok: false, err: 'bondfull' };
+  n = Math.floor(n || 0);
+  if (n < r[0] || n > r[1]) return { ok: false, err: 'bad' };
+  if (!vq21Spend(n, 'bondBuy')) return { ok: false, err: 'tg', need: n };
+  vq21Bd().push([n, vq21Day()]);
+  vq21Log('ซื้อพันธบัตรหลวง ' + n + ' ทอง · ครบ ' + VQ21.BOND_DAYS + ' วันได้ ' + vq21BondPay(n) + ' ทอง');
+  vq21Touch();
+  return { ok: true, n: n, pay: vq21BondPay(n) };
+}
+function vq21BondPay(n) { return Math.round(n * (1 + VQ21.BOND_RATE)); }
+function vq21BondEarly(n) { return Math.floor(n * (1 - VQ21.BOND_EARLY)); }
+function vq21BondDue(b) { return b[1] + VQ21.BOND_DAYS; }
+function vq21BondSell(i) {
+  var bd = vq21Bd(), b = bd[i];
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (!b) return { ok: false, err: 'bad' };
+  var get = vq21Day() >= vq21BondDue(b) ? vq21BondPay(b[0]) : vq21BondEarly(b[0]);
+  bd.splice(i, 1);
+  vq21Earn(get, 'bondOut');
+  vq21Log('ไถ่ถอนพันธบัตรก่อนกำหนด ' + b[0] + ' ทอง ได้คืน ' + get + ' (เสียค่าปรับ ' + (b[0] - get) + ')');
+  vq21Touch();
+  return { ok: true, get: get, fee: b[0] - get };
+}
+/* เรียกจาก vq21Tick: พันธบัตรครบกำหนดไถ่ถอนเข้าคลัง */
+function vq21BondTick() {
+  var bd = vq21Bd(), day = vq21Day(), got = 0;
+  if (day === null) return null;
+  for (var i = bd.length - 1; i >= 0; i--) {
+    if (day < vq21BondDue(bd[i])) continue;
+    var b = bd.splice(i, 1)[0], pay = vq21BondPay(b[0]);
+    vq21Earn(pay, 'bondOut');
+    vq21Log('พันธบัตรหลวงครบกำหนด ได้คืน ' + pay + ' ทอง (ทุน ' + b[0] + ' + ดอกเบี้ย ' + (pay - b[0]) + ')');
+    got += pay;
+  }
+  if (got) { vq21Touch(); return { got: got }; }
+  return null;
+}
+/* เมืองแตก: พันธบัตรคืนทุนเข้าคลัง แล้วหักหนี้ ส่วนที่จ่ายไม่ไหวธนาคารตัดเป็นหนี้สูญ (เครดิตลด) */
+function vq21E2Fall() {
+  var c = vq21Box(), bd = vq21Bd();
+  bd.splice(0).forEach(function (b) { vq21Earn(b[0], 'bondOut'); vq21Log('เมืองแตก พันธบัตรหลวง ' + b[0] + ' ทองคืนทุนเข้าคลัง'); });
+  if (c.ln) {
+    var owed = vq21LoanOwed(), paid = vq21LoanPayRaw(owed);
+    if (c.ln) { c.ln = null; vq21CrAdd(-VQ21.CR_LATE[0]); vq21Log('เมืองแตก ธนาคารหลวงยึดคลังคืนหนี้ ' + paid + ' ทอง · ที่เหลือ ' + (owed - paid) + ' ตัดเป็นหนี้สูญ เครดิต −' + VQ21.CR_LATE[0]); }
+    else vq21Log('เมืองแตก ธนาคารหลวงหักคลังคืนหนี้ ' + paid + ' ทอง');
+  }
+}
+
+/* ══════════ V21.8 E3 · นาข้าว · สัมปทานเหมือง · กองคาราวาน ══════════
+   c.fm = [[วันสร้าง, หยุดผลิตถึงวัน]] ≤ 3 แปลง · ให้ผลทุกวันที่จบไปหลังวันสร้าง (ตัดสินใน vq21Settle)
+   c.mi = [สถานะ 1 เจอแร่รอตัดสินใจ / 2 เปิดแล้ว, วันที่เปิด, เลขการสำรวจ] · c.mn = นับครั้งที่สำรวจ (seed)
+   c.cv = [[ปลายทาง, ทุน, เริ่ม(ms), ถึงบ้าน(ms), เลขขบวน, ทหารคุ้มกัน, ต่อรองถูกกี่ข้อ, ความเสี่ยง ‰]] · c.cn = นับขบวน (seed)
+   ผลสุ่มทุกอย่างมาจาก seed รหัส + เลข → ทุกเครื่องเห็นเหมือนกัน */
+function vq21Fm() { var c = vq21Box(); if (!Array.isArray(c.fm)) c.fm = []; return c.fm; }
+function vq21Cv() { var c = vq21Box(); if (!Array.isArray(c.cv)) c.cv = []; return c.cv; }
+function vq21FarmCost() { return VQ21.FARM_COST * vq21U(); }
+function vq21FarmBuild() {
+  var c = vq21Box();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  if (vq21Fm().length >= VQ21.FARM_MAX) return { ok: false, err: 'farmfull' };
+  var cost = vq21FarmCost();
+  if (!vq21Spend(cost, 'proj')) return { ok: false, err: 'tg', need: cost };
+  vq21Fm().push([vq21Day(), -1]);
+  vq21Log('สร้างนาข้าวแปลงที่ ' + vq21Fm().length + ' · −' + cost + ' ทอง · ให้ผลวันละ ' + VQ21.FARM_YIELD * vq21U() + ' ทอง เริ่มพรุ่งนี้');
+  vq21Touch();
+  return { ok: true, cost: cost };
+}
+function vq21FarmSell(i) {
+  var fm = vq21Fm();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (!fm[i]) return { ok: false, err: 'bad' };
+  var get = Math.round(vq21FarmCost() * VQ21.FARM_RESALE);
+  fm.splice(i, 1);
+  vq21Earn(get, 'projSell');
+  vq21Log('ขายนาข้าวคืน ได้ ' + get + ' ทอง (ครึ่งราคา)');
+  vq21Touch();
+  return { ok: true, get: get };
+}
+/* เมืองหลักแพ้ศึกหรือไฟไหม้ (รับมือไม่ดี) = นาหยุดผลิต FARM_PAUSE วัน */
+function vq21FarmHit() {
+  var fm = vq21Fm(), day = vq21Day();
+  if (!fm.length || day === null) return 0;
+  fm.forEach(function (f) { f[1] = Math.max(f[1], day + VQ21.FARM_PAUSE - 1); });
+  vq21Log('นาข้าวเสียหาย หยุดผลิต ' + VQ21.FARM_PAUSE + ' วัน');
+  return fm.length;
+}
+/* ผลผลิตของวัน d ที่จบไปแล้ว (เรียกจาก vq21Settle) */
+function vq21YieldDay(d, ev) {
+  var c = vq21Box(), U = vq21U(), n = 0;
+  vq21Fm().forEach(function (f) { if (d > f[0] && d > f[1]) n += VQ21.FARM_YIELD * U; });
+  if (n) { vq21Earn(n, 'yield', d); ev.farm += n; }
+  var m = c.mi;
+  if (m && m[0] === 2 && d > m[1]) {
+    if (d <= m[1] + VQ21.MINE_DAYS) { var g = VQ21.MINE_YIELD * U; vq21Earn(g, 'yield', d); ev.mine += g; }
+    if (d >= m[1] + VQ21.MINE_DAYS) { c.mi = null; ev.mineEnd = 1; }
+  }
+}
+function vq21MineChance(correct) { var k = VQ21.MINE_CHANCE; return Math.min(k[2], k[0] + k[1] * (correct || 0)); }
+/* ใบประเมินเหมือง: ค่าเฉลี่ยกำไรสุทธิ (หน่วยทอง) ถ้าตอบถูก correct ข้อ · ค่าสำรวจคือเงินที่เสียแน่ */
+function vq21MineQuote(correct) {
+  var U = vq21U(), p = vq21MineChance(correct), win = (VQ21.MINE_YIELD * VQ21.MINE_DAYS - VQ21.MINE_OPEN) * U;
+  return { survey: VQ21.MINE_SURVEY * U, open: VQ21.MINE_OPEN * U, total: VQ21.MINE_YIELD * VQ21.MINE_DAYS * U, chance: p, win: win, ev: Math.round(p * win - VQ21.MINE_SURVEY * U) };
+}
+function vq21MineCheck() {
+  var c = vq21Box();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  if (c.mi) return { ok: false, err: 'mineon' };
+  if (vq21Cr() < VQ21.MINE_CR) return { ok: false, err: 'crlow', need: VQ21.MINE_CR };
+  if (c.tg < VQ21.MINE_SURVEY * vq21U()) return { ok: false, err: 'tg', need: VQ21.MINE_SURVEY * vq21U() };
+  return { ok: true };
+}
+/* สำรวจหลังตอบศัพท์ MINE_Q ข้อ · เจอแร่ = รอตัดสินใจเปิดเหมือง */
+function vq21MineSurvey(correct) {
+  var c = vq21Box(), chk = vq21MineCheck();
+  if (!chk.ok) return chk;
+  var U = vq21U(), cost = VQ21.MINE_SURVEY * U, p = vq21MineChance(correct);
+  vq21Spend(cost, 'proj');
+  c.mn = (c.mn || 0) + 1;
+  var found = vq21Rand(71000 + c.mn, 1) < p;
+  if (found) c.mi = [1, vq21Day(), c.mn];
+  vq21Log('สำรวจเหมือง −' + cost + ' ทอง (ตอบถูก ' + correct + ' ข้อ โอกาส ' + Math.round(p * 100) + '%) · ' + (found ? 'เจอสายแร่!' : 'ไม่เจอแร่ — ค่าสำรวจเป็นต้นทุนจม อย่าดันทุรัง'));
+  vq21Touch();
+  return { ok: true, found: found, chance: p, cost: cost };
+}
+function vq21MineOpen() {
+  var c = vq21Box(), m = c.mi;
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (!m || m[0] !== 1) return { ok: false, err: 'bad' };
+  var cost = VQ21.MINE_OPEN * vq21U();
+  if (!vq21Spend(cost, 'proj')) return { ok: false, err: 'tg', need: cost };
+  m[0] = 2; m[1] = vq21Day();
+  vq21Log('เปิดเหมือง −' + cost + ' ทอง · ให้แร่วันละ ' + VQ21.MINE_YIELD * vq21U() + ' ทอง ' + VQ21.MINE_DAYS + ' วัน');
+  vq21Touch();
+  return { ok: true, cost: cost };
+}
+function vq21MineDrop() {
+  var c = vq21Box();
+  if (!c.mi || c.mi[0] !== 1) return { ok: false, err: 'bad' };
+  c.mi = null; vq21Log('ไม่เปิดเหมืองที่สำรวจเจอ'); vq21Touch();
+  return { ok: true };
+}
+/* ── คาราวาน ── */
+function vq21CvSlots() { return vq21Box().b[3][0] >= 3 ? 2 : 1; }
+function vq21CvTier(ch) {
+  var h = vq21Box().home, d = Math.abs(ch - h);
+  if ((ch < 10) !== (h < 10) || d >= 5) return 2;
+  return d <= 1 ? 0 : 1;
+}
+function vq21CvCheck(ch) {
+  var c = vq21Box();
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (c.home < 0) return { ok: false, err: 'nohome' };
+  if (!VQ21_CITIES[ch] || ch === c.home || vq21OwnIdx(ch) >= 0 || !vq21Np()[ch]) return { ok: false, err: 'bad' };
+  if (!vq21Cleared(ch)) return { ok: false, err: 'locked' };
+  if (vq21Hostile(vq21NpcOwner(ch))) return { ok: false, err: 'cvhostile' };
+  if (vq21Cv().length >= vq21CvSlots()) return { ok: false, err: 'cvfull' };
+  return { ok: true };
+}
+/* ใบประเมินคาราวาน · risk คิดตอนออกเดินทาง (สัญญา/ข่าวศึก/ทหารคุ้มกัน) */
+function vq21CvQuote(ch, cap, esc, ok) {
+  var r = VQ21_ROUTES[vq21CvTier(ch)], pact = vq21Pact(vq21NpcOwner(ch)) > 0, war = !!(vq21NewsFlags(vq21Day()) & 1), E = VQ21.CV_ESC;
+  var risk = r.risk * (pact ? 0.5 : 1) + (war ? VQ21.CV_WAR : 0) - Math.min(E[2], Math.floor((esc || 0) / E[0]) * E[1]);
+  risk = Math.max(VQ21.CV_RISK_MIN, Math.round(risk * 1000) / 1000);   // ไม่มีเส้นทางไหนปลอดภัย 100%
+  var g = r.gain + (ok || 0) * VQ21.CV_QBONUS, robAvg = (VQ21.CV_ROB[0] + VQ21.CV_ROB[1]) / 2;
+  return { tier: vq21CvTier(ch), route: r, hours: r.hours, risk: risk, pact: pact, war: war, lo: g - r.spread, hi: g + r.spread,
+    ev: Math.round(cap * ((1 - risk) * g - risk * robAvg)), worst: -cap };
+}
+function vq21CvSend(ch, cap, esc, ok) {
+  var c = vq21Box(), chk = vq21CvCheck(ch);
+  if (!chk.ok) return chk;
+  cap = Math.floor(cap || 0); esc = Math.max(0, Math.floor(esc || 0));
+  if (cap <= 0 || cap > VQ21.CV_MAX_U * vq21U()) return { ok: false, err: 'bad' };
+  if (esc > c.t[0]) return { ok: false, err: 'troops' };
+  var q = vq21CvQuote(ch, cap, esc, ok);
+  if (!vq21Spend(cap, 'cvOut')) return { ok: false, err: 'tg', need: cap };
+  c.t[0] -= esc;
+  c.cn = (c.cn || 0) + 1;
+  var now = vq21Now();
+  vq21Cv().push([ch, cap, now, now + q.hours * 3600000, c.cn, esc, ok || 0, Math.round(q.risk * 1000)]);
+  vq21Log('ส่งคาราวานไป' + VQ21_CITIES[ch].name + ' ทุน ' + cap + ' ทอง' + (esc ? ' ทหารคุ้มกัน ' + esc + ' นาย' : '') + ' · กลับใน ' + q.hours + ' ชม. · เสี่ยงถูกปล้น ' + Math.round(q.risk * 1000) / 10 + '%');
+  vq21Touch();
+  return { ok: true, quote: q, at: now + q.hours * 3600000 };
+}
+/* ผลของขบวน (คำนวณจาก seed ได้ตลอด ไม่ต้องเก็บ) */
+function vq21CvResult(v) {
+  var r = VQ21_ROUTES[vq21CvTier(v[0])], no = v[4];
+  if (vq21Rand(72000 + no, 1) < v[7] / 1000) {
+    var lose = VQ21.CV_ROB[0] + (VQ21.CV_ROB[1] - VQ21.CV_ROB[0]) * vq21Rand(72000 + no, 2);
+    return { robbed: true, back: Math.round(v[1] * (1 - lose)) };
+  }
+  var g = r.gain + r.spread * (2 * vq21Rand(72000 + no, 3) - 1) + v[6] * VQ21.CV_QBONUS;
+  return { robbed: false, back: Math.round(v[1] * (1 + g)), gain: g };
+}
+/* เรียกจาก vq21Tick: ขบวนที่กลับถึงบ้าน */
+function vq21CvTick() {
+  var cv = vq21Cv(), now = vq21Now(), out = null;
+  if (now === null) return null;
+  for (var i = cv.length - 1; i >= 0; i--) {
+    var v = cv[i];
+    if (now < v[3]) continue;
+    cv.splice(i, 1);
+    var res = vq21CvResult(v), nm = VQ21_CITIES[v[0]].name;
+    if (res.back) vq21Earn(res.back, 'cvIn');
+    if (v[5]) vq21HomeIn(v[5]);
+    vq21Log(res.robbed ? 'คาราวานจาก' + nm + 'ถูกโจรปล้น! เหลือกลับมา ' + res.back + ' จากทุน ' + v[1] + ' ทอง'
+      : 'คาราวานกลับจาก' + nm + ' ได้ ' + res.back + ' ทอง (ทุน ' + v[1] + ' กำไร ' + (res.back - v[1]) + ')');
+    (out = out || []).push({ ch: v[0], cap: v[1], back: res.back, robbed: res.robbed });
+  }
+  if (out) vq21Touch();
+  return out;
+}
+function vq21CvTroops() { var n = 0; vq21Cv().forEach(function (v) { n += v[5]; }); return n; }
+/* เมืองแตก: นาขายคืนครึ่งราคา · เหมืองปิด · คาราวานที่เดินทางอยู่ถูกเรียกกลับ ได้ทุนคืน (ทหารคุ้มกันแตกทัพไปกับเมือง) */
+function vq21E3Fall() {
+  var c = vq21Box();
+  var fm = vq21Fm();
+  if (fm.length) { var get = Math.round(vq21FarmCost() * VQ21.FARM_RESALE) * fm.length; vq21Earn(get, 'projSell'); vq21Log('เมืองแตก นาข้าว ' + fm.length + ' แปลงถูกขายคืนครึ่งราคา ' + get + ' ทอง'); c.fm = []; }
+  if (c.mi) { c.mi = null; vq21Log('เมืองแตก เหมืองถูกปิด'); }
+  var cv = vq21Cv();
+  if (cv.length) { var cap = 0; cv.forEach(function (v) { cap += v[1]; }); vq21Earn(cap, 'cvIn'); vq21Log('เมืองแตก คาราวานถูกเรียกกลับ ได้ทุนคืน ' + cap + ' ทอง'); c.cv = []; }
 }
 
 // 8 × 8 sprite sheet, in row order. Keep save data and rank tags as plain text.
@@ -24278,8 +25264,25 @@ var vq21Picking = false; // กำลังเลือกเมืองให�
 
 var VQ21_ERR = {
   offline: 'ต้องเชื่อมต่อเซิร์ฟเวอร์ก่อน',
+  store: 'โกดังเต็ม · ขายสินค้าหรืออัปเกรดคลังก่อน',
+  nogoods: 'ไม่มีสินค้านี้ในโกดัง',
+  hasloan: 'ยังมีเงินกู้ค้างอยู่ ต้องคืนก่อนถึงจะกู้ใหม่ได้',
+  limit: 'เกินวงเงินกู้ของเครดิตตอนนี้',
+  noloan: 'ไม่มีเงินกู้ค้าง',
+  farmfull: 'มีนาข้าวครบ ' + VQ21.FARM_MAX + ' แปลงแล้ว',
+  mineon: 'มีเหมืองอยู่แล้ว',
+  crlow: 'เครดิตเมืองต้องถึง ' + VQ21.MINE_CR + ' ก่อนธนาคารให้สัมปทานเหมือง',
+  cvfull: 'คาราวานออกครบทุกขบวนแล้ว',
+  cvhostile: 'ลอร์ดเมืองนี้ไม่รับคาราวานของเรา (เคยทรยศสัญญา)',
+  troops: 'ทหารในเมืองไม่พอคุ้มกัน',
+  bondfull: 'ถือพันธบัตรได้พร้อมกัน ' + VQ21.BOND_SLOTS + ' ใบ',
   locked: 'ต้องผ่านบอสของบทนี้ก่อน',
-  gold: 'ทองไม่พอ',
+  gold: 'ทองในกระเป๋าฮีโร่ไม่พอ',
+  tg: 'ทองในคลังเมืองไม่พอ — บริจาคทองจากฮีโร่เข้าคลังก่อน',
+  nohome: 'ต้องเป็นเจ้าเมืองก่อน',
+  bad: 'จำนวนไม่ถูกต้อง',
+  wdtoday: 'วันนี้เบิกคลังไปแล้ว พรุ่งนี้มาใหม่',
+  wdmax: 'เบิกได้ไม่เกินครึ่งหนึ่งของคลังต่อวัน',
   damaged: 'ต้องซ่อมให้เต็มก่อนอัประดับ',
   max: 'ระดับสูงสุดแล้ว',
   none: 'ยังไม่มีภาษีให้เก็บ',
@@ -24375,9 +25378,16 @@ function vq21CityView() {
   html += vq21RaidCard();
   html += vq21DisCard();
   if (vq21Tab === 'map') return html + vq21MapView();
+  if (vq21Tab === 'book') return html + vq21BookView();
+  if (vq21Tab === 'market') return html + vq21MarketView();
+  if (vq21Tab === 'invest') return html + vq21InvestView();
+  html += vq21WaitCard();
   html += '<div class="vq21-home"><span class="vq21-hi">' + vq21Icon(city.icon) + '</span><div><b>' + city.name + '</b>' +
     '<small>บทที่ ' + (c.home + 1) + ' · ใต้การปกครองของ' + r.name + '</small>' +
     '<span class="vq21-buff">[[buff]] บัฟประจำเมือง: ' + city.text + '</span></div></div>';
+  html += vq21VaultCard();
+  html += vq21BankCard();
+  html += vq21PetCard();
   html += '<div class="vq21-tax"><div><b>[[market]] ภาษีรายวัน</b><small>' + vq21Fmt(vq21TaxPerDay()) +
     ' ทอง/วัน · เก็บค้างได้ ' + VQ21.TAX_DAYS + ' วัน</small></div>' +
     (due ? '<button class="btn btn-primary" data-act="tax">เก็บ [[coin]] ' + vq21Fmt(due) + '</button>'
@@ -24392,8 +25402,8 @@ function vq21CityView() {
     html += '<div class="vq21-bld"><div class="vq21-bh"><span>' + vq21Icon(d.icon) + '</span><b>' + d.name + '</b><em>Lv ' + b[0] + '</em></div>' +
       '<div class="vq21-bar' + (b[1] < 50 ? ' low' : '') + '"><i style="width:' + b[1] + '%"></i><span>' + b[1] + '%</span></div>' +
       '<small>' + d.text(d.eff[b[0] - 1]) + (work < 1 ? (work ? ' · ทำงานครึ่งเดียว' : ' · พังจนใช้ไม่ได้') : '') + '</small>';
-    if (rep) html += '<button class="btn vq21-sm" data-act="repair" data-i="' + i + '"' + ((save.gold || 0) < rep ? ' disabled' : '') + '>[[repair]] ซ่อม [[coin]] ' + vq21Fmt(rep) + '</button>';
-    else if (up) html += '<button class="btn vq21-sm" data-act="upgrade" data-i="' + i + '"' + ((save.gold || 0) < up ? ' disabled' : '') + '>[[upgrade]] Lv ' + (b[0] + 1) + ' · ' + d.text(d.eff[b[0]]) + ' [[coin]] ' + vq21Fmt(up) + '</button>';
+    if (rep) html += '<button class="btn vq21-sm" data-act="repair" data-i="' + i + '"' + (vq21Box().tg < rep ? ' disabled' : '') + '>[[repair]] ซ่อม [[coin]] ' + vq21Fmt(rep) + '</button>';
+    else if (up) html += '<button class="btn vq21-sm" data-act="upgrade" data-i="' + i + '"' + (vq21Box().tg < up ? ' disabled' : '') + '>[[upgrade]] Lv ' + (b[0] + 1) + ' · ' + d.text(d.eff[b[0]]) + ' [[coin]] ' + vq21Fmt(up) + '</button>';
     else html += '<span class="vq21-tag">ระดับสูงสุด</span>';
     html += '</div>';
   });
@@ -24526,14 +25536,31 @@ function vq21TickToast(t) {
   }
   if (t.news && !msg) msg = '[[scroll]] ข่าวแผ่นดิน: ' + t.news;
   if (t.announce) { SFX.ready(); msg = '[[scroll]] ข่าวด่วน! ทัพศัตรูกำลังมุ่งหน้ามา · เปิดหน้าเมืองเพื่อดูรายละเอียด'; }
-  else if (t.feed && t.feed.short && !msg) msg = '[[warning]] ทองไม่พอเลี้ยงดูทหารอัตโนมัติ — เปิดหน้าเมืองเพื่อดูแล';
-  else if (t.settle && !msg) msg = '[[scroll]] ขาดเลี้ยงดู ' + t.settle.missed + ' วัน · ขวัญ ' + t.settle.morale[0] + ' → ' + t.settle.morale[1] +
-    (t.settle.fled ? ' · หนีทัพ ' + t.settle.fled + ' นาย' : '');
+  else if (t.feed && t.feed.short && !msg) msg = '[[warning]] ทองในคลังเมืองไม่พอเลี้ยงดูทหารอัตโนมัติ — บริจาคทองเข้าคลัง';
+  else if (t.settle && !msg) {
+    var sp = [], st = t.settle;
+    if (st.missed || st.fled) sp.push('ขาดเลี้ยงดู ' + st.missed + ' วัน · ขวัญ ' + st.morale[0] + ' → ' + st.morale[1] + (st.fled ? ' · หนีทัพ ' + st.fled + ' นาย' : ''));
+    if (st.keep && st.keep.miss) sp.push('คลังไม่พอจ่ายค่าบำรุง ' + st.keep.miss + ' วัน กำแพง/ค่ายทรุดลง');
+    else if (st.keep && st.keep.days) sp.push('ค่าบำรุงกำแพง/ค่าย −' + vq21Fmt(st.keep.paid) + ' ทอง');
+    if (st.yield) sp.push('ผลผลิต' + (st.yield.farm ? 'นาข้าว +' + vq21Fmt(st.yield.farm) : '') + (st.yield.mine ? ' เหมือง +' + vq21Fmt(st.yield.mine) : '') + ' ทอง');
+    if (st.loan && st.loan.late) sp.push('เงินกู้เลยกำหนด ' + st.loan.late + ' วัน! ค้าง ' + vq21Fmt(vq21LoanOwed()) + ' ทอง · เครดิต ' + vq21Grade() + (st.loan.seized ? ' · ธนาคารยึดตลาดลด 1 ระดับ' : ''));
+    else if (st.loan && st.loan.paid) sp.push('ธนาคารหักคลังคืนเงินกู้ ' + vq21Fmt(st.loan.paid) + ' ทอง' + (st.loan.cleared ? ' หนี้หมดแล้ว' : ''));
+    if (sp.length) msg = '[[scroll]] ' + sp.join(' · ');
+  }
   if (t.feed && t.feed.days) {                       // หักทองแล้วต้องบอก ไม่งั้นดูเหมือนทองรางวัลหาย
     var fm = '[[food]] เลี้ยงดูทหารอัตโนมัติ −' + vq21Fmt(t.feed.gold) + ' ทอง' + (t.feed.days > 1 ? ' (' + t.feed.days + ' วัน)' : '') +
       ' · ขวัญ ' + t.feed.morale[0] + ' → ' + t.feed.morale[1];
     msg = msg ? fm + ' · ' + msg.replace(/^\[\[\w+\]\] /, '') : fm;
   }
+  if (t.cv && !msg) { var cv0 = t.cv[0]; msg = (cv0.robbed ? '[[warning]] คาราวานจาก' + VQ21_CITIES[cv0.ch].name + 'ถูกปล้น! เหลือ ' : '[[march]] คาราวานกลับจาก' + VQ21_CITIES[cv0.ch].name + ' ') + vq21Fmt(cv0.back) + ' ทอง (ทุน ' + vq21Fmt(cv0.cap) + ') เข้าคลังเมือง'; if (cv0.robbed) SFX.lose(); else SFX.win(); }
+  if (t.bond && !msg) msg = '[[castle]] พันธบัตรหลวงครบกำหนด +' + vq21Fmt(t.bond.got) + ' ทอง เข้าคลังเมือง';
+  if (t.pet && !msg) {
+    if (t.pet.back !== undefined) msg = t.pet.back ? '[[coin]] ได้เงินคืนจากคำร้อง +' + vq21Fmt(t.pet.back) + ' ทอง เข้าคลังเมือง' : '[[warning]] เงินที่ให้ยืม/ลงทุนตามคำร้องไม่ได้คืน · ดูข่าวเมือง';
+    else if (t.pet.expired) msg = '[[scroll]] คำร้องหมดเวลา ' + t.pet.expired + ' ใบ ถือว่าปฏิเสธ · ดูผลในข่าวเมือง';
+    else if (t.pet.fresh) msg = '[[scroll]] คำร้องใหม่: ' + t.pet.fresh;
+  }
+  if (t.grace) msg = '[[vault]] คลังเมืองไม่พอ · ช่วงผ่อนผันดึงจากกระเป๋าฮีโร่ ' + vq21Fmt(t.grace.gold) + ' ทอง' + (msg ? ' · ' + msg.replace(/^\[\[\w+\]\] /, '') : '');
+  if (t.e1) msg = '[[vault]] เปิดคลังเมืองแล้ว! รายรับ-รายจ่ายของเมืองใช้คลังนี้' + (t.e1.gold ? ' · โอนจากกระเป๋าให้ ' + vq21Fmt(t.e1.gold) + ' ทอง' : '') + (msg ? ' · ' + msg.replace(/^\[\[\w+\]\] /, '') : '');
   if (msg) vq21Toast(msg);
 }
 function vq21When(ms) {
@@ -24610,6 +25637,9 @@ function vq21PlayCrown() {
 
 function vq21Tabs() {
   return '<div class="vq21-tabs"><button class="' + (vq21Tab === 'city' ? 'on' : '') + '" data-act="tab" data-i="0">[[castle]] เมืองของฉัน</button>' +
+    '<button class="' + (vq21Tab === 'book' ? 'on' : '') + '" data-act="tab" data-i="2">[[book]] บัญชีเมือง</button>' +
+    '<button class="' + (vq21Tab === 'market' ? 'on' : '') + '" data-act="tab" data-i="3">[[market]] ตลาด</button>' +
+    '<button class="' + (vq21Tab === 'invest' ? 'on' : '') + '" data-act="tab" data-i="4">[[gem]] ลงทุน</button>' +
     '<button class="' + (vq21Tab === 'map' ? 'on' : '') + '" data-act="tab" data-i="1">[[map]] แผนที่</button></div>';
 }
 function vq21ClockText(ms) {
@@ -24701,6 +25731,13 @@ function vq21Trips(c) {
       label:back?'สอดแนม · ขากลับ':'สอดแนม · ขาไป', icon:'target',
       note:back?'รอรายงานเมื่อครบเวลา':'กำหนดกลับ '+vq21ClockText(s[4])+' น.'});
   }
+  /* V21.8 E3 คาราวาน: ครึ่งแรกขาไป ครึ่งหลังขากลับ (สีเขียว) */
+  if (Array.isArray(c.cv)) c.cv.forEach(function (v, k) {
+    if (!VQ21_PINS[v[0]]) return;
+    var mid = (v[2] + v[3]) / 2, back = vq21Now() >= mid;
+    trips.push({id:60+k, cls:'trip2', from:back?v[0]:c.home, to:back?c.home:v[0], back:back, start:back?mid:v[2], end:back?v[3]:mid,
+      label:'คาราวาน · ' + (back?'ขากลับ':'ขาไป'), icon:'market', note:'ทุน ' + vq21Fmt(v[1]) + ' · ถึงบ้าน ' + vq21ClockText(v[3]) + ' น.'});
+  });
   return trips.filter(function(t){ return VQ21_PINS[t.from] && t.end>t.start; });
 }
 function vq21Progress(t,now) {
@@ -24851,7 +25888,7 @@ function vq21IntelView(ch) {
 function vq21SpyButton(ch) {
   var c = vq21Box(), cost = vq21SpyCost(ch), h = vq21SpyHours(ch);
   if (c.spy) return '<small>' + (c.spy[0] === ch ? 'สายลับกำลังปฏิบัติการที่เมืองนี้' : 'มีสายลับออกปฏิบัติการอยู่ ส่งได้ทีละคน') + '</small>';
-  return '<button class="btn vq21-move" data-act="spy" data-i="' + ch + '"' + ((save.gold || 0) < cost ? ' disabled' : '') + '>[[target]] ส่งสายลับ [[coin]] ' +
+  return '<button class="btn vq21-move" data-act="spy" data-i="' + ch + '"' + (vq21Box().tg < cost ? ' disabled' : '') + '>[[target]] ส่งสายลับ [[coin]] ' +
     vq21Fmt(cost) + ' · ไปกลับ ' + vq21Hours(2 * h) + '</button><small>ก่อนส่งตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ · ถูกข้อละ +' +
     Math.round(VQ21.SPY_PER * 100) + '% โอกาสรอด และรายงานแม่นขึ้น · ถูกจับ = ไม่ได้รายงาน และเมืองนั้นตื่นตัว ' + VQ21.SPY_ALERT_H + ' ชม.</small>';
 }
@@ -24866,15 +25903,15 @@ function vq21OwnDevView(ch, oi) {
   // เกณฑ์
   html += '<div class="vq21-row"><div><b>[[helmet]] เกณฑ์ทหารในเมืองนี้</b><small>นายละ ' + vq21RecruitCost(1) + ' ทอง (ทองร่วม) · เกณฑ์ได้อีก ' + vq21Fmt(room) + ' นาย</small></div><div class="vq21-btns">';
   [10, 50].forEach(function (n) {
-    html += '<button class="btn vq21-sm" data-act="orec" data-i="' + n + '"' + (room <= 0 || (save.gold || 0) < vq21RecruitCost(Math.min(n, room)) ? ' disabled' : '') + '>+' + n + '</button>';
+    html += '<button class="btn vq21-sm" data-act="orec" data-i="' + n + '"' + (room <= 0 || vq21Box().tg < vq21RecruitCost(Math.min(n, room)) ? ' disabled' : '') + '>+' + n + '</button>';
   });
-  var can = Math.max(0, Math.min(room, Math.floor((save.gold || 0) / Math.max(1, vq21RecruitCost(1)))));
+  var can = Math.max(0, Math.min(room, Math.floor(vq21Box().tg / Math.max(1, vq21RecruitCost(1)))));
   html += '<button class="btn vq21-sm" data-act="orec" data-i="' + can + '"' + (can <= 0 ? ' disabled' : '') + '>เต็ม (' + can + ')</button></div></div>';
   // ฝึก
   if (o[1] > 0) {
     var left = vq21OwnDrillsLeft(ch), dc = vq21OwnDrillCost(ch), full = x.k >= vq21SkillCap() * 10;
     html += '<div class="vq21-row"><div><b>[[book]] ฝึกทหารเมืองนี้</b><small>ตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ · ถูกข้อละ +' + vq21DrillGain(1) + ' ฝีมือ · เหลือวันนี้ ' + left + '/' + VQ21.DRILLS + ' รอบ (แยกจากเมืองหลัก)</small></div>' +
-      (full ? '<span class="vq21-tag">ฝีมือเต็ม</span>' : '<button class="btn" data-act="odrill"' + (!left || (save.gold || 0) < dc ? ' disabled' : '') + '>ฝึก [[coin]] ' + vq21Fmt(dc) + '</button>') + '</div>';
+      (full ? '<span class="vq21-tag">ฝีมือเต็ม</span>' : '<button class="btn" data-act="odrill"' + (!left || vq21Box().tg < dc ? ' disabled' : '') + '>ฝึก [[coin]] ' + vq21Fmt(dc) + '</button>') + '</div>';
   }
   html += '</div><h3 class="vq21-h">สิ่งก่อสร้างของเมืองนี้</h3><div class="vq21-blds">';
   var rows = [
@@ -24887,7 +25924,7 @@ function vq21OwnDevView(ch, oi) {
   rows.forEach(function (r) {
     var cost = vq21OwnUpCost(ch, r.key);
     html += '<div class="vq21-bld"><div class="vq21-bh"><span>' + vq21Icon(r.icon) + '</span><b>' + r.name + '</b><em>Lv ' + r.lv + '/' + r.max + '</em></div><small>' + r.eff + '</small>' +
-      (cost ? '<button class="btn vq21-sm" data-act="oup" data-i="' + VQ21_OWN_KEYS.indexOf(r.key) + '"' + ((save.gold || 0) < cost ? ' disabled' : '') + '>[[upgrade]] Lv ' + (r.lv + 1) + ' · ' + r.next + ' [[coin]] ' + vq21Fmt(cost) + '</button>'
+      (cost ? '<button class="btn vq21-sm" data-act="oup" data-i="' + VQ21_OWN_KEYS.indexOf(r.key) + '"' + (vq21Box().tg < cost ? ' disabled' : '') + '>[[upgrade]] Lv ' + (r.lv + 1) + ' · ' + r.next + ' [[coin]] ' + vq21Fmt(cost) + '</button>'
         : '<span class="vq21-tag">ระดับสูงสุด</span>') + '</div>';
   });
   return html + '</div><small class="vq21-note">ราคาครึ่งหนึ่งของเมืองหลัก · คลังมีแค่เมืองหลัก (ทองเก็บรวมที่นั่น) · เสียเมืองนี้ไป ทหารและสิ่งก่อสร้างของเมืองนี้หายไปด้วย</small>';
@@ -25000,7 +26037,7 @@ function vq21TroopView() {
     html += '<div class="vq21-row"><div><b>[[food]] เลี้ยงดูวันนี้</b><small>' + (fed ? 'เลี้ยงแล้ว ทหารอิ่มหนำ' : !all ? 'ยังไม่มีทหาร' :
       'ยังไม่ได้เลี้ยง! ข้ามเที่ยงคืนไปขวัญจะ −' + Math.round(VQ21.MORALE_MISS * (1 - vq21Buff('morale')))) + '</small></div>' +
       (fed ? '<span class="vq21-tag">[[check]] เลี้ยงแล้ว</span>' : !all ? '' : '<button class="btn btn-primary" data-act="feed"' +
-      ((save.gold || 0) < fc ? ' disabled' : '') + '>เลี้ยง [[coin]] ' + vq21Fmt(fc) + '</button>') + '</div>';
+      (vq21Box().tg < fc ? ' disabled' : '') + '>เลี้ยง [[coin]] ' + vq21Fmt(fc) + '</button>') + '</div>';
     html += '<div class="vq21-row"><div><b>เลี้ยงดูอัตโนมัติ</b><small>' + (c.af ? 'เปิดอยู่ · หักทองวันละ ' + vq21Fmt(fc) +
       ' ทองเอง รวมวันที่ไม่ได้เข้าเกม · ทองไม่พอจะขึ้นข่าวเตือน' : 'ปิดอยู่ · เปิดแล้วไม่ต้องกลัวลืมเลี้ยงจนทหารหนีทัพ') + '</small></div>' +
       '<button class="btn vq21-sm vq21-switch' + (c.af ? ' on' : '') + '" data-act="autofeed" role="switch" aria-checked="' + !!c.af + '">' +
@@ -25012,7 +26049,7 @@ function vq21TroopView() {
     html += '<div class="vq21-row"><div><b>[[book]] ฝึกทหาร</b><small>ตอบศัพท์ ' + VQ21.DRILL_Q + ' ข้อ · ถูกข้อละ +' +
       vq21DrillGain(1) + ' ฝีมือ · เหลือวันนี้ ' + left + '/' + vq21DrillLimit() + ' รอบ</small></div>' +
       (full ? '<span class="vq21-tag">ฝีมือเต็ม</span>' : '<button class="btn" data-act="drill"' +
-      (!left || (save.gold || 0) < dc ? ' disabled' : '') + '>ฝึก [[coin]] ' + vq21Fmt(dc) + '</button>') + '</div>';
+      (!left || vq21Box().tg < dc ? ' disabled' : '') + '>ฝึก [[coin]] ' + vq21Fmt(dc) + '</button>') + '</div>';
   }
   // เกณฑ์
   var room = vq21Room(), away = vq21Marching();
@@ -25021,9 +26058,9 @@ function vq21TroopView() {
     '</small></div><div class="vq21-btns">';
   [10, 50].forEach(function (n) {
     html += '<button class="btn vq21-sm" data-act="recruit" data-i="' + n + '"' +
-      (room <= 0 || (save.gold || 0) < vq21RecruitCost(Math.min(n, room)) ? ' disabled' : '') + '>+' + n + '</button>';
+      (room <= 0 || vq21Box().tg < vq21RecruitCost(Math.min(n, room)) ? ' disabled' : '') + '>+' + n + '</button>';
   });
-  var can = Math.min(room, Math.floor((save.gold || 0) / Math.max(1, vq21RecruitCost(1))));
+  var can = Math.min(room, Math.floor(vq21Box().tg / Math.max(1, vq21RecruitCost(1))));
   html += '<button class="btn vq21-sm" data-act="recruit" data-i="' + Math.max(0, can) + '"' + (can <= 0 ? ' disabled' : '') +
     '>เต็ม (' + Math.max(0, can) + ')</button></div></div>';
   return html + '</div>';
@@ -25033,7 +26070,7 @@ function vq21TroopView() {
 function vq21QuizView() {
   var q = vq21Quiz, i = q.words[q.i], v = VOCAB[i];
   q.order = shuffled([0, 1, 2, 3]);
-  var letters = ['ก', 'ข', 'ค', 'ง'], html = '<div class="vq21-quiz' + (q.mode === 'def' ? ' def' : '') + '"><div class="vq21-qtop"><span>' + (q.mode === 'def' ? '[[shield]] ป้องกันเมือง · ข้อ ' : q.mode === 'dis' ? '[[warning]] รับมือภัยพิบัติ · ข้อ ' : q.mode === 'dip' ? '[[scroll]] เจรจาการทูต · ข้อ ' : q.mode === 'spy' ? '[[target]] เตรียมสายลับ · ข้อ ' : '[[book]] ฝึกทหาร · ข้อ ') + (q.i + 1) + '/' +
+  var letters = ['ก', 'ข', 'ค', 'ง'], html = '<div class="vq21-quiz' + (q.mode === 'def' ? ' def' : '') + '"><div class="vq21-qtop"><span>' + (q.mode === 'def' ? '[[shield]] ป้องกันเมือง · ข้อ ' : q.mode === 'dis' ? '[[warning]] รับมือภัยพิบัติ · ข้อ ' : q.mode === 'dip' ? '[[scroll]] เจรจาการทูต · ข้อ ' : q.mode === 'spy' ? '[[target]] เตรียมสายลับ · ข้อ ' : q.mode === 'pet' ? '[[sage]] ที่ปรึกษาตรวจสอบคำร้อง · ข้อ ' : q.mode === 'mine' ? '[[gem]] สำรวจสายแร่ · ข้อ ' : q.mode === 'cv' ? '[[march]] ต่อรองราคาคาราวาน · ข้อ ' : '[[book]] ฝึกทหาร · ข้อ ') + (q.i + 1) + '/' +
     q.words.length + '</span><span>[[check]] ' + q.ok + '</span></div>' +
     '<div class="vq21-qword">' + esc(v[0]) + ' <button class="vq21-say" data-act="say" aria-label="ฟังคำศัพท์">[[sound]]</button></div><div class="choices">';
   q.order.forEach(function (ci, pos) {
@@ -25041,9 +26078,12 @@ function vq21QuizView() {
   });
   if (q.mode === 'def') html += '</div><div class="vq21-power">โบนัสป้องกันตอนนี้ +' + Math.round(vq21DefBonus(q.ok) * 100) + '%';
   if (q.mode === 'dis') html += '</div><div class="vq21-power">ความเสียหายตอนนี้เหลือ ' + Math.round(vq21DisLeft(q.ok) * 100) + '% · ' + vq21DisText((function (f) { var m = vq21DisLeft(q.ok), o = {}; for (var k in f) o[k] = Math.round(f[k] * m); return o; })(vq21DisFull(vq21Box().dz)));
-  if (q.mode === 'dip') html += '</div><div class="vq21-power">ราคาตอนนี้ [[coin]] ' + vq21Fmt(vq21DipPrice(q.lord, q.kind, q.ok)) + ' (ยิ่งตอบถูกยิ่งถูกลง) · มีทอง ' + vq21Fmt(save.gold);
+  if (q.mode === 'dip') html += '</div><div class="vq21-power">ราคาตอนนี้ [[coin]] ' + vq21Fmt(vq21DipPrice(q.lord, q.kind, q.ok)) + ' (ยิ่งตอบถูกยิ่งถูกลง) · คลังเมืองมี ' + vq21Fmt(vq21Box().tg);
+  if (q.mode === 'mine') html += '</div><div class="vq21-power">โอกาสเจอแร่ตอนนี้ ' + Math.round(vq21MineChance(q.ok) * 100) + '%';
+  if (q.mode === 'cv') html += '</div><div class="vq21-power">กำไรเพิ่ม +' + q.ok + '%';
+  if (q.mode === 'pet') html += '</div><div class="vq21-power">ตอบถูก ' + VQ21.PET_REVEAL + ' ข้อขึ้นไป ที่ปรึกษาจะได้ข้อมูลมาช่วยตัดสินใจ';
   if (q.mode === 'spy') html += '</div><div class="vq21-power">โอกาสรอดตอนนี้ราว ' + Math.round(vq21SpyChance(q.ok) * 100) + '% (กำแพงสูงจับง่ายขึ้น) · รายงานคลาดเคลื่อน ±' + Math.round(vq21SpyErr(q.ok) * 100) + '%';
-  return html + '</div><button class="btn vq21-move" data-act="quit">' + (q.mode === 'def' ? 'หยุดตอบแล้วเข้าสู่ศึก (ใช้โบนัสเท่าที่ได้)' : q.mode === 'dis' ? 'หยุดตอบ (ใช้ผลเท่าที่ตอบ)' : q.mode === 'dip' ? 'จบการเจรจา (ใช้ผลเท่าที่ตอบ)' : q.mode === 'spy' ? 'ส่งสายลับออกไปเลย (ใช้ผลเท่าที่ตอบ)' :
+  return html + '</div><button class="btn vq21-move" data-act="quit">' + (q.mode === 'def' ? 'หยุดตอบแล้วเข้าสู่ศึก (ใช้โบนัสเท่าที่ได้)' : q.mode === 'dis' ? 'หยุดตอบ (ใช้ผลเท่าที่ตอบ)' : q.mode === 'dip' ? 'จบการเจรจา (ใช้ผลเท่าที่ตอบ)' : q.mode === 'spy' ? 'ส่งสายลับออกไปเลย (ใช้ผลเท่าที่ตอบ)' : q.mode === 'pet' || q.mode === 'mine' || q.mode === 'cv' ? 'หยุดตอบ (ใช้ผลเท่าที่ตอบ)' :
     'ออกจากการฝึก (ได้ฝีมือตามข้อที่ตอบถูกแล้ว)') + '</button></div>';
 }
 function vq21QuizAnswer(ci, btn) {
@@ -25077,6 +26117,18 @@ function vq21QuizEnd() {
   } else if (q.mode === 'dis') {
     var dr = vq21DisResolve(q.ok);
     if (dr) { if (dr.m <= 0.4) SFX.win(); vq21Toast('[[check]] รับมือ' + VQ21_DISASTERS[dr.kind].name + ' ตอบถูก ' + q.ok + ' ข้อ · เสียหายเหลือ ' + Math.round(dr.m * 100) + '% · ' + vq21DisText(dr)); }
+  } else if (q.mode === 'mine') {
+    var ms = vq21MineSurvey(q.ok);
+    if (ms.ok) { if (ms.found) SFX.win(); else SFX.lose(); vq21Toast('[[gem]] ตอบถูก ' + q.ok + '/' + q.words.length + ' · โอกาส ' + Math.round(ms.chance * 100) + '% · ' + (ms.found ? 'เจอสายแร่! ตัดสินใจว่าจะเปิดเหมืองไหม' : 'ไม่เจอแร่ เสียค่าสำรวจ ' + vq21Fmt(ms.cost) + ' ทอง')); }
+    else vq21Toast(VQ21_ERR[ms.err] || 'สำรวจไม่ได้');
+  } else if (q.mode === 'cv') {
+    var cr2 = vq21CvPick ? vq21CvSend(vq21CvPick.ch, vq21CvPick.cap, vq21CvPick.esc, q.ok) : { ok: false, err: 'bad' };
+    if (cr2.ok) { SFX.ready(); vq21Toast('[[book]] ต่อรองถูก ' + q.ok + ' ข้อ กำไร +' + q.ok + '% · ' + vq21CvToast(cr2)); }
+    else vq21Toast(VQ21_ERR[cr2.err] || 'ส่งคาราวานไม่ได้');
+  } else if (q.mode === 'pet') {
+    var pr = vq21PetCheck(q.pet, q.ok);
+    if (pr.ok) { vq21ScrollPet = true; if (pr.revealed) SFX.win(); vq21Toast('[[book]] ตอบถูก ' + q.ok + '/' + q.words.length + (pr.revealed ? ' · ที่ปรึกษานำข้อมูลมาให้แล้ว' : ' · ที่ปรึกษาหาข้อมูลไม่ได้')); }
+    else vq21Toast('คำร้องนี้หมดเวลาไปแล้ว');
   } else if (q.mode === 'spy') {
     var b = vq21SpyBrief(q.ok);
     if (b.ok) vq21Focus=-1;
@@ -25097,7 +26149,7 @@ function vq21QuizEnd() {
 function vq21Render() {
   var body = $('vq21-body');
   if (!body || $('vq21-city').hidden) return;
-  $('vq21-gold').innerHTML = vq21Icon('coin') + ' ' + vq21Fmt(save.gold);
+  vq21Purse();
   if (!vq21Ready()) {
     body.innerHTML = vq21Art('<div class="vq21-off">[[offline]] ระบบเมืองต้องเชื่อมต่อเซิร์ฟเวอร์<br><small>เวลาในเมืองใช้นาฬิกาของเซิร์ฟเวอร์ ' +
       'กันนาฬิกาเครื่องที่ตั้งไม่ตรงกัน</small><button class="btn" data-act="retry">ลองเชื่อมต่ออีกครั้ง</button></div>');
@@ -25108,18 +26160,20 @@ function vq21Render() {
   vq21TickToast(vq21Tick(false));
   vq21Dot();
   c = vq21Box();
+  vq21Purse();
   if (c.sp.length && vq21PlayCrown()) return;
   body.innerHTML = vq21Art(c.home < 0
     ? '<p class="vq21-intro">ผ่านบอสบทไหนแล้ว ถวายทองแด่ผู้ปกครองเพื่อขอเป็นเจ้าเมืองนั้นได้ · เลือกได้ 1 เมือง ' +
       'และบัฟประจำเมืองจะติดตัวเจ้าไปตลอด</p>' + vq21Picker('new')
     : vq21CityView());
   if (vq21Tab==='map' && c.home>=0) vq21UpdateTrips(body,vq21Trips(c),vq21Now());
+  if (vq21ScrollPet) { vq21ScrollPet = false; var pe0 = body.querySelector('.vq21-pets'); if (pe0) pe0.scrollIntoView({ block: 'start' }); }
 }
 
 function vq21Act(act, i) {
   var res = null;
   if (act === 'retry') { if (typeof vq21Ping === 'function') vq21Ping(); setTimeout(vq21Render, 1800); return; }
-  if (act === 'tab') { vq21Tab = i ? 'map' : 'city'; vq21Picking = false; vq21Arm = ''; SFX.ui(); vq21Render(); $('vq21-body').scrollTop = 0; return; }
+  if (act === 'tab') { vq21Tab = i === 4 ? 'invest' : i === 3 ? 'market' : i === 2 ? 'book' : i ? 'map' : 'city'; vq21Picking = false; vq21Arm = ''; SFX.ui(); vq21Render(); $('vq21-body').scrollTop = 0; return; }
   if (act === 'track') {
     vq21Focus = vq21Focus===i && !vq21ListMode ? -1 : i;
     vq21ListMode=false; SFX.ui(); vq21Render();
@@ -25137,7 +26191,7 @@ function vq21Act(act, i) {
     if (res.ok) { vq21Focus=-1; SFX.ready(); vq21Toast((res.kind === 'a' ? '[[battle]] ยกทัพแล้ว ถึงเวลา ' : '[[shield]] ส่งทัพเสริมแล้ว ถึงเวลา ') + vq21ClockText(res.at) + ' น.' + (res.joint ? ' · นัดพร้อมอีก ' + res.joint + ' ทัพ' : '')); vq21Send = 0; }
   }
   if (act === 'withdraw') { res = vq21Withdraw(i); if (res.ok) { SFX.ui(); vq21Toast('[[return]] ถอนทหาร ' + res.n + ' นายกลับเมืองหลัก' + (res.left ? ' · ค่ายเต็ม อีก ' + res.left + ' นายยังเฝ้าเมืองต่อ' : '')); } }
-  if (act === 'trib') { res = vq21CollectTribute(); if (res.ok) { SFX.win(); vq21Toast('[[tribute]] เก็บส่วย +' + vq21Fmt(res.gold) + ' ทอง'); } }
+  if (act === 'trib') { res = vq21CollectTribute(); if (res.ok) { SFX.win(); vq21Toast('[[tribute]] เก็บส่วย +' + vq21Fmt(res.gold) + ' ทอง เข้าคลังเมือง'); } }
   if (act === 'defend' || act === 'autodef') {
     if (vq21RaidPhase() !== 'here') { vq21Toast('ยังป้องกันเองไม่ได้ตอนนี้'); vq21Render(); return; }
     if (act === 'autodef') { vq21RaidToast(vq21RaidResolve(null)); renderHud(); vq21Render(); return; }
@@ -25213,7 +26267,39 @@ function vq21Act(act, i) {
   }
   if (act === 'upgrade') { res = vq21Upgrade(i); if (res.ok) { SFX.win(); vq21Toast('[[upgrade]] ' + VQ21_BUILDINGS[i].name + ' Lv ' + vq21Box().b[i][0]); } }
   if (act === 'repair') { res = vq21Repair(i); if (res.ok) { SFX.ui(); vq21Toast('[[repair]] ซ่อม' + VQ21_BUILDINGS[i].name + 'แล้ว'); } }
-  if (act === 'tax') { res = vq21CollectTax(); if (res.ok) { SFX.win(); vq21Toast('[[market]] เก็บภาษี +' + vq21Fmt(res.gold) + ' ทอง'); } }
+  if (act === 'donate') { res = vq21Donate(i); if (res.ok) { SFX.buy(); vq21Toast('[[vault]] บริจาค ' + vq21Fmt(res.paid) + ' ทอง · ภาษีหลวง ' + vq21Fmt(res.tax) + ' · เข้าคลังเมือง +' + vq21Fmt(res.net)); } }
+  if (act === 'takeout' && vq21Arm !== 'wd') { vq21Arm = 'wd'; SFX.ui(); vq21Render(); return; }
+  if (act === 'takeout') { vq21Arm = ''; res = vq21TakeOut(i); if (res.ok) { SFX.ui(); vq21Toast('[[coin]] เบิกจากคลังเมืองเข้ากระเป๋าฮีโร่ +' + vq21Fmt(res.n) + ' ทอง'); } }
+  if (act === 'gopet') { vq21Tab = 'city'; vq21Render(); var pe = $('vq21-body').querySelector('.vq21-pets'); if (pe) pe.scrollIntoView({ block: 'start' }); return; }
+  if (act === 'mkb') { res = vq21MkBuy(Math.floor(i / 1000), i % 1000); if (res.ok) { SFX.buy(); vq21Toast('[[market]] ซื้อ' + VQ21_GOODS[Math.floor(i / 1000)].name + ' ' + res.qty + ' หน่วย · จ่ายจากคลังเมือง ' + vq21Fmt(res.cost) + ' ทอง'); } }
+  if (act === 'mks') { var gq = i % 1000; res = vq21MkSell(Math.floor(i / 1000), gq === 999 ? 1e9 : gq); if (res.ok) { SFX.win(); vq21Toast('[[market]] ขาย' + VQ21_GOODS[Math.floor(i / 1000)].name + ' ' + res.qty + ' หน่วย · เข้าคลังเมือง +' + vq21Fmt(res.gain) + ' ทอง (' + (res.profit >= 0 ? 'กำไร ' : 'ขาดทุน ') + vq21Fmt(Math.abs(res.profit)) + ')'); } }
+  if (act === 'peta' || act === 'petb') { res = vq21PetDecide(i, act === 'peta' ? 'a' : 'b'); if (res.ok) { SFX.ui(); vq21Toast('[[scroll]] ' + res.text); } }
+  if (act === 'petq') {
+    var pw = vq21DrillWords(VQ21.PET_Q);
+    if (pw.length < VQ21.PET_Q) { vq21Toast('ต้องเรียนคำศัพท์ในด่านก่อน'); return; }
+    vq21Quiz = { words: pw, i: 0, ok: 0, mode: 'pet', pet: i }; SFX.ui(); vq21Render(); return;
+  }
+  if (act === 'loan' && vq21Arm !== 'ln' + i) { vq21Arm = 'ln' + i; SFX.ui(); vq21Render(); return; }
+  if (act === 'loan') { vq21Arm = ''; res = vq21LoanTake(i); if (res.ok) { SFX.buy(); vq21Toast('[[castle]] กู้ธนาคารหลวง +' + vq21Fmt(res.n) + ' ทองเข้าคลังเมือง · ต้องคืน ' + vq21Fmt(res.owe) + ' ภายใน ' + VQ21.LOAN_DAYS + ' วัน'); } }
+  if (act === 'repay') { res = vq21LoanRepay(i > 0 ? i : undefined); if (res.ok) { SFX.win(); vq21Toast('[[castle]] ' + (res.left ? 'ผ่อนคืน ' + vq21Fmt(res.n) + ' ทอง · เหลือหนี้ ' + vq21Fmt(res.left) : 'คืนเงินกู้ครบ ' + vq21Fmt(res.n) + ' ทอง' + (res.early ? ' ก่อนกำหนด · เครดิต +' + VQ21.CR_EARLY : ''))); } }
+  if (act === 'bond') { res = vq21BondBuy(i); if (res.ok) { SFX.buy(); vq21Toast('[[castle]] ซื้อพันธบัตรหลวง ' + vq21Fmt(res.n) + ' ทอง · ครบ ' + VQ21.BOND_DAYS + ' วันได้ ' + vq21Fmt(res.pay)); } }
+  if (act === 'bondout' && vq21Arm !== 'bd' + i) { vq21Arm = 'bd' + i; SFX.ui(); vq21Render(); return; }
+  if (act === 'bondout') { vq21Arm = ''; res = vq21BondSell(i); if (res.ok) { SFX.ui(); vq21Toast('[[castle]] ถอนพันธบัตรก่อนกำหนด ได้คืน ' + vq21Fmt(res.get) + ' ทอง · ค่าปรับ ' + vq21Fmt(res.fee)); } }
+  if (act === 'farm') { res = vq21FarmBuild(); if (res.ok) { SFX.buy(); vq21Toast('[[food]] สร้างนาข้าวแล้ว −' + vq21Fmt(res.cost) + ' ทองจากคลังเมือง · เริ่มให้ผลพรุ่งนี้'); } }
+  if (act === 'farmsell' && vq21Arm !== 'fs' + i) { vq21Arm = 'fs' + i; SFX.ui(); vq21Render(); return; }
+  if (act === 'farmsell') { vq21Arm = ''; res = vq21FarmSell(i); if (res.ok) { SFX.ui(); vq21Toast('[[food]] ขายนาข้าวคืน +' + vq21Fmt(res.get) + ' ทอง เข้าคลังเมือง'); } }
+  if (act === 'mine') {
+    res = vq21MineCheck();
+    if (res.ok) { var mw = vq21DrillWords(VQ21.MINE_Q); if (mw.length < 4) { vq21Toast('ต้องเรียนคำศัพท์ในด่านก่อน'); return; } vq21Quiz = { words: mw, i: 0, ok: 0, mode: 'mine' }; SFX.ui(); vq21Render(); return; }
+  }
+  if (act === 'mineopen') { res = vq21MineOpen(); if (res.ok) { SFX.win(); vq21Toast('[[gem]] เปิดเหมืองแล้ว −' + vq21Fmt(res.cost) + ' ทอง · ให้แร่ ' + VQ21.MINE_DAYS + ' วัน'); } }
+  if (act === 'minedrop') { res = vq21MineDrop(); if (res.ok) SFX.ui(); }
+  if (act === 'cvdest' || act === 'cvcap' || act === 'cvesc') { if (vq21CvPick) vq21CvPick[act === 'cvdest' ? 'ch' : act === 'cvcap' ? 'cap' : 'esc'] = i; SFX.ui(); vq21Render(); return; }
+  if (act === 'cvgo' && vq21CvPick) {
+    if (i) { var cw = vq21DrillWords(VQ21.CV_Q); if (cw.length < 4) { vq21Toast('ต้องเรียนคำศัพท์ในด่านก่อน'); return; } vq21Quiz = { words: cw, i: 0, ok: 0, mode: 'cv' }; SFX.ui(); vq21Render(); return; }
+    res = vq21CvSend(vq21CvPick.ch, vq21CvPick.cap, vq21CvPick.esc, 0); if (res.ok) { SFX.ready(); vq21Toast(vq21CvToast(res)); }
+  }
+  if (act === 'tax') { vq21Swept = 0; res = vq21CollectTax(); if (res.ok) { SFX.win(); vq21Toast('[[market]] เก็บภาษี +' + vq21Fmt(res.gold) + ' ทอง เข้าคลังเมือง' + (vq21Swept ? ' · ธนาคารหักคืนหนี้ที่เลยกำหนด ' + vq21Fmt(vq21Swept) : '')); } }
   if (res && !res.ok) vq21Toast(VQ21_ERR[res.err] || 'ทำไม่ได้ตอนนี้');
   renderHud();
   vq21Render();
@@ -25289,6 +26375,293 @@ function vq21CitySetup() {
   };
 }
 
+
+/* ══════════ V21.8 E1 · คลังเมือง · สมุดบัญชี (หน้าจอ) ══════════ */
+var VQ21_DONATE = [100, 500, 2000];
+function vq21Signed(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + vq21Fmt(Math.abs(n)); }
+function vq21DonateGross(net) { return Math.ceil(net / (1 - VQ21.DONATE_TAX)); }
+function vq21VaultCard() {
+  var c = vq21Box(), fixed = vq21FixedCost(), run = vq21Runway(), inc = vq21IncomePerDay(), keep = vq21KeepCost();
+  var feed = vq21TotalTroops() > 0 ? vq21FeedCost() : 0;
+  var lvl = run === Infinity || run >= VQ21.RUNWAY[0] ? 'ok' : run >= VQ21.RUNWAY[1] ? 'mid' : 'low';
+  var pct = run === Infinity ? 100 : Math.min(100, run / (VQ21.RUNWAY[0] * 2) * 100);
+  var html = '<div class="vq21-vault ' + lvl + '"><div class="vq21-vh"><b>[[vault]] คลังเมือง</b><span>[[coin]] ' + vq21Fmt(c.tg) + '</span></div>';
+  html += '<div class="vq21-bar vq21-run' + (lvl === 'low' ? ' low' : '') + '" role="img" aria-label="เงินพอใช้"><i style="width:' + pct.toFixed(1) + '%"></i><span>' +
+    (fixed ? 'พอจ่ายรายจ่ายประจำได้อีก ' + run + ' วัน' : 'ยังไม่มีรายจ่ายประจำ') + '</span></div>';
+  html += '<small>รายจ่ายประจำ ' + vq21Fmt(fixed) + ' ทอง/วัน (เลี้ยงดู ' + vq21Fmt(feed) + (keep ? ' + ค่าบำรุง ' + vq21Fmt(keep) : '') + ')' +
+    ' · รายรับประจำราว ' + vq21Fmt(inc) + ' ทอง/วัน (ต้องกดเก็บ) · สุทธิ <b class="' + (inc - fixed < 0 ? 'neg' : 'pos') + '">' + vq21Signed(inc - fixed) + '/วัน</b></small>';
+  if (lvl === 'low' && fixed) html += '<div class="vq21-warn">[[warning]] คลังเมืองใกล้หมด! ถ้าไม่พอจ่ายตอนเที่ยงคืน ทหารจะไม่ได้กิน' + (keep ? ' และกำแพง/ค่ายจะทรุด' : '') + '</div>';
+  var gl = vq21GraceLeft();
+  if (gl) html += '<small class="vq21-note">ช่วงผ่อนผันเหลือ ' + gl + ' วัน: ถ้าคลังไม่พอจ่ายเลี้ยงดู/ค่าบำรุงอัตโนมัติ ระบบจะดึงจากกระเป๋าฮีโร่ให้ หลังจากนั้นต้องเติมคลังเอง</small>';
+  html += '<div class="vq21-row vq21-don"><div><b>บริจาคจากฮีโร่</b><small>ทองจากกระเป๋าฮีโร่เข้าคลังเมือง · หักภาษีหลวง ' + Math.round(VQ21.DONATE_TAX * 100) + '% (บริจาค 100 เข้าคลัง ' + vq21DonateNet(100) + ')</small></div><div class="vq21-btns">';
+  VQ21_DONATE.forEach(function (n) {
+    html += '<button class="btn vq21-sm" data-act="donate" data-i="' + n + '"' + ((save.gold || 0) < n ? ' disabled' : '') + '>' + vq21Fmt(n) + '</button>';
+  });
+  if (fixed && run !== Infinity && run < VQ21.RUNWAY[0]) {
+    var g = vq21DonateGross(fixed * VQ21.RUNWAY[0] - c.tg);
+    html += '<button class="btn btn-primary vq21-sm" data-act="donate" data-i="' + g + '"' + ((save.gold || 0) < g ? ' disabled' : '') + '>ให้พอ ' + VQ21.RUNWAY[0] + ' วัน (' + vq21Fmt(g) + ')</button>';
+  }
+  html += '</div></div>';
+  var wm = vq21WithdrawMax();
+  html += '<div class="vq21-row vq21-don"><div><b>เบิกเข้ากระเป๋าฮีโร่</b><small>' + (c.wd === vq21Day() ? 'วันนี้เบิกไปแล้ว' : 'วันละครั้ง ไม่เกินครึ่งคลัง · ไม่เสียภาษี') + '</small></div>' +
+    (wm > 0 ? '<button class="btn vq21-sm vq21-buy' + (vq21Arm === 'wd' ? ' armed' : '') + '" data-act="takeout" data-i="' + wm + '">' + (vq21Arm === 'wd' ? 'แตะอีกครั้งเพื่อยืนยัน' : 'เบิก ' + vq21Fmt(wm)) + '</button>' : '<span class="vq21-tag">—</span>') + '</div>';
+  return html + '<button class="btn vq21-move" data-act="tab" data-i="2">[[book]] ดูสมุดบัญชีเมือง 7 วัน</button></div>';
+}
+
+function vq21BookView() {
+  var c = vq21Box(), rows = c.lg, today = vq21Day();
+  function v(row, i) { return row && row[i + 1] ? row[i + 1] : 0; }
+  function sum(i) { return rows.reduce(function (s, r) { return s + v(r, i); }, 0); }
+  var todayRow = null;
+  rows.forEach(function (r) { if (r[0] === today) todayRow = r; });
+  var html = '<p class="vq21-intro">สมุดบัญชีบันทึกทองที่ <b>เข้า</b> และ <b>ออก</b> จากคลังเมืองทุกครั้ง แยกเป็น 3 หมวดแบบงบกระแสเงินสดจริง ' +
+    'เพื่อดูว่าเงินของเมืองมาจากไหน และหายไปไหน · เก็บ ' + VQ21.LEDGER_DAYS + ' วันล่าสุด</p>';
+  html += '<div class="vq21-vh vq21-booktop"><b>[[vault]] คลังเมืองตอนนี้</b><span>[[coin]] ' + vq21Fmt(c.tg) + '</span></div>';
+  var nets = [0, 0, 0];
+  html += '<div class="vq21-book"><b>รายการ</b><b class="n">วันนี้</b><b class="n">' + VQ21.LEDGER_DAYS + ' วัน</b>';
+  var help = ['เงินจากการบริหารเมืองปกติ: ภาษี ส่วย ค่าเลี้ยงทหาร ค่าบำรุง', 'ใช้เงินวันนี้เพื่อให้เมืองดีขึ้นในวันหน้า', 'เงินที่เติมเข้ามาหรือเอาออกไปจากคลัง ไม่ได้มาจากการบริหารเมือง'];
+  [0, 1, 2].forEach(function (g) {
+    html += '<em class="vq21-bg">' + VQ21_LG_GROUP[g] + '<small>' + help[g] + '</small></em>';
+    VQ21_LG.forEach(function (d, i) {
+      if (d.g !== g) return;
+      var t = v(todayRow, i) * d.s, w = sum(i) * d.s;
+      nets[g] += w;
+      html += '<span class="l">' + (d.s > 0 ? 'รับ' : 'จ่าย') + ' · ' + d.name + '</span><span class="n ' + (t > 0 ? 'pos' : t < 0 ? 'neg' : '') + '">' + (t ? vq21Signed(t) : '—') +
+        '</span><span class="n ' + (w > 0 ? 'pos' : w < 0 ? 'neg' : '') + '">' + (w ? vq21Signed(w) : '—') + '</span>';
+    });
+    html += '<span class="vq21-bsum">สุทธิหมวด' + VQ21_LG_GROUP[g] + '</span><span class="vq21-bsum"></span><span class="n vq21-bsum ' + (nets[g] < 0 ? 'neg' : 'pos') + '">' + vq21Signed(nets[g]) + '</span>';
+  });
+  var all = nets[0] + nets[1] + nets[2];
+  html += '<span class="vq21-btot">คลังเปลี่ยนไปรวม</span><span class="vq21-btot"></span><span class="n vq21-btot ' + (all < 0 ? 'neg' : 'pos') + '">' + vq21Signed(all) + '</span></div>';
+  // อ่านสมุดให้เด็กเป็นประโยค
+  var don = sum(vq21LgIdx('don'));
+  var lines = [];
+  if (!rows.length) lines.push('ยังไม่มีรายการ — เก็บภาษี เลี้ยงทหาร หรือบริจาคทองเข้าคลัง แล้วกลับมาดูอีกครั้ง');
+  else {
+    if (nets[0] < 0) lines.push('เมืองของเธอ <b>ขาดทุนจากการดำเนินงาน ' + vq21Fmt(-nets[0]) + ' ทอง</b> ใน ' + rows.length + ' วันที่บันทึก' +
+      (don ? ' และอยู่ได้เพราะบริจาคจากฮีโร่ ' + vq21Fmt(don) + ' ทอง' : '') + (sum(vq21LgIdx('loan')) && vq21Box().ln ? (don ? ' กับ' : ' และอยู่ได้เพราะ') + 'เงินกู้ ' + vq21Fmt(sum(vq21LgIdx('loan'))) + ' ทอง (ต้องคืนพร้อมดอกเบี้ย)' : '') + ' · ลองเพิ่มรายรับ (อัปตลาด ยึดเมืองที่ให้ส่วย) หรือลดรายจ่าย');
+    else lines.push('เมืองของเธอ <b>มีกำไรจากการดำเนินงาน ' + vq21Fmt(nets[0]) + ' ทอง</b> — เมืองเลี้ยงตัวเองได้แล้ว');
+    var loss = sum(vq21LgIdx('loss'));
+    var paidInt = sum(vq21LgIdx('int'));
+    if (paidInt) lines.push('จ่ายดอกเบี้ยไป ' + vq21Fmt(paidInt) + ' ทอง — เป็นค่าใช้เงินของคนอื่น ยิ่งเครดิตดี ดอกเบี้ยยิ่งถูก');
+    if (loss) lines.push('เสียทองจากการถูกปล้นหรือภัยพิบัติ ' + vq21Fmt(loss) + ' ทอง · ยิ่งเก็บทองไว้ในคลังมาก ยิ่งเสี่ยงถูกปล้นมาก (คลังช่วยกันได้บางส่วน)');
+  }
+  html += '<div class="vq21-lesson">' + lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>';
+  // รายวัน
+  if (rows.length) {
+    html += '<h3 class="vq21-h">รายวัน</h3><div class="vq21-days"><b>วัน</b><b>เข้า</b><b>ออก</b><b>สุทธิ</b>';
+    rows.forEach(function (r) {
+      var inn = 0, out = 0;
+      VQ21_LG.forEach(function (d, i) { if (d.s > 0) inn += v(r, i); else out += v(r, i); });
+      html += '<span>' + vq21DayName(r[0]) + '</span><span class="pos">+' + vq21Fmt(inn) + '</span><span class="neg">−' + vq21Fmt(out) + '</span><span class="' + (inn - out < 0 ? 'neg' : 'pos') + '">' + vq21Signed(inn - out) + '</span>';
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+function vq21Purse() {
+  var el = $('vq21-gold');
+  if (el) el.innerHTML = vq21Icon('coin') + ' ' + vq21Fmt(save.gold) + (vq21Box().home >= 0 ? ' <span class="vq21-tgchip" title="คลังเมือง">' + vq21Icon('vault') + ' ' + vq21Fmt(vq21Box().tg) + '</span>' : '');
+}
+
+/* ══════════ V21.8 E4 · หน้าตลาด · การ์ดคำร้อง · แผงระหว่างรอทัพ ══════════ */
+var vq21ScrollPet = false;   // หลังที่ปรึกษาตรวจสอบเสร็จ เลื่อนกลับไปที่การ์ดคำร้อง
+function vq21Esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+/* กราฟราคา 7 วัน (ทุก 6 ชม.) คำนวณจาก seed ไม่เก็บในเซฟ */
+function vq21Spark(g, slot) {
+  var n = VQ21.MK_DAYS * 24 / VQ21.MK_SLOT_H, pts = [], lo = Infinity, hi = -Infinity, k, p;
+  for (k = n - 1; k >= 0; k--) { p = vq21MkPrice(g, slot - k); pts.push(p); lo = Math.min(lo, p); hi = Math.max(hi, p); }
+  var W = 120, H = 30, span = Math.max(1, hi - lo);
+  var line = pts.map(function (v, j) { return (j * W / (n - 1)).toFixed(1) + ',' + (H - 2 - (v - lo) / span * (H - 4)).toFixed(1); }).join(' ');
+  return '<svg class="vq21-spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="ราคา 7 วัน ต่ำสุด ' + lo + ' สูงสุด ' + hi + '">' +
+    '<polyline points="' + line + '"/></svg><small class="vq21-lohi">7 วัน: ต่ำสุด ' + lo + ' · สูงสุด ' + hi + '</small>';
+}
+function vq21MarketView() {
+  var c = vq21Box(), slot = vq21MkSlot(), gd = vq21Gd(), room = vq21MkRoom(), next = vq21MkSlotStart(slot + 1);
+  var html = '<div class="vq21-mk-head"><div><b>[[market]] ตลาดสินค้า</b><small>ราคาเปลี่ยนทุก ' + VQ21.MK_SLOT_H + ' ชม. · รอบถัดไป ' + vq21ClockText(next) + ' น. (อีก ' + vq21Left(next - vq21Now()) + ')</small></div>' +
+    '<span>[[vault]] ' + vq21Fmt(c.tg) + '</span></div>';
+  html += '<div class="vq21-bar vq21-store" role="img" aria-label="โกดัง"><i style="width:' + Math.min(100, vq21MkHeld() / Math.max(1, vq21MkStore()) * 100).toFixed(1) + '%"></i><span>โกดัง ' + vq21MkHeld() + '/' + vq21MkStore() + ' หน่วย (อัปเกรดคลังเพื่อขยาย)</span></div>';
+  VQ21_GOODS.forEach(function (d, g) {
+    var info = vq21MkInfo(g, slot), prev = vq21MkPrice(g, slot - 24 / VQ21.MK_SLOT_H), ch = info.p - prev;
+    var buy = vq21MkBuyUnit(g), sell = vq21MkSellUnit(g), avg = vq21MkAvg(g), have = gd[g];
+    html += '<div class="vq21-good"><div class="vq21-gh">' + vq21Icon(d.icon) + '<div><b>' + d.name + '</b> <span class="vq21-price">' + info.p + ' ทอง</span>' +
+      ' <small class="' + (ch > 0 ? 'pos' : ch < 0 ? 'neg' : '') + '">' + (ch > 0 ? '▲ +' : ch < 0 ? '▼ ' : '') + (ch || 'เท่าเมื่อวาน') + (ch ? ' จากเมื่อวาน' : '') + '</small>' +
+      (info.mod > 0 ? '<small class="vq21-why">ราคาสูงขึ้นเพราะ' + d.why + '</small>' : '') + '</div></div>';
+    html += vq21Spark(g, slot);
+    html += '<small>ซื้อหน่วยละ <b>' + buy + '</b> · ขายได้หน่วยละ <b>' + sell + '</b>' +
+      (have ? ' · มี ' + have + ' หน่วย ต้นทุนเฉลี่ย ' + Math.round(avg) + ' · ถ้าขายหมดตอนนี้ <b class="' + (vq21MkSellGain(g, have) - gd[VQ21_GOODS.length + g] >= 0 ? 'pos' : 'neg') + '">' + vq21Signed(vq21MkSellGain(g, have) - gd[VQ21_GOODS.length + g]) + '</b>' : ' · ยังไม่มีในโกดัง') + '</small>';
+    html += '<div class="vq21-btns">';
+    [1, 5, 10].forEach(function (q) { html += '<button class="btn vq21-sm" data-act="mkb" data-i="' + (g * 1000 + q) + '"' + (q > room || vq21MkBuyCost(g, q) > c.tg ? ' disabled' : '') + '>ซื้อ ' + q + '</button>'; });
+    [1, 5].forEach(function (q) { html += '<button class="btn vq21-sm" data-act="mks" data-i="' + (g * 1000 + q) + '"' + (have < q ? ' disabled' : '') + '>ขาย ' + q + '</button>'; });
+    html += '<button class="btn vq21-sm" data-act="mks" data-i="' + (g * 1000 + 999) + '"' + (!have ? ' disabled' : '') + '>ขายหมด</button></div></div>';
+  });
+  html += '<div class="vq21-lesson"><p><b>[[book]] เคล็ดลับพ่อค้า</b></p><p>ซื้อแพงกว่าราคากลาง ขายถูกกว่าราคากลาง (ส่วนต่าง ' + Math.round(VQ21.MK_SPREAD * 100) + '%) ซื้อแล้วขายทันทีจึงขาดทุนเสมอ ต้องรอให้ราคาขึ้นมากกว่าส่วนต่างก่อน</p>' +
+    '<p>ข่าวแผ่นดินบอกทิศทางราคา: มีศึก → เหล็กแพง · มีภัย/โรคระบาด → ข้าวแพง · บ้านเมืองสงบ → ผ้าไหมแพง</p>' +
+    '<p>ของในโกดังไม่ใช่เงินสด ต้องขายก่อนถึงจะเอาไปจ่ายเลี้ยงทหารได้ และถ้าเมืองแตก สินค้าก็ถูกปล้นเหมือนทอง</p></div>';
+  return html;
+}
+function vq21PetCard() {
+  var pt = vq21Pt(), c = vq21Box(), html = '';
+  var next = (vq21PetSlot() + 1) * VQ21.PET_SLOT_H * 3600000 - VQ21.DAY_OFFSET;
+  html += '<div class="vq21-pets"><div class="vq21-vh"><b>[[scroll]] คำร้องชาวเมือง</b><small>' + (pt.length < VQ21.PET_MAX ? 'ใบถัดไป ' + vq21ClockText(next) + ' น.' : 'เต็ม ' + VQ21.PET_MAX + ' ใบ ตอบก่อนถึงจะมีใบใหม่') + '</small></div>';
+  if (!pt.length) html += '<small class="vq21-note">ยังไม่มีคำร้อง · ชาวเมืองยื่นคำร้องทุก ' + VQ21.PET_SLOT_H + ' ชม.</small>';
+  pt.forEach(function (p) {
+    var d = VQ21_PETS[p[1]], left = vq21PetEnds(p) - vq21Now();
+    html += '<div class="vq21-pet"><div class="vq21-gh">' + vq21Icon(d.icon) + '<div><b>' + d.title + '</b><small>' + vq21Esc(d.text) + '</small>' +
+      '<small class="vq21-note">ตอบภายใน ' + vq21Left(left) + ' ไม่งั้นถือว่าปฏิเสธ</small></div></div>';
+    if (p[2] === 2) html += '<div class="vq21-hint">[[sage]] ' + vq21Esc(d.hint(p[0])) + '</div>';
+    else if (p[2] === 1) html += '<small class="vq21-note">ที่ปรึกษาหาข้อมูลไม่ได้ (ตอบถูกไม่ถึง ' + VQ21.PET_REVEAL + ' ข้อ) ต้องตัดสินใจเอง</small>';
+    html += '<div class="vq21-pchoice"><button class="btn btn-primary vq21-sm" data-act="peta" data-i="' + p[0] + '">' + vq21Esc(d.a()) + '</button>' +
+      '<button class="btn vq21-sm" data-act="petb" data-i="' + p[0] + '">' + vq21Esc(d.b) + '</button>' +
+      (p[2] ? '' : '<button class="btn vq21-sm" data-act="petq" data-i="' + p[0] + '">[[book]] ให้ที่ปรึกษาตรวจสอบ (ตอบศัพท์ ' + VQ21.PET_Q + ' ข้อ)</button>') + '</div></div>';
+  });
+  var day = vq21Day(), parts = [];
+  vq21Fx().forEach(function (f) { if (f[0] === 't' && f[3] >= day) parts.push('ภาษี ' + (f[1] > 0 ? '+' : '') + Math.round(f[1] * 100) + '% ' + (f[2] > day ? 'เริ่มอีก ' + (f[2] - day) + ' วัน ' : '') + 'ถึงอีก ' + (f[3] - day) + ' วัน'); });
+  (c.rc || []).forEach(function (r) { parts.push('รอรับเงินคืนจาก' + (VQ21_PETS[r[2]] ? VQ21_PETS[r[2]].title.replace(/ขอ.*|เสนอ.*/, '') : '') + 'ในอีก ' + Math.max(0, r[0] - day) + ' วัน (ยังไม่รู้ว่าจะได้คืนไหม)'); });
+  if (parts.length) html += '<small class="vq21-note">ผลที่ยังมีอยู่: ' + parts.join(' · ') + '</small>';
+  return html + '</div>';
+}
+/* ระหว่างรอทัพ/สายลับ: บอกว่าจะถึงเมื่อไร และมีอะไรให้ทำ */
+function vq21WaitCard() {
+  var c = vq21Box(), now = vq21Now(), soon = Infinity;
+  (c.ms || []).forEach(function (m) { if (m[2] > now) soon = Math.min(soon, m[2]); });
+  if (c.spy && c.spy[1]) soon = Math.min(soon, c.spy[1] === 2 ? c.spy[4] : c.spy[3]);
+  vq21Cv().forEach(function (v) { if (v[3] > now) soon = Math.min(soon, v[3]); });
+  if (soon === Infinity) return '';
+  var todo = [], np = vq21Pt().length;
+  if (np) todo.push('<button class="btn vq21-sm" data-act="gopet">[[scroll]] ตอบคำร้อง ' + np + ' ใบ</button>');
+  todo.push('<button class="btn vq21-sm" data-act="tab" data-i="3">[[market]] ดูราคาตลาด</button>');
+  todo.push('<button class="btn vq21-sm" data-act="tab" data-i="4">[[gem]] ดูโครงการลงทุน</button>');
+  todo.push('<button class="btn vq21-sm" data-act="tab" data-i="2">[[book]] ตรวจบัญชีเมือง</button>');
+  return '<div class="vq21-wait">[[time]] ทัพ/สายลับ/คาราวานถัดไปถึงใน <b>' + vq21Left(soon - now) + '</b> (' + vq21ClockText(soon) + ' น.) · ระหว่างรอ:<div class="vq21-btns">' + todo.join('') + '</div></div>';
+}
+
+/* ══════════ V21.8 E2 · ธนาคารหลวง (เครดิต · เงินกู้ · พันธบัตร) ══════════ */
+var VQ21_GRADE_TEXT = ['ดีเยี่ยม', 'ดี', 'พอใช้', 'เสี่ยง', 'แย่มาก'];
+function vq21BankCard() {
+  var c = vq21Box(), cr = vq21Cr(), gi = vq21GradeIdx(), day = vq21Day(), U = vq21U(), l = c.ln;
+  var html = '<div class="vq21-bank"><div class="vq21-vh"><b>[[castle]] ธนาคารหลวง</b><span class="vq21-grade g' + gi + '">เครดิต ' + vq21Grade() + ' · ' + cr + '/100</span></div>';
+  html += '<div class="vq21-bar vq21-crbar g' + gi + '" role="img" aria-label="เครดิตเมือง ' + cr + '"><i style="width:' + cr + '%"></i><span>' + VQ21_GRADE_TEXT[gi] + (l ? ' · มีหนี้ค้าง กู้เพิ่มไม่ได้' : ' · กู้ได้ถึง ' + vq21Fmt(vq21LoanLimit()) + ' ดอกเบี้ย ' + Math.round(vq21LoanRate() * 100) + '%') + '</span></div>';
+  html += '<small>เครดิตขึ้น +' + VQ21.CR_UP + '/วัน เมื่อไม่ค้างจ่ายและเงินสำรอง ≥ ' + VQ21.CR_SAFE + ' วัน · ค้างจ่ายเลี้ยงดู/ค่าบำรุง −' + VQ21.CR_MISS + '/วัน · กู้แล้วเลยกำหนด −' + VQ21.CR_LATE[0] + ' · คืนก่อนกำหนด +' + VQ21.CR_EARLY + '</small>';
+  if (l) {
+    var owed = l[0] + l[1], left = l[2] - day;
+    html += '<div class="vq21-loan' + (l[3] ? ' late' : '') + '"><b>หนี้ ' + vq21Fmt(owed) + ' ทอง</b> <small>(เงินต้น ' + vq21Fmt(l[0]) + ' + ดอกเบี้ย ' + vq21Fmt(l[1]) + ')</small><br><small>' +
+      (l[3] ? '[[warning]] เลยกำหนดมา ' + l[3] + ' วัน! ดอกเพิ่มวันละ ' + vq21Fmt(Math.round(l[4] * VQ21.LOAN_LATE)) + ' · ภาษีและส่วยถูกหักคืนหนี้ก่อน · เลยครบ ' + VQ21.LOAN_SEIZE + ' วันธนาคารยึดตลาดลด 1 ระดับ'
+        : left > 0 ? 'ครบกำหนดอีก ' + left + ' วัน (ธนาคารหักคลังเองตอนสิ้นวันครบกำหนด · คืนก่อนได้เครดิต +' + VQ21.CR_EARLY + ')' : 'ครบกำหนดวันนี้ ธนาคารจะหักคลังตอนเที่ยงคืน') + '</small><div class="vq21-btns">' +
+      '<button class="btn btn-primary vq21-sm" data-act="repay" data-i="0"' + (c.tg < owed ? ' disabled' : '') + '>คืนทั้งหมด ' + vq21Fmt(owed) + '</button>' +
+      (c.tg > 0 && c.tg < owed ? '<button class="btn vq21-sm" data-act="repay" data-i="' + c.tg + '">ผ่อนเท่าที่มี ' + vq21Fmt(c.tg) + '</button>' : '') + '</div></div>';
+  } else {
+    var lim = vq21LoanLimit(), opts = [];
+    [0.25, 0.5, 1].forEach(function (f) { var n = Math.floor(lim * f / 10) * 10; if (n > 0 && opts.indexOf(n) < 0) opts.push(n); });
+    html += '<div class="vq21-row"><div><b>กู้ฉุกเฉิน</b><small>ระยะ ' + VQ21.LOAN_DAYS + ' วัน · ดอกเบี้ยคิดตอนกู้ ไม่ลดเมื่อคืนก่อน · กู้ได้ทีละก้อน</small></div><div class="vq21-btns">';
+    opts.forEach(function (n) {
+      var q = vq21LoanQuote(n), key = 'ln' + n;
+      html += '<button class="btn vq21-sm' + (vq21Arm === key ? ' btn-primary' : '') + '" data-act="loan" data-i="' + n + '">' +
+        (vq21Arm === key ? 'แตะอีกครั้ง: กู้ ' + vq21Fmt(n) + ' คืน ' + vq21Fmt(q.owe) : 'กู้ ' + vq21Fmt(n) + ' → คืน ' + vq21Fmt(q.owe)) + '</button>';
+    });
+    html += '</div></div>';
+  }
+  /* พันธบัตร */
+  var bd = vq21Bd(), r = vq21BondRange();
+  html += '<div class="vq21-row"><div><b>พันธบัตรหลวง</b><small>ล็อกเงิน ' + VQ21.BOND_DAYS + ' วัน ได้ดอก ' + Math.round(VQ21.BOND_RATE * 100) + '% · <b>ถูกปล้น/ไฟไหม้ไม่ได้</b> · ถอนก่อนเสียค่าปรับ ' + Math.round(VQ21.BOND_EARLY * 100) + '% ไม่ได้ดอก · ไม่นับเป็นเงินสำรอง (ใช้จ่ายทันทีไม่ได้)</small></div>';
+  if (bd.length < VQ21.BOND_SLOTS) {
+    html += '<div class="vq21-btns">';
+    [VQ21.BOND_MIN, 20, VQ21.BOND_MAX].forEach(function (k) { var n = k * U; html += '<button class="btn vq21-sm" data-act="bond" data-i="' + n + '"' + (c.tg < n ? ' disabled' : '') + '>ซื้อ ' + vq21Fmt(n) + '</button>'; });
+    html += '</div>';
+  }
+  html += '</div>';
+  bd.forEach(function (b, i) {
+    var dl = vq21BondDue(b) - day, key = 'bd' + i;
+    html += '<div class="vq21-row vq21-bondrow"><small>พันธบัตร ' + vq21Fmt(b[0]) + ' ทอง · ครบอีก ' + dl + ' วันได้ ' + vq21Fmt(vq21BondPay(b[0])) + '</small>' +
+      '<button class="btn vq21-sm' + (vq21Arm === key ? ' btn-primary' : '') + '" data-act="bondout" data-i="' + i + '">' + (vq21Arm === key ? 'แตะอีกครั้ง: ได้คืน ' + vq21Fmt(vq21BondEarly(b[0])) : 'ถอนก่อน (ได้ ' + vq21Fmt(vq21BondEarly(b[0])) + ')') + '</button></div>';
+  });
+  return html + '</div>';
+}
+
+/* ══════════ V21.8 E3 · หน้าโครงการลงทุน (นาข้าว · เหมือง · คาราวาน) ══════════ */
+var vq21CvPick = null;   // { ch, cap, esc } คาราวานที่กำลังเตรียม
+function vq21Quote(rows) {
+  return '<div class="vq21-quote">' + rows.map(function (r) { return '<span>' + r[0] + '</span><b' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + r[1] + '</b>'; }).join('') + '</div>';
+}
+function vq21FarmCard() {
+  var c = vq21Box(), U = vq21U(), fm = vq21Fm(), day = vq21Day(), cost = vq21FarmCost();
+  var html = '<div class="vq21-proj"><div class="vq21-vh"><b>[[food]] นาข้าว</b><small>' + fm.length + '/' + VQ21.FARM_MAX + ' แปลง</small></div>';
+  html += vq21Quote([['ทุน', vq21Fmt(cost) + ' ทอง'], ['ได้', vq21Fmt(VQ21.FARM_YIELD * U) + ' ทอง/วัน ตลอดไป', 'pos'], ['คืนทุน', VQ21.FARM_COST / VQ21.FARM_YIELD + ' วัน'],
+    ['ความเสี่ยง', 'ต่ำ · เมืองแพ้ศึก/ไฟไหม้ หยุดผลิต ' + VQ21.FARM_PAUSE + ' วัน'], ['ถอนเงิน', 'ขายคืนได้ ' + Math.round(VQ21.FARM_RESALE * 100) + '% (' + vq21Fmt(Math.round(cost * VQ21.FARM_RESALE)) + ')']]);
+  fm.forEach(function (f, i) {
+    var key = 'fs' + i, st = f[1] >= day ? '[[warning]] หยุดผลิตถึงอีก ' + (f[1] - day + 1) + ' วัน' : f[0] >= day ? 'เริ่มให้ผลพรุ่งนี้' : 'ให้ผลแล้ว ' + (day - f[0] - 1) + ' วัน';
+    html += '<div class="vq21-row"><small>แปลงที่ ' + (i + 1) + ' · ' + st + '</small><button class="btn vq21-sm' + (vq21Arm === key ? ' btn-primary' : '') + '" data-act="farmsell" data-i="' + i + '">' +
+      (vq21Arm === key ? 'แตะอีกครั้ง: ขาย ' + vq21Fmt(Math.round(cost * VQ21.FARM_RESALE)) : 'ขายคืน') + '</button></div>';
+  });
+  if (fm.length < VQ21.FARM_MAX) html += '<button class="btn btn-primary vq21-sm" data-act="farm"' + (c.tg < cost ? ' disabled' : '') + '>สร้างนาข้าว ' + vq21Fmt(cost) + ' ทอง</button>';
+  return html + '</div>';
+}
+function vq21MineCard() {
+  var c = vq21Box(), U = vq21U(), m = c.mi, day = vq21Day(), q0 = vq21MineQuote(0), qa = vq21MineQuote(VQ21.MINE_Q);
+  var html = '<div class="vq21-proj"><div class="vq21-vh"><b>[[gem]] สัมปทานเหมือง</b><small>เสี่ยงสูง · ผลตอบแทนสูง</small></div>';
+  if (!m) {
+    html += vq21Quote([['ค่าสำรวจ', vq21Fmt(q0.survey) + ' ทอง (เสียแน่ ไม่ว่าเจอแร่ไหม)'], ['ถ้าเจอแร่', 'เปิดเหมืองอีก ' + vq21Fmt(q0.open) + ' → ได้ ' + vq21Fmt(q0.total) + ' ใน ' + VQ21.MINE_DAYS + ' วัน', 'pos'],
+      ['โอกาสเจอ', Math.round(q0.chance * 100) + '% + ' + Math.round(VQ21.MINE_CHANCE[1] * 100) + '%/ข้อที่ตอบถูก (สูงสุด ' + Math.round(qa.chance * 100) + '%)'],
+      ['ค่าเฉลี่ย', 'ตอบถูก 0 ข้อ ' + vq21Signed(q0.ev) + ' · ถูกครบ ' + vq21Signed(qa.ev), qa.ev > 0 ? 'pos' : ''],
+      ['เงื่อนไข', 'เครดิตเมือง ≥ ' + VQ21.MINE_CR + ' (ตอนนี้ ' + vq21Cr() + ')']]);
+    var chk = vq21MineCheck();
+    html += '<button class="btn btn-primary vq21-sm" data-act="mine"' + (chk.ok ? '' : ' disabled') + '>[[book]] สำรวจ (ตอบศัพท์ ' + VQ21.MINE_Q + ' ข้อ) ' + vq21Fmt(q0.survey) + ' ทอง</button>';
+    if (!chk.ok && chk.err !== 'offline') html += '<small class="vq21-note">' + (VQ21_ERR[chk.err] || '') + '</small>';
+  } else if (m[0] === 1) {
+    html += '<div class="vq21-hint">[[check]] สำรวจเจอสายแร่! เปิดเหมือง ' + vq21Fmt(q0.open) + ' ทอง → ได้ ' + vq21Fmt(q0.total) + ' ใน ' + VQ21.MINE_DAYS + ' วัน (กำไร ' + vq21Fmt(q0.win) + ')<br>' +
+      '<small>ค่าสำรวจที่จ่ายไปแล้วเอาคืนไม่ได้ (ต้นทุนจม) ตัดสินใจจากเงินที่ต้องจ่ายต่อจากนี้กับที่จะได้เท่านั้น</small></div>';
+    html += '<div class="vq21-btns"><button class="btn btn-primary vq21-sm" data-act="mineopen"' + (c.tg < q0.open ? ' disabled' : '') + '>เปิดเหมือง ' + vq21Fmt(q0.open) + '</button>' +
+      '<button class="btn vq21-sm" data-act="minedrop">ไม่เปิด</button></div>';
+  } else {
+    var left = Math.max(0, m[1] + VQ21.MINE_DAYS - day);
+    html += '<div class="vq21-bar vq21-store" role="img" aria-label="แร่ที่เหลือ"><i style="width:' + (left / VQ21.MINE_DAYS * 100).toFixed(1) + '%"></i><span>ให้แร่วันละ ' + vq21Fmt(VQ21.MINE_YIELD * U) + ' ทอง · เหลืออีก ' + left + ' วัน แร่จะหมด</span></div>';
+  }
+  return html + '</div>';
+}
+function vq21CvDests() {
+  var c = vq21Box(), out = [];
+  VQ21_CITIES.forEach(function (x, ch) {
+    if (ch === c.home || vq21OwnIdx(ch) >= 0 || !vq21Np()[ch] || !vq21Cleared(ch)) return;
+    out.push(ch);
+  });
+  return out.sort(function (a, b) { return vq21CvTier(a) - vq21CvTier(b) || Math.abs(a - c.home) - Math.abs(b - c.home); });
+}
+function vq21CvCard() {
+  var c = vq21Box(), U = vq21U(), cv = vq21Cv(), now = vq21Now();
+  var html = '<div class="vq21-proj"><div class="vq21-vh"><b>[[march]] กองคาราวาน</b><small>' + cv.length + '/' + vq21CvSlots() + ' ขบวน' + (vq21CvSlots() < 2 ? ' (ตลาด Lv3 ได้ 2)' : '') + '</small></div>';
+  cv.forEach(function (v) {
+    html += '<div class="vq21-row"><small>ไป' + VQ21_CITIES[v[0]].name + ' ทุน ' + vq21Fmt(v[1]) + (v[5] ? ' · คุ้มกัน ' + v[5] + ' นาย' : '') + ' · เสี่ยง ' + v[7] / 10 + '%</small><small>กลับ ' + vq21ClockText(v[3]) + ' น. (อีก ' + vq21Left(v[3] - now) + ')</small></div>';
+  });
+  if (cv.length >= vq21CvSlots()) return html + '</div>';
+  var dests = vq21CvDests();
+  if (!dests.length) return html + '<small class="vq21-note">ยังไม่มีเมืองปลายทาง ผ่านบทอื่นในด่านก่อน</small></div>';
+  var p = vq21CvPick && dests.indexOf(vq21CvPick.ch) >= 0 ? vq21CvPick : (vq21CvPick = { ch: dests[0], cap: Math.min(10 * U, Math.max(U, Math.floor(c.tg / 2))), esc: 0 });
+  html += '<div class="vq21-cvpick"><small>ปลายทาง</small><div class="vq21-btns">';
+  dests.slice(0, 8).forEach(function (ch) {
+    var hostile = vq21Hostile(vq21NpcOwner(ch));
+    html += '<button class="btn vq21-sm' + (p.ch === ch ? ' btn-primary' : '') + '" data-act="cvdest" data-i="' + ch + '"' + (hostile ? ' disabled title="ลอร์ดเมืองนี้ไม่รับคาราวานของเรา"' : '') + '>' + VQ21_CITIES[ch].name + ' · ' + VQ21_ROUTES[vq21CvTier(ch)].name + '</button>';
+  });
+  html += '</div><small>ทุน (สูงสุด ' + vq21Fmt(VQ21.CV_MAX_U * U) + ')</small><div class="vq21-btns">';
+  [5, 10, VQ21.CV_MAX_U].forEach(function (k) { var n = k * U; html += '<button class="btn vq21-sm' + (p.cap === n ? ' btn-primary' : '') + '" data-act="cvcap" data-i="' + n + '"' + (c.tg < n ? ' disabled' : '') + '>' + vq21Fmt(n) + '</button>'; });
+  html += '</div><small>ทหารคุ้มกัน (ทุก ' + VQ21.CV_ESC[0] + ' นาย ลดเสี่ยง ' + Math.round(VQ21.CV_ESC[1] * 100) + '% · ไม่อยู่เฝ้าเมืองและยังกินค่าเลี้ยง)</small><div class="vq21-btns">';
+  [0, 50, 100].forEach(function (n) { html += '<button class="btn vq21-sm' + (p.esc === n ? ' btn-primary' : '') + '" data-act="cvesc" data-i="' + n + '"' + (n > c.t[0] ? ' disabled' : '') + '>' + n + ' นาย</button>'; });
+  html += '</div>';
+  var q = vq21CvQuote(p.ch, p.cap, p.esc, 0), qa = vq21CvQuote(p.ch, p.cap, p.esc, VQ21.CV_Q);
+  html += vq21Quote([['เส้นทาง', q.route.name + ' · ไปกลับ ' + q.hours + ' ชม. (เงินถูกล็อกระหว่างเดินทาง)'],
+    ['กำไรถ้าถึง', Math.round(q.lo * 100) + '% ถึง ' + Math.round(q.hi * 100) + '% (ต่อรองถูกครบ +' + Math.round(VQ21.CV_Q * VQ21.CV_QBONUS * 100) + '%)', 'pos'],
+    ['ถูกปล้น', Math.round(q.risk * 1000) / 10 + '% เสียทุน ' + VQ21.CV_ROB[0] * 100 + '-' + VQ21.CV_ROB[1] * 100 + '%' + (q.pact ? ' · มีสัญญา เสี่ยงครึ่งเดียว' : '') + (q.war ? ' · วันนี้มีข่าวศึก +' + VQ21.CV_WAR * 100 + '%' : ''), q.risk > 0.1 ? 'neg' : ''],
+    ['ค่าเฉลี่ย', vq21Signed(q.ev) + ' ทอง (ต่อรองถูกครบ ' + vq21Signed(qa.ev) + ')'], ['แย่สุด', 'เสียทุนทั้งหมด ' + vq21Fmt(p.cap), 'neg']]);
+  var chk = vq21CvCheck(p.ch);
+  html += '<div class="vq21-btns"><button class="btn btn-primary vq21-sm" data-act="cvgo" data-i="1"' + (chk.ok && c.tg >= p.cap ? '' : ' disabled') + '>[[book]] ต่อรองราคา (ตอบศัพท์ ' + VQ21.CV_Q + ' ข้อ) แล้วออกเดินทาง</button>' +
+    '<button class="btn vq21-sm" data-act="cvgo" data-i="0"' + (chk.ok && c.tg >= p.cap ? '' : ' disabled') + '>ออกเดินทางเลย</button></div></div>';
+  return html + '</div>';
+}
+function vq21InvestView() {
+  return '<div class="vq21-lesson"><p><b>[[book]] เลือกโครงการลงทุน</b></p><p>ดูให้ครบ 4 อย่าง: <b>ได้คืนเท่าไร</b> · <b>เสี่ยงแค่ไหน</b> · <b>กี่วันคืนทุน</b> · <b>เงินถูกล็อกนานเท่าไร</b> ' +
+    'ผลตอบแทนสูงมักมาพร้อมความเสี่ยงสูง และเงินที่ลงทุนไปแล้วเอามาจ่ายเลี้ยงทหารไม่ได้ทันที</p></div>' + vq21FarmCard() + vq21MineCard() + vq21CvCard();
+}
+function vq21CvToast(r) { return '[[march]] คาราวานออกเดินทางแล้ว · กลับ ' + vq21ClockText(r.at) + ' น. · เสี่ยงถูกปล้น ' + Math.round(r.quote.risk * 1000) / 10 + '%'; }
 
 vq21CitySetup();
 /* V21_CITY_END */
