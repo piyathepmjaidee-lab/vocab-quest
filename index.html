@@ -12814,6 +12814,19 @@ var V11Gear = (function () {
   var icons = ['🪄', '🛡️', '🔮'];
   var catalog = {};
   var MAX_PLUS = 5, FORGE_MIN = 2;
+  // V22 (16 Dec 2026): a new chapter's set should beat a well-forged old one. Forging is now +5% of the base stat
+  // per level (was 12%, at least +2), and ATK/HP grow 13% a chapter from chapter 4 on (was 1 + chapter/3, which
+  // flattened to +4% late). DEF keeps the old curve: it is a share of damage cut and is capped at 60%.
+  var FORGE_RATE = .05, CH_STEP = 1.13, CH_KNEE = 3;
+  function legacyPower(ci) { return 1 + ci / 3; }
+  function chapterPower(ci) { return ci <= CH_KNEE ? legacyPower(ci) : Math.max(legacyPower(ci), legacyPower(CH_KNEE) * Math.pow(CH_STEP, ci - CH_KNEE)); }
+  function chapterItem(chapter, ci, slot, si, rank) {
+    var power = chapterPower(ci) * (rank + 1), guard = legacyPower(ci) * (rank + 1);
+    return {id:'ch' + ci + '-' + slot + '-' + rank, chapter:ci, slot:slot, rank:rank, tier:ci, icon:icons[si], name:chapter.items[si],
+      atk:Math.round((slot === 'weapon' ? power * 3 : slot === 'charm' ? power : 0) * chapter.atk),
+      hp:Math.round((slot === 'armor' ? power * 18 : slot === 'charm' ? power * 6 : 0) * chapter.hp),
+      def:slot === 'armor' ? Math.max(1, Math.round(guard * chapter.def)) : 0};
+  }
   var chapters = [
     {name:'กรีนเวล',set:'แสงแรกแห่งทุ่งหญ้า',items:['คทาแอปเปิลทอง','เกราะโคลเวอร์','จี้หยดแสงแรก'],focus:'สมดุลสำหรับนักผจญภัย',atk:1,hp:1,def:1},
     {name:'ซิลวา',set:'ผู้พิทักษ์หิ่งห้อย',items:['คทารากกระซิบ','เกราะเถาวัลย์โบราณ','ตะเกียงหิ่งห้อย'],focus:'พลังชีวิตสูง',atk:.9,hp:1.2,def:1},
@@ -12840,11 +12853,7 @@ var V11Gear = (function () {
   chapters.forEach(function(chapter,ci){
     slots.forEach(function(slot,si){
       rarities.forEach(function(rarity,rank){
-        var id='ch'+ci+'-'+slot+'-'+rank, power=(1+ci/3)*(rank+1);
-        catalog[id]={id:id,chapter:ci,slot:slot,rank:rank,tier:ci,icon:icons[si],name:chapter.items[si],
-          atk:Math.round((slot==='weapon'?power*3:slot==='charm'?power:0)*chapter.atk),
-          hp:Math.round((slot==='armor'?power*18:slot==='charm'?power*6:0)*chapter.hp),
-          def:slot==='armor'?Math.max(1,Math.round(power*chapter.def)):0};
+        var item=chapterItem(chapter,ci,slot,si,rank); catalog[item.id]=item;
       });
     });
   });
@@ -12861,19 +12870,30 @@ var V11Gear = (function () {
     var plus = {}, mats = {};
     if (raw.plus && typeof raw.plus === 'object') owned.forEach(function (id) { var n = raw.plus[id]; if (Number.isInteger(n) && n > 0) plus[id] = Math.min(MAX_PLUS, n); });
     if (raw.mats && typeof raw.mats === 'object') Object.keys(raw.mats).forEach(function (id) { var n = raw.mats[id]; if (Object.hasOwn(catalog, id) && Number.isInteger(n) && n > 0) mats[id] = Math.min(99, n); });
-    return {owned:owned, equipped:equipped, dry:Number.isInteger(raw.dry) ? Math.max(0, Math.min(4, raw.dry)) : 0, plus:plus, mats:mats};
+    // V22: levels forged before the forge change keep their old bonus (lp = legacy plus). A box that has never been
+    // through V22 (no fv) records every level it already has; afterwards lp only ever shrinks to match plus.
+    var lp = {}, oldBox = raw.fv !== 2;
+    Object.keys(plus).forEach(function (id) {
+      var n = oldBox ? plus[id] : raw.lp && raw.lp[id];
+      if (Number.isInteger(n) && n > 0) lp[id] = Math.min(plus[id], n);
+    });
+    return {owned:owned, equipped:equipped, dry:Number.isInteger(raw.dry) ? Math.max(0, Math.min(4, raw.dry)) : 0, plus:plus, mats:mats, lp:lp, fv:2};
   }
-  // Each forge level adds 12% of the base stat, never less than +2 for every stat the item has.
-  function forged(item, level) {
+  // V22 step: 5% of the base stat a level, at least +1 for ATK/HP so every strike shows. DEF (a % of damage cut)
+  // takes 5% over all new levels together, rounded, with no minimum.
+  function forgeStep(base, k, levels) { return levels <= 0 ? 0 : k === 'def' ? Math.round(base * FORGE_RATE * levels) : Math.max(1, Math.round(base * FORGE_RATE)) * levels; }
+  // Each forge level adds 5% of the base stat (V22). Levels forged before V22 (legacy) keep the old step:
+  // 12% of the base stat, never less than +2.
+  function forged(item, level, legacy) {
     if (!item) return null;
     level = Math.max(0, Math.min(MAX_PLUS, level || 0));
     if (!level) return item;
-    var up = Object.assign({}, item);
-    ['atk','hp','def'].forEach(function (k) { up[k] = item[k] ? item[k] + Math.max(FORGE_MIN, Math.round(item[k] * .12)) * level : 0; });
+    var old = Math.max(0, Math.min(level, legacy || 0)), up = Object.assign({}, item);
+    ['atk','hp','def'].forEach(function (k) { up[k] = item[k] ? item[k] + Math.max(FORGE_MIN, Math.round(item[k] * .12)) * old + forgeStep(item[k], k, level - old) : 0; });
     up.plus = level;
     return up;
   }
-  function gearOf(g, id) { return id && catalog[id] ? forged(catalog[id], g.plus && g.plus[id]) : null; }
+  function gearOf(g, id) { return id && catalog[id] ? forged(catalog[id], g.plus && g.plus[id], g.lp && g.lp[id]) : null; }
   function forgeCost(item, level) { return Math.round(40 * (1 + item.tier * .5) * (item.rank + 1) * (level + 1)); }
   // What forging this item needs next: null when maxed.
   function forgeNext(g, id) {
@@ -12891,8 +12911,8 @@ var V11Gear = (function () {
   // Full chapter set (weapon + armor + charm of one chapter, any rarity): bonus follows the chapter's
   // focus and grows with the LOWEST rarity worn, so upgrading the weakest piece raises the bonus.
   function setBonusFor(c, rank) {
-    var ch = chapters[c], p = (1 + c / 3) * (rank + 1);
-    return {chapter:c, rank:rank, atk:Math.round(2 * p * ch.atk), hp:Math.round(10 * p * ch.hp), def:Math.max(1, Math.round(p * ch.def))};
+    var ch = chapters[c], p = chapterPower(c) * (rank + 1), guard = legacyPower(c) * (rank + 1);
+    return {chapter:c, rank:rank, atk:Math.round(2 * p * ch.atk), hp:Math.round(10 * p * ch.hp), def:Math.max(1, Math.round(guard * ch.def))};
   }
   function setBonus(g, equipped) {
     equipped = equipped || g.equipped;
@@ -12963,7 +12983,7 @@ var V11Gear = (function () {
     slots.forEach(function (slot) { if (top[slot] && top[slot] !== g.equipped[slot]) out[slot] = top[slot]; });
     return out;
   }
-  return {slots:slots, labels:labels, rarities:rarities, chapters:chapters, catalog:catalog, clean:clean, stats:stats, award:award, score:score, best:best, upgrades:upgrades, power:power, swap:swap, bestLoadout:bestLoadout, setBonus:setBonus, setBonusFor:setBonusFor, setProgress:setProgress, MAX_PLUS:MAX_PLUS, forged:forged, gearOf:gearOf, forgeNext:forgeNext, forge:forge};
+  return {slots:slots, labels:labels, rarities:rarities, chapters:chapters, catalog:catalog, clean:clean, stats:stats, award:award, score:score, best:best, upgrades:upgrades, power:power, swap:swap, bestLoadout:bestLoadout, setBonus:setBonus, setBonusFor:setBonusFor, setProgress:setProgress, MAX_PLUS:MAX_PLUS, chapterItem:chapterItem, chapterPower:chapterPower, forged:forged, gearOf:gearOf, forgeNext:forgeNext, forge:forge};
 })();
 function v11Box() { save.gear11 = V11Gear.clean(save.gear11); return save.gear11; }
 function v11Bonus(key) { return save ? V11Gear.stats(v11Box())[key] : 0; }
@@ -13078,7 +13098,7 @@ function v11ForgeMarkup(g, id) {
   if (!next) return '<div class="v11-forge is-max"><span class="v11-pips">' + pips + '</span><small>ตีบวกเต็มขั้น +' + V11Gear.MAX_PLUS + ' แล้ว</small></div>';
   var gold = save.gold || 0, ready = next.have >= 1 && gold >= next.gold;
   var why = next.have < 1 ? 'ต้องมีของซ้ำ 1 ชิ้น (ดรอปชิ้นนี้อีกครั้ง)' : gold < next.gold ? 'ทองไม่พอ · ขาดอีก ' + (next.gold - gold) : 'ใช้วัตถุดิบ 1 · 💰 ' + next.gold;
-  var preview = V11Gear.forged(V11Gear.catalog[id], next.level), now = V11Gear.gearOf(g, id);
+  var preview = V11Gear.forged(V11Gear.catalog[id], next.level, g.lp && g.lp[id]), now = V11Gear.gearOf(g, id);
   return '<div class="v11-forge' + (ready ? ' is-ready' : '') + '"><span class="v11-pips" aria-label="ตีบวก +' + level + ' จาก ' + V11Gear.MAX_PLUS + '">' + pips + '</span><small>วัตถุดิบ ×' + next.have + ' · ' + why + '</small>' +
     (ready ? '<p class="v11-compare">' + v11DeltaChips(preview, now) + '</p>' : '') +
     '<button class="v11-forge-btn" data-forge="' + id + '" ' + (ready ? '' : 'disabled') + '>🔨 ตีบวก +' + next.level + ' · 💰' + next.gold + '</button></div>';
@@ -13281,6 +13301,14 @@ var V11Combat = {
   // Campaign danger by zone. Gentler than the legacy zoneThreat (.78 -> 1.75) and no +1.8%/level on top:
   // monsters follow the build directly now, so the old slopes made late chapters a pure defence check.
   THREAT_BASE: .85, THREAT_SLOPE: .006,
+  // V22 (16 Dec 2026): chapters behind the furthest one reached see the build at a lower level (save.lv x old boss
+  // level / furthest boss level), so levelling up makes old areas easier. The current chapter is unchanged.
+  EASE_FROM: 1,        // chapters behind the furthest before easing starts (1 = the previous chapter already eases)
+  seenLevel: function (lv, region, frontier) {
+    if (region > frontier - V11Combat.EASE_FROM) return lv;
+    var boss = function (r) { return V11Combat.profile(r, 1, 0, true, false).level; };
+    return Math.max(boss(region), Math.min(lv, Math.round(lv * boss(region) / boss(frontier))));
+  },
   threat: function (zone) { return V11Combat.THREAT_BASE + Math.min(zone || 0, 65) * V11Combat.THREAT_SLOPE; },
   profile: function (region, local, stage, boss, mini) {
     region = Math.max(0, Math.min(9, region)); local = Math.max(0, Math.min(1, local));
@@ -13350,19 +13378,32 @@ var V11Combat = {
   }
 };
 var v11LastHits = 0;
+// Furthest chapter the player has reached: the zone after the last one with cleared stages (that zone once fully cleared).
+function v11Frontier() {
+  var top = 0;
+  for (var z = 0; z < ZONE_COUNT; z++) if (clearedStages(z) > 0) top = z;
+  if (clearedStages(top) >= STAGES && top + 1 < ZONE_COUNT) top++;
+  return atlasRegion(top);
+}
+// Share of the build that monsters in zone z see (1 = all of it): base attack at the seen level over the real one.
+function v11Ease(z) {
+  var lv = V11Combat.seenLevel(save.lv, atlasRegion(z), v11Frontier());
+  return lv >= save.lv ? {lv:save.lv, f:1} : {lv:lv, f:(12 + (lv - 1) * 3) / baseAtk()};
+}
 function v11Area(z, s, boss, mini) {
   var region=atlasRegion(z), zones=atlasZones(region), index=zones.indexOf(z);
   return V11Combat.profile(region, index/Math.max(1,zones.length-1), s, boss, mini);
 }
-function v11GearlessHit() {
+function v11GearlessHit(f) {
   var total=atk(), gear=v11Bonus('atk');
-  return total>0 ? expectedHit()*(total-gear)/total : 0;
+  return total>0 ? expectedHit()*(total-gear)/total*(f||1) : 0;
 }
 // The build as the monsters see it: everything the player earned except equipment.
-function v11Snapshot() {
+function v11Snapshot(ease) {
+  ease = ease || {lv:save.lv, f:1};
   var pet=activePet(), sp=pet&&PETS[pet.sp]?PETS[pet.sp].skill.bonus:{}, ev=petEvery(pet), cls=currentClass();
   var gauge=20+sk('gauge')*4+classBonus('gauge')+Math.round(petBonus('gauge')), scale=petBeastScale(ev);
-  return {lv:save.lv, atk:atk()-v11Bonus('atk'), hpRatio:(maxHp()-v11Bonus('hp'))/(100+(save.lv-1)*14),
+  return {lv:ease.lv, atk:(atk()-v11Bonus('atk'))*ease.f, hpRatio:(maxHp()-v11Bonus('hp'))/(100+(save.lv-1)*14),
     def:Math.min(.6,sv('def')*.02), dr:classBonus('dr'), dodge:dodgeRate(),
     tough:sk('tough'), ward:sk('ward'), brace:sk('brace'), regen:sk('regen'), aegis:sk('aegis'), fort:sk('k_fort'),
     recall:sk('recall')+classBonus('freeMiss'), bulwark:sk('bulwark'), secondwind:sk('secondwind'), stand:sk('k_stand'), glass:sk('k_glass'),
@@ -13372,13 +13413,14 @@ function v11Snapshot() {
 }
 function v11Scale(z) {
   var region=atlasRegion(z), zones=atlasZones(region);
-  return V11Combat.scaling(v11Snapshot(), region, zones.indexOf(z)/Math.max(1,zones.length-1), z);
+  return V11Combat.scaling(v11Snapshot(v11Ease(z)), region, zones.indexOf(z)/Math.max(1,zones.length-1), z);
 }
 function v11MonsterHp(z,s,boss,mini,poolSize) {
   if (v8Practice) return monsterHp(poolSize, boss);
   var hits = boss ? V11Combat.BOSS_HITS : monsterHits(poolSize, false);
   v11LastHits = Math.round((boss && mini ? hits*V11Combat.MINI_HP : hits) * V11Combat.HP_MUL);
-  var hp = V11Combat.hp(v11Area(z,s,boss,mini).level, hits, v11GearlessHit(), baseAtk()*AVG_DMG_MUL, boss, mini);
+  var ease = v11Ease(z);
+  var hp = V11Combat.hp(v11Area(z,s,boss,mini).level, hits, v11GearlessHit(ease.f), baseAtk()*AVG_DMG_MUL*ease.f, boss, mini);
   return Math.round(hp * v11Scale(z).hpMul);
 }
 function v11CombatInit() {
@@ -20723,11 +20765,9 @@ Object.keys(VQ2_PEOPLE).forEach(function (k) { STORY_PEOPLE[k] = VQ2_PEOPLE[k]; 
     G.chapters.push(chapter);
     G.slots.forEach(function (slot, si) {
       G.rarities.forEach(function (rarity, rank) {
-        var id = 'ch' + ci + '-' + slot + '-' + rank, power = (1 + ci / 3) * (rank + 1);
-        G.catalog[id] = {id: id, chapter: ci, slot: slot, rank: rank, tier: ci, icon: icons[si], name: chapter.items[si],
-          atk: Math.round((slot === 'weapon' ? power * 3 : slot === 'charm' ? power : 0) * chapter.atk),
-          hp: Math.round((slot === 'armor' ? power * 18 : slot === 'charm' ? power * 6 : 0) * chapter.hp),
-          def: slot === 'armor' ? Math.max(1, Math.round(power * chapter.def)) : 0};
+        // V22: same item formula as v11-loot.js (chapter curve lives in V11Gear.chapterItem)
+        var item = G.chapterItem(chapter, ci, slot, si, rank);
+        G.catalog[item.id] = item;
       });
     });
   });
