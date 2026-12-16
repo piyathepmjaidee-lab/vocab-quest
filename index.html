@@ -23134,7 +23134,8 @@ function vq21Settle() {
 function vq21MarchFrom(m) { return m && typeof m[4] === 'number' && m[4] >= 0 ? m[4] : -1; }
 /* รวมทหารของทัพที่ตรงเงื่อนไข · f(m) คืน true = นับ */
 function vq21MsSum(f) { var n = 0; vq21Box().ms.forEach(function (m) { if (f(m)) n += m[1]; }); return n; }
-function vq21Marching() { return vq21MsSum(function (m) { return vq21MarchFrom(m) < 0; }); }
+/* ทหารของเมืองหลักที่อยู่นอกค่าย (ทัพที่ยกออกไป + คุ้มกันคาราวาน V21.8a) ยังจองที่ในค่าย กลับมาแล้วต้องมีที่อยู่ */
+function vq21Marching() { return vq21MsSum(function (m) { return vq21MarchFrom(m) < 0; }) + vq21CvTroops(); }
 /* ทัพที่ออกจากเมืองนี้อยู่ (−1 = เมืองหลัก) · เมืองละ 1 ทัพ */
 function vq21MarchOf(from) { var ms = vq21Box().ms; for (var i = 0; i < ms.length; i++) if (vq21MarchFrom(ms[i]) === from) return ms[i]; return null; }
 /* ทัพบุกของเราที่กำลังมุ่งหน้าไปเมือง ch (ให้ทัพใหม่นัดถึงพร้อมกันได้) */
@@ -23590,6 +23591,33 @@ function vq21Withdraw(ch) {
   return { ok: true, n: n, left: c.own[k][1] };
 }
 
+/* V21.8a ถอนทหารที่มาจากเมืองขึ้น dest กลับเมืองเดิมทันที (เหมือนถอนกลับเมืองหลัก) · ได้ไม่เกินที่มาจากเมืองนั้นและที่ว่างของเมืองนั้น
+   o[6] = [[เมืองต้นทาง, จำนวน]] บันทึกตอนยึด · ย้ายทหารข้ามเมืองอื่นยังต้องยกทัพเสริม (มีเวลาเดิน) */
+function vq21OwnOrigins(o) { return Array.isArray(o[6]) ? o[6].filter(function (e) { return e[1] > 0 && vq21OwnIdx(e[0]) >= 0; }) : []; }
+function vq21WithdrawCap(ch, dest) {
+  var c = vq21Box(), k = vq21OwnIdx(ch), d = vq21OwnIdx(dest);
+  if (k < 0 || d < 0) return 0;
+  var e = vq21OwnOrigins(c.own[k]).filter(function (x) { return x[0] === dest; })[0];
+  return e ? Math.max(0, Math.min(e[1], c.own[k][1], vq21OwnRoom(c.own[d]))) : 0;
+}
+function vq21WithdrawTo(ch, dest) {
+  var c = vq21Box(), k = vq21OwnIdx(ch), d = vq21OwnIdx(dest);
+  if (!vq21Ready()) return { ok: false, err: 'offline' };
+  if (k < 0 || d < 0 || !vq21OwnOrigins(c.own[k]).some(function (x) { return x[0] === dest; })) return { ok: false, err: 'bad' };
+  if (c.own[k][1] <= 0) return { ok: false, err: 'troops' };
+  var n = vq21WithdrawCap(ch, dest);
+  if (n <= 0) return { ok: false, err: 'cap' };
+  var o = c.own[k];
+  vq21OwnMix(c.own[d], n, vq21OwnX(o).k);
+  o[1] -= n;
+  o[6].forEach(function (x) { if (x[0] === dest) x[1] -= n; });
+  o[6] = o[6].filter(function (x) { return x[1] > 0; });
+  if (!o[6].length) o.length = 6;
+  vq21Log('ถอนทหาร ' + n + ' นายจาก' + VQ21_CITIES[ch].name + 'กลับ' + VQ21_CITIES[dest].name);
+  vq21Touch();
+  return { ok: true, n: n, left: o[1] };
+}
+
 /* ตัดสินศึก (ใช้ซ้ำในเฟส 6) · คืน { win, r, atkLoss, defLoss } เป็นสัดส่วนที่เสีย */
 function vq21Battle(atk, def, n) {
   var r = atk / Math.max(1, def) * (VQ21.LUCK_LO + (VQ21.LUCK_HI - VQ21.LUCK_LO) * vq21Rand(n, 1));
@@ -23659,7 +23687,9 @@ function vq21Resolve(grp) {
     var sk = left > 0 ? Math.round(ks / left) : skOf(grp[0]);   // ฝีมือเมืองใหม่ = เฉลี่ยตามผู้รอดของแต่ละทัพ
     vq21Np()[ch] = null;                           // เมืองนี้ไม่ใช่ NPC แล้ว · เมืองขึ้นของเมืองนี้เป็นอิสระ
     vq21NpcFixOwners();
-    c.own.push([ch, left, vq21Day(), 0, 0, vq21OwnFresh(sk)]);
+    var org = [];                                  // V21.8a ทัพจากเมืองขึ้นที่ร่วมยึด จำไว้ว่ามาจากไหน กี่นาย (ถอนกลับเมืองเดิมได้)
+    grp.forEach(function (m, i) { var f = vq21MarchFrom(m); if (f >= 0 && lefts[i] > 0) { var e = org.filter(function (x) { return x[0] === f; })[0]; if (e) e[1] += lefts[i]; else org.push([f, lefts[i]]); } });
+    c.own.push([ch, left, vq21Day(), 0, 0, vq21OwnFresh(sk)].concat(org.length ? [org] : []));
     vq21WorldNews(vq21Day(), 'เจ้าเมือง' + (save.name || 'ผู้กล้า') + 'ยกทัพยึด' + vq21Short(ch) + 'ได้', 1);
     vq21Log('🚩 ' + who + 'ยึด' + name + 'ได้! ' + vq21Intel(b.r) + ' · เสียทหาร ' + (sent - left) + ' นาย · เหลือเฝ้าเมือง ' + left + ' นาย');
   } else {
@@ -25274,7 +25304,7 @@ var VQ21_ERR = {
   crlow: 'เครดิตเมืองต้องถึง ' + VQ21.MINE_CR + ' ก่อนธนาคารให้สัมปทานเหมือง',
   cvfull: 'คาราวานออกครบทุกขบวนแล้ว',
   cvhostile: 'ลอร์ดเมืองนี้ไม่รับคาราวานของเรา (เคยทรยศสัญญา)',
-  troops: 'ทหารในเมืองไม่พอคุ้มกัน',
+  troops: 'ทหารไม่พอ',
   bondfull: 'ถือพันธบัตรได้พร้อมกัน ' + VQ21.BOND_SLOTS + ' ใบ',
   locked: 'ต้องผ่านบอสของบทนี้ก่อน',
   gold: 'ทองในกระเป๋าฮีโร่ไม่พอ',
@@ -26012,6 +26042,10 @@ function vq21TargetView(ch) {
     html += '<button class="btn btn-primary vq21-move" data-act="march" data-i="' + ch + '">' +
       (oi < 0 ? '[[battle]] ยกทัพบุก' + (mates.length && vq21Join ? ' (นัดพร้อมกัน)' : '') : '[[shield]] ส่งไปเสริมกำลัง') + '</button>';
   }
+  if (oi >= 0 && c.own[oi][1] > 0) vq21OwnOrigins(c.own[oi]).forEach(function (e) {   // V21.8a ทัพจากเมืองขึ้นที่ร่วมยึด ถอนกลับเมืองเดิม
+    var wn = vq21WithdrawCap(ch, e[0]);
+    html += '<button class="btn vq21-move" data-act="wdto" data-i="' + (ch * 100 + e[0]) + '"' + (wn ? '' : ' disabled') + '>[[return]] ถอนทหารที่มาจาก' + VQ21_CITIES[e[0]].name + 'กลับเมืองเดิม (' + (wn ? 'ได้ ' + wn + ' จาก ' + e[1] + ' นาย' : 'เมืองนั้นค่ายเต็ม') + ')</button>';
+  });
   if (oi >= 0 && c.own[oi][1] > 0) html += '<button class="btn vq21-move" data-act="withdraw" data-i="' + ch + '">[[return]] ถอนทหารเฝ้ากลับเมืองหลัก (ได้เท่าที่ค่ายว่าง ' + vq21Fmt(vq21Room()) + ' ที่)</button>';
   return html + '</div>';
 }
@@ -26190,6 +26224,7 @@ function vq21Act(act, i) {
     res = vq21March(i, vq21Send, vq21From, vq21Join);
     if (res.ok) { vq21Focus=-1; SFX.ready(); vq21Toast((res.kind === 'a' ? '[[battle]] ยกทัพแล้ว ถึงเวลา ' : '[[shield]] ส่งทัพเสริมแล้ว ถึงเวลา ') + vq21ClockText(res.at) + ' น.' + (res.joint ? ' · นัดพร้อมอีก ' + res.joint + ' ทัพ' : '')); vq21Send = 0; }
   }
+  if (act === 'wdto') { res = vq21WithdrawTo(Math.floor(i / 100), i % 100); if (res.ok) { SFX.ui(); vq21Toast('[[return]] ถอนทหาร ' + res.n + ' นายกลับ' + VQ21_CITIES[i % 100].name + 'แล้ว'); } }
   if (act === 'withdraw') { res = vq21Withdraw(i); if (res.ok) { SFX.ui(); vq21Toast('[[return]] ถอนทหาร ' + res.n + ' นายกลับเมืองหลัก' + (res.left ? ' · ค่ายเต็ม อีก ' + res.left + ' นายยังเฝ้าเมืองต่อ' : '')); } }
   if (act === 'trib') { res = vq21CollectTribute(); if (res.ok) { SFX.win(); vq21Toast('[[tribute]] เก็บส่วย +' + vq21Fmt(res.gold) + ' ทอง เข้าคลังเมือง'); } }
   if (act === 'defend' || act === 'autodef') {
