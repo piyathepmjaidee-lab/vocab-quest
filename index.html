@@ -10749,9 +10749,20 @@ setInterval(vq21Ping, 600000);   // นาฬิกาเครื่องถ�
 /* เซิร์ฟเวอร์เก็บก้อน city ของตัวเองไว้เพราะของเครื่องนี้เก่ากว่า — รับมาใช้ ไม่ส่งของเก่าซ้ำ */
 function vq21AdoptCity(res) {
   if (!res || !res.cityKept || !res.city || typeof res.city !== 'object' || !save) return;
+  var old = save.city;
   save.city = res.city;
+  /* V21.9b ทำสิ่งที่นักเรียนทำค้างบนเครื่องนี้ (อนุมัติ จ้าง ประชุม ฯลฯ) ซ้ำต่อท้ายก้อนของอีกเครื่อง */
+  var mg = null;
+  try { if (window.VQCity && window.VQCity.merge) mg = window.VQCity.merge(old); } catch (e) {}
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
-  if (window.VQCity && window.VQCity.onAdopt) window.VQCity.onAdopt();
+  if (window.VQCity && window.VQCity.onAdopt) window.VQCity.onAdopt(mg);
+}
+/* V21.9b รหัสเครื่อง (สุ่มครั้งเดียว เก็บในเครื่อง) ให้เซิร์ฟเวอร์รู้ว่าก้อน city บนคลาวด์เป็นของเครื่องไหน */
+function vq21Dev() {
+  var d = '';
+  try { d = localStorage.getItem('vq21dev') || ''; } catch (e) {}
+  if (!/^[a-z0-9]{8}$/.test(d)) { d = Math.random().toString(36).slice(2, 10); while (d.length < 8) d += '0'; try { localStorage.setItem('vq21dev', d); } catch (e) {} }
+  return d;
 }
 
 function cloudSaveNow() {
@@ -10772,6 +10783,10 @@ function cloudSaveNow() {
     weekly: weeklyBox(),
     save: save
   };
+  /* V21.9b rev ที่เซิร์ฟเวอร์ยืนยันล่าสุด + รหัสเครื่อง · เซิร์ฟเวอร์ใช้ตัดสินว่าก้อน city นี้ทับของอีกเครื่องได้ไหม */
+  var vq21Sent = save.city && typeof save.city.rev === 'number' ? save.city.rev : -1;
+  payload.cbase = save.city && typeof save.city.cb === 'number' ? save.city.cb : null;
+  payload.dev = vq21Dev();
   var body = JSON.stringify(payload);
   var opt = {
     method: 'POST',
@@ -10788,6 +10803,11 @@ function cloudSaveNow() {
     .then(function (res) {
       vq21Clock(res);
       vq21AdoptCity(res);
+      /* V21.9b เซิร์ฟเวอร์รับก้อน city ที่ส่งไป = เครื่องนี้เห็นถึง rev นั้นแล้ว (เขียนเครื่องตรง ๆ ไม่ผ่าน persist กันส่งซ้ำวนไม่จบ) */
+      if (res && res.ok && !res.cityKept && save && save.city && window.VQCity && window.VQCity.syncOk) {
+        window.VQCity.syncOk(vq21Sent);
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+      }
       /* ของเดิมไม่อ่านคำตอบเลย เซิร์ฟเวอร์จึงปฏิเสธได้เงียบ ๆ แล้วเด็กเล่นต่อทั้งคาบ
          โดยไม่มีอะไรถูกสำรองขึ้นคลาวด์เลยสักครั้ง — เงียบแบบนี้คือกรณีที่แย่ที่สุด
          เซฟใหญ่เกินโควตาเป็นปัญหาถาวรที่ต้องบอกให้รู้ ส่วนชนล็อกเป็นเรื่องชั่วคราว
@@ -24115,6 +24135,7 @@ function vq21SpyBrief(correct) {
   s[3] = now + Math.round(h); s[4] = now + Math.round(2 * h);
   s[7] = now; s[8] = c.home;
   vq21Touch();
+  vq21Jn(['sb', correct]);
   return { ok: true, at: s[3], back: s[4], chance: vq21SpyChance(s[2]) };
 }
 function vq21SpyR(n, salt) { return vq21Rand(70000 + n, salt); }
@@ -25460,6 +25481,7 @@ function vq21AdIvDone(id, correct) {
   e[1] = correct >= VQ21.AD_IV_OK ? 1 : 0;
   vq21Touch();
   var t = vq21AdCand(id);
+  vq21Jn(['iv', id, correct]);
   return { ok: true, revealed: !!e[1], view: t ? t.v : 1 };
 }
 function vq21AdHire(id) {
@@ -25474,6 +25496,7 @@ function vq21AdHire(id) {
   vq21Ad().push(a);
   vq21Log('จ้าง' + vq21AdName(a) + ' (' + VQ21_ROLES[a.r].name + ' ' + a.s + ' ดาว) เงินเดือนวันละ ' + vq21AdWage(a) + ' ทอง เริ่มหักพรุ่งนี้');
   vq21Touch();
+  vq21Jn(['hire', id]);
   return { ok: true, name: vq21AdName(a), wage: vq21AdWage(a) };
 }
 function vq21AdDrop(a) {
@@ -25491,6 +25514,7 @@ function vq21AdFire(id) {
   vq21AdDrop(a);
   vq21Log('ให้' + vq21AdName(a) + 'ออก' + (sev ? ' · จ่ายชดเชย ' + sev + ' ทอง' : ''));
   vq21Touch();
+  vq21Jn(['fire', id]);
   return { ok: true, sev: sev, name: vq21AdName(a) };
 }
 
@@ -25510,6 +25534,7 @@ function vq21AdMeetDone(id, correct) {
   var g = Math.max(0, correct) * VQ21.AD_MEET[1], before = a.l;
   a.l = Math.min(100, a.l + g);
   vq21Touch();
+  vq21Jn(['meet', id, correct]);
   return { ok: true, gain: a.l - before, loy: a.l };
 }
 
@@ -25779,6 +25804,7 @@ function vq21PpApprove(no) {
   a.x = 0;
   vq21Log('อนุมัติข้อเสนอของ' + vq21AdName(a) + ': ' + txt + (pad ? ' · มีค่าใช้จ่ายเบ็ดเตล็ดเพิ่ม ' + pad + ' ทอง' : ''));
   vq21Touch();
+  vq21Jn(['ok', no, k, a.i, p[4], p[6]]);
   return { ok: true, text: txt, kind: k, cost: cost, pad: pad || 0, spy: k === 'tgt' };
 }
 function vq21PpReject(no) {
@@ -25792,6 +25818,7 @@ function vq21PpReject(no) {
     if (a.x >= VQ21.AD_REJ[0]) { a.x = 0; a.l = Math.max(0, a.l - VQ21.AD_REJ[1]); sulk = true; }
   }
   vq21Touch();
+  vq21Jn(['no', no, p[2], p[1], p[4], p[6]]);
   return { ok: true, sulk: sulk, name: a ? vq21AdName(a) : '' };
 }
 function vq21PpCheck(no, correct) {
@@ -25799,6 +25826,7 @@ function vq21PpCheck(no, correct) {
   if (!p || p[5]) return { ok: false, err: 'stale' };
   p[5] = correct >= VQ21.AD_CHECK_Q ? 3 : correct >= VQ21.AD_CHECK_Q - 1 ? 2 : 1;
   vq21Touch();
+  vq21Jn(['chk', no, p[2], p[1], p[4], p[6], correct]);
   return { ok: true, level: p[5] };
 }
 /* โครงการครบกำหนด → ลงผล · ลงประวัติผลงานของผู้เสนอ (ถ้ายังอยู่) */
@@ -25992,6 +26020,7 @@ function vq21AdJudge(id, fire) {
   if (fire) { vq21AdDrop(a); vq21Log('ไล่' + nm + 'ออกเพราะยักยอก (ไม่ต้องจ่ายชดเชย)'); }
   else { delete a.z; a.l = VQ21.GRAFT_FORGIVE; vq21Log('ให้โอกาส' + nm + 'อีกครั้ง · ภักดีเริ่มที่ ' + a.l); }
   vq21Touch();
+  vq21Jn(['jg', id, fire ? 1 : 0]);
   return { ok: true, fire: !!fire, name: nm };
 }
 /* สอบสวน: วันละครั้งต่อคน ล็อกรอบตั้งแต่เริ่ม · ถูก INV_OK ข้อขึ้นไปพบหลักฐานถ้าโกงจริง · คนบริสุทธิ์ภักดี −INV_WRONG */
@@ -26012,6 +26041,7 @@ function vq21AdInvDone(id, correct) {
   else if (correct >= VQ21.INV_OK) out.caught = vq21AdCatch(a, 'inv');
   else out.miss = true;                             // โกงจริงแต่หาหลักฐานไม่พอ (ไม่บอกว่าโกง)
   vq21Touch();
+  vq21Jn(['inv', id, correct]);
   return out;
 }
 /* ตรวจบัญชี: ผู้ตรวจไล่ดูทุกคนยกเว้นตัวเอง · โอกาสพบตามดาวผู้ตรวจ · คืนชื่อคนที่จับได้ */
@@ -26039,6 +26069,74 @@ function vq21TgtPick(a, no) {
   if (!list.length) return -1;
   list.sort(function (x, y) { return x[1] - y[1]; });
   return list[a.v === 0 ? list.length - 1 : a.v === 2 ? 0 : Math.floor(vq21PpR(no, 15) * list.length)][0];
+}
+
+/* ══════════ V21.9b · หลายเครื่องเล่นเมืองเดียวกันพร้อมกัน ══════════
+   ปัญหาเดิม: เซิร์ฟเวอร์ปฏิเสธก้อน city เฉพาะที่ rev น้อยกว่า เครื่องที่ rev เท่าหรือมากกว่าจึงเขียนทับก้อนของอีกเครื่องได้
+   ทั้งก้อน แล้วสิ่งที่อนุมัติบนอีกเครื่องหายเงียบ ๆ
+   ทางแก้ (Apps Script ต้องเป็นฉบับที่มี cbase · ดู tools/apps-script-v21/tail.gs):
+   - c.cb = rev ที่เซิร์ฟเวอร์ยืนยันแล้วว่าเครื่องนี้เห็น · ส่งไปเป็น cbase · ถ้าบนเซิร์ฟเวอร์ใหม่กว่า cbase และเขียนโดยเครื่องอื่น (c.dv)
+     เซิร์ฟเวอร์เก็บของตัวเองไว้แล้วส่งกลับมา (cityKept)
+   - c.jn = [[rev, ชนิด, ...ค่า]] สิ่งที่นักเรียนทำกับเจ้าหน้าที่/ข้อเสนอบนเครื่องนี้ที่เซิร์ฟเวอร์ยังไม่ยืนยัน
+     รับก้อนของอีกเครื่องมาแล้ว ทำรายการนี้ซ้ำบนก้อนใหม่ (vq21SyncMerge) · ทำไม่ได้ = แจ้งผู้เล่น
+   - c.jx = rev ของการกระทำอื่นล่าสุด (ฝึกทหาร ยกทัพ ฯลฯ) ที่ทำซ้ำให้ไม่ได้ → แจ้งว่าถูกแทนด้วยของอีกเครื่อง
+   ทำซ้ำได้หลายรอบโดยไม่ซ้ำผล: ทุกชนิดหาเป้าหมายใหม่แล้วตรวจว่ายังทำได้ (อนุมัติไปแล้ว = ไม่มีข้อเสนอให้หา) */
+var VQ21_JN_MAX = 40;
+function vq21Jn(e) {
+  var c = vq21Box();
+  if (!Array.isArray(c.jn)) c.jn = [];
+  c.jn.push([c.rev].concat(e));
+  if (c.jn.length > VQ21_JN_MAX) c.jn.shift();
+  persist();
+}
+/* เซิร์ฟเวอร์รับเซฟที่ส่งไปตอน rev = sent แล้ว (ไม่ได้ส่ง city อื่นกลับมา) */
+function vq21SyncOk(sent) {
+  var c = save && save.city;
+  if (!c || typeof c !== 'object' || typeof sent !== 'number' || sent < 0) return;
+  c.cb = Math.max(typeof c.cb === 'number' ? c.cb : -1, sent);
+  if (Array.isArray(c.jn)) { c.jn = c.jn.filter(function (e) { return e[0] > c.cb; }); if (!c.jn.length) delete c.jn; }
+  if (typeof c.jx === 'number' && c.jx <= c.cb) delete c.jx;
+}
+function vq21Nz(x) { return x === undefined ? null : x; }          // JSON เปลี่ยน undefined ในแถวเป็น null
+function vq21PpMatch(e) {
+  var pp = vq21Pp();
+  for (var i = 0; i < pp.length; i++) { var p = pp[i]; if (p[1] === e[4] && p[2] === e[3] && p[4] === e[5] && vq21Nz(p[6]) === vq21Nz(e[6])) return p; }
+  return null;
+}
+/* ทำรายการหนึ่งซ้ำบนก้อนปัจจุบัน · คืน true = ทำได้ */
+function vq21JnApply(e) {
+  var op = e[1], r = null, p;
+  if (op === 'ok' || op === 'no' || op === 'chk') {
+    p = vq21PpMatch(e);
+    if (!p) return false;
+    r = op === 'ok' ? vq21PpApprove(p[0]) : op === 'no' ? vq21PpReject(p[0]) : (p[5] ? null : vq21PpCheck(p[0], e[7]));
+  }
+  else if (op === 'hire') r = vq21AdHire(e[2]);
+  else if (op === 'fire') r = vq21AdFire(e[2]);
+  else if (op === 'jg') r = vq21AdJudge(e[2], !!e[3]);
+  else if (op === 'meet') { r = vq21AdMeetStart(e[2]); if (r.ok) r = vq21AdMeetDone(e[2], e[3]); }
+  else if (op === 'inv') { r = vq21AdInvStart(e[2]); if (r.ok) r = vq21AdInvDone(e[2], e[3]); }
+  else if (op === 'iv') { r = vq21AdIvStart(e[2]); if (r.ok) r = vq21AdIvDone(e[2], e[3]); }
+  else if (op === 'sb') { var sp = vq21Box().spy; r = sp && sp[1] === 0 ? vq21SpyBrief(e[2]) : null; }
+  return !!(r && r.ok);
+}
+/* เพิ่งรับก้อน city ของอีกเครื่องมาแทน (save.city เป็นก้อนใหม่แล้ว) · old = ก้อนเดิมของเครื่องนี้
+   คืน null ถ้าเครื่องนี้ไม่มีอะไรค้าง · ไม่งั้น { done: [...], fail: [...], other: true/false } */
+function vq21SyncMerge(old) {
+  var c = vq21Box();
+  c.cb = c.rev; delete c.jn; delete c.jx;
+  if (!old || typeof old !== 'object') return null;
+  var base = typeof old.cb === 'number' ? old.cb : -1;
+  var pend = (Array.isArray(old.jn) ? old.jn : []).filter(function (e) { return e[0] > base; });
+  var other = typeof old.jx === 'number' && old.jx > base;
+  if (!pend.length && !other) return null;
+  var out = { done: [], fail: [], other: other };
+  if (pend.length && vq21Ready()) {
+    vq21Tick(false);                                 // ให้ก้อนใหม่ตามเวลาก่อน (ข้อเสนอรอบนี้ ผลโครงการ ฯลฯ)
+    pend.forEach(function (e) { (vq21JnApply(e) ? out.done : out.fail).push(e.slice(1)); });
+  } else out.fail = pend.map(function (e) { return e.slice(1); });
+  if (out.done.length) vq21Touch();
+  return out;
 }
 
 // 8 × 8 sprite sheet, in row order. Keep save data and rank tags as plain text.
@@ -26946,7 +27044,8 @@ function vq21QuizAnswer(ci, btn) {
     if (q.i >= q.words.length) vq21QuizEnd(); else vq21Render();
   }, ok ? 650 : 1400);
 }
-function vq21QuizEnd() {
+function vq21QuizEnd() { vq21Mark(vq21QuizEnd0); }
+function vq21QuizEnd0() {
   var q = vq21Quiz;
   vq21Quiz = null;
   if (q.mode === 'def') {
@@ -27233,7 +27332,9 @@ function vq21CitySetup() {
     if (!b || b.disabled) return;
     if (b.dataset.act === 'close') { vq21Close(); return; }
     if (b.dataset.act === 'ans') { vq21QuizAnswer(+b.dataset.i, b); return; }
-    vq21Act(b.dataset.act, b.dataset.i === undefined ? -1 : +b.dataset.i);
+    var act = b.dataset.act, ai = b.dataset.i === undefined ? -1 : +b.dataset.i;
+    if (act === 'meet' || act === 'ivq' || act === 'invq') vq21Act(act, ai);   // แค่เริ่มแบบทดสอบ ผลจริงลงบันทึกตอนจบ
+    else vq21Mark(function () { vq21Act(act, ai); });
   });
 
   ov.addEventListener('input', function (e) {
@@ -27250,7 +27351,9 @@ function vq21CitySetup() {
 
   // เซิร์ฟเวอร์ส่งก้อน city ที่ใหม่กว่ากลับมา (ดู vq21AdoptCity) → วาดหน้าเมืองใหม่ถ้าเปิดอยู่
   window.VQCity = {
-    onAdopt: function () { vq21Arm = ''; vq21Quiz = null; renderHud(); vq21Render(); },
+    onAdopt: function (mg) { vq21Arm = ''; vq21Quiz = null; renderHud(); vq21Render(); if (mg) vq21Toast(vq21MergeText(mg)); },
+    merge: vq21SyncMerge,       // V21.9b ดู v21-city.js ท้ายไฟล์
+    syncOk: vq21SyncOk,
     rankTag: vq21RankTag,       // ใช้ตอนส่งเซฟขึ้นคลาวด์ (แพตช์ใน build-static)
     paintRank: vq21PaintRank,
     rankName: vq21RankName      // ใช้ตอนวาดกระดานอันดับ
@@ -27731,6 +27834,30 @@ function vq21HoldView() {
   if (c.mi && c.mi[0] === 1) btns += '<button class="btn btn-primary vq21-sm" data-act="mineopen"' + (c.tg < VQ21.MINE_OPEN * U ? ' disabled' : '') + '>เปิดเหมือง ' + vq21Fmt(VQ21.MINE_OPEN * U) + ' ทอง</button><button class="btn vq21-sm" data-act="minedrop">ไม่เปิด</button>';
   if (!rows.length) return '';
   return '<h3 class="vq21-h">[[gem]] ทรัพย์สินและภาระของเมือง <small>· ทรัพย์สินรายได้ประจำ ' + vq21As().length + '/' + vq21AsCap() + ' แห่ง (เพิ่มได้ตามระดับคลัง+ตลาด)</small></h3>' + vq21Quote(rows) + (btns ? '<div class="vq21-btns">' + btns + '</div><small class="vq21-note">ของที่ค้างจากระบบคุมเองเดิม ขายหรือตัดสินใจเองได้ตรงนี้</small>' : '');
+}
+
+/* ══════════ V21.9b · หลายเครื่องพร้อมกัน ══════════
+   ปุ่ม/แบบทดสอบในหน้าเมืองที่เปลี่ยนเมืองแต่ไม่ได้ลงบันทึกให้ทำซ้ำ (ฝึกทหาร ยกทัพ ฯลฯ) → จด c.jx ไว้
+   ถ้ารับก้อนของอีกเครื่องมาแทน จะได้บอกนักเรียนว่าสิ่งนั้นบนเครื่องนี้ถูกแทนไป */
+function vq21Mark(fn) {
+  var c0 = vq21Box(), r0 = c0.rev, j0 = (c0.jn || []).length;
+  fn();
+  var c = save && save.city;
+  if (c && c === c0 && c.rev > r0 && (c.jn || []).length === j0) { c.jx = c.rev; persist(); }
+}
+var VQ21_JN_NAME = { ok: 'อนุมัติข้อเสนอ', no: 'ไม่อนุมัติข้อเสนอ', chk: 'ตรวจสอบข้อเสนอ', hire: 'จ้างเจ้าหน้าที่', fire: 'ให้เจ้าหน้าที่ออก',
+  jg: 'ตัดสินเจ้าหน้าที่ที่โกง', meet: 'ประชุมเช้า', inv: 'สอบสวน', iv: 'สัมภาษณ์', sb: 'ส่งสายลับ' };
+function vq21JnText(e) {
+  var t = VQ21_JN_NAME[e[0]] || e[0];
+  if ((e[0] === 'ok' || e[0] === 'no') && VQ21_PROPS[e[2]]) { try { t += ' "' + vq21PpTitle([e[1], e[3], e[2], 0, e[4], 0, e[5] === null ? undefined : e[5]]).replace(/\[\[\w+\]\] /, '') + '"'; } catch (x) {} }
+  return t;
+}
+function vq21MergeText(mg) {
+  var s = '[[warning]] รหัสนี้ถูกเล่นบนอีกเครื่องพร้อมกัน เมืองอัปเดตเป็นของล่าสุดแล้ว';
+  if (mg.done.length) s += ' · ทำต่อให้แล้ว: ' + mg.done.map(vq21JnText).join(', ');
+  if (mg.fail.length) s += ' · ทำต่อไม่ได้ (อีกเครื่องจัดการไปแล้วหรือไม่มีแล้ว): ' + mg.fail.map(vq21JnText).join(', ');
+  if (mg.other) s += ' · สิ่งอื่นที่เพิ่งทำบนเครื่องนี้ (เช่น ฝึกทหาร ยกทัพ) ถูกแทนด้วยของอีกเครื่อง ทำใหม่ได้เลย';
+  return s;
 }
 
 vq21CitySetup();
