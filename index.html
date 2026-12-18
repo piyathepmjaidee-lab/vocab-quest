@@ -5439,6 +5439,142 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 }
 
 </style>
+<style id="v24-tree-css">
+/* V24 · skill tree. Positions and SVG paths use the same percentage coordinates. */
+#vq24-open {
+  display:block; width:calc(100% - 36px); margin:0 18px 10px; border:1px solid #827494;
+  background:linear-gradient(105deg,#33305c,#202646); color:#ffe5ad;
+  font-size:14px; font-weight:700; padding:9px; border-radius:12px;
+}
+#screen-skill .battle-top { padding-right:calc(60px + env(safe-area-inset-right)); min-height:46px; }
+body:has(#screen-skill.active) .vqv-btn { top:calc(5px + env(safe-area-inset-top)); width:36px; height:36px; font-size:17px; }
+#screen-skill .v15-sk-tabs { width:100%; max-width:1020px; margin:0 auto 12px; }
+#screen-skill .v15-sk-tabs [data-tab=divine][aria-selected=true] { background:linear-gradient(125deg,#343459,#171e3a); color:#ffdf9c; }
+#screen-skill .v15-sk-tabs button {white-space:nowrap}
+#skill-body:has(.v24-room) {background:radial-gradient(ellipse at top,#e6e2ee,#eff2f4 63%);}
+.v24-room {
+  margin:auto; width:100%; max-width:1020px; border-radius:22px; overflow:hidden;
+  color:#faf8f0; background:#141b33; border:1px solid #423651;
+  box-shadow:0 12px 32px #22163b29; font-size:14px; line-height:1.46; text-align:left;
+}
+.v24-room * { box-sizing:border-box; }
+.v24-room button {
+  color:inherit; font:inherit; padding:0; background:none; border:0; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.v24-room button:disabled {cursor:default}
+.v24-room button:focus-visible {outline:2px solid #fff; outline-offset:2px}
+.v24-room p,.v24-room h2,.v24-room h3 {margin:0;line-height:1.5}
+.v24-portraits { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; padding:12px 16px;
+  background:linear-gradient(110deg,#252447,#182240); border-bottom:1px solid #ffffff17; }
+.v24-portraits button {display:flex; min-width:0; align-items:center; justify-content:center; gap:9px; color:#cbd0e5; border-radius:14px; position:relative; padding:6px 3px; border:1px solid transparent;}
+.v24-portraits img { height:46px; width:46px; border-radius:50%; object-fit:cover; outline:1px solid #a0968e; outline-offset:1px; }
+.v24-portraits button:not([aria-pressed=true]) img { filter:saturate(.76) brightness(.87); }
+.v24-portraits button:hover {background:#ffffff0e}
+.v24-portraits button[aria-pressed=true] { background:color-mix(in srgb,var(--patron) 20%,#1a1931); color:#fff3d1; border-color:var(--light); font-weight:bold; }
+.v24-portraits button[aria-pressed=true] img {outline-color:var(--light)}
+.v24-portraits .bound:after { content:""; position:absolute; top:5px; right:5px; width:9px; height:9px; border-radius:50%; background:#67ffbd; box-shadow:0 0 0 2px #192039,0 0 8px #67ffbd; }
+.v24-head { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:12px 24px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--patron) 19%,#14172b),#10162b); border-bottom:1px solid #f7df951f; }
+.v24-head h2 { color:#fff3d9; font-size:21px; font-weight:800; }
+.v24-head h2 span {font-size:16px; font-weight:500;color:var(--light)}
+.v24-head small { font-size:13px; color:#dfddf0; }
+.v24-head button {font-size:14px;font-weight:bold; color:#ffe6ae; border:1px solid #c6a66d; padding:8px 16px; border-radius:24px;}
+.v24-head button.bound { color:#91ffda; background:#4cddad12; border-color:#76d2b77a; }
+.v24-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(298px,1fr); }
+.v24-map { position:relative; min-height:426px; background-position:50% 50%; background-size:cover; isolation:isolate; }
+.v24-map:before { content:''; position:absolute; inset:0; z-index:-2;
+ background:linear-gradient(0deg,#09091d91,transparent 43%,#110c2442),radial-gradient(ellipse at center,transparent 24%,#050b1c75); }
+.v24-map:after { content:''; position:absolute; inset:0; pointer-events:none; z-index:-1;
+ background:radial-gradient(circle at 18% 28%,#fff 0 1px,transparent 1.6px) 0 0/127px 105px,radial-gradient(circle at 22% 75%,var(--light) 0 .9px,transparent 1.7px) 0 0/89px 78px;
+ opacity:.6; animation:v24Flicker 4s ease-in-out infinite alternate; }
+.v24-map>svg { width:100%; height:100%; position:absolute; inset:0; pointer-events:none; overflow:visible; }
+.v24-route { fill:none; vector-effect:non-scaling-stroke; stroke:#f3e0b9ae; stroke-width:2.2; stroke-dasharray:4 6; stroke-linecap:round; filter:drop-shadow(0 1px 2px #060c27); }
+.v24-route.lit {stroke:var(--light);stroke-width:3;stroke-dasharray:none;filter:drop-shadow(0 0 4px var(--patron)) drop-shadow(0 0 1px #090921)}
+.v24-map .v24-node { position:absolute; transform:translate(-50%,-50%); display:grid; justify-items:center; gap:6px; min-width:98px; border-radius:16px; }
+.v24-node.n0 {left:50%;top:17%}
+.v24-node.n1,.v24-node.n3 {left:24%}
+.v24-node.n2,.v24-node.n4 {left:76%}
+.v24-node.n1,.v24-node.n2 {top:49%}
+.v24-node.n3,.v24-node.n4 {top:82%}
+.v24-gem { position:relative; width:78px; height:78px; padding:3px; background:linear-gradient(150deg,#fff3be,#c5914b 45%,#70502f 68%,#ffe5a6); border-radius:50%; box-shadow:0 2px 12px #060815c9; }
+.v24-node img { width:100%; height:100%; border-radius:inherit; object-fit:cover; display:block; border:2px solid #18152a; }
+.v24-gem>span { position:absolute; bottom:0; right:-9px; min-width:33px; border:1px solid #ead2a0; border-radius:12px; padding:0 5px; color:#fff5d6; font:bold 12px/18px Tahoma,sans-serif; background:#16182c; }
+.v24-node.locked .v24-gem { background:linear-gradient(#c6c3cb,#716481); }
+.v24-node.locked img { filter:saturate(.48) brightness(.72); }
+.v24-node b { font-size:14px; color:white; padding:2px 10px; border-radius:16px; font-weight:600; background:#0b1026f7; line-height:1.48; white-space:nowrap; }
+.v24-node.known b {color:#fff0bd}
+.v24-node.known .v24-gem>span {color:#16162a; background:#ffe8a1}
+.v24-node.ready .v24-gem:after {content:''; width:11px; height:11px; background:#7bffcc; border:2px solid #153039; border-radius:50%; position:absolute; top:2px; right:1px; box-shadow:0 0 10px #8affcd}
+.v24-node[aria-pressed=true] .v24-gem { box-shadow:0 0 0 2px #181129,0 0 0 4px var(--light),0 0 20px 5px var(--patron); }
+.v24-node[aria-pressed=true] b { color:#1a172a; background:#ffe9b4; }
+.v24-node:is(.n3,.n4) .v24-gem:before { position:absolute; content:''; inset:8%; transform:rotate(45deg); border:2px solid #ffeab7b3; border-radius:12px; z-index:-1; background:#23172b9c; }
+.v24-panel { padding:24px; align-self:stretch; display:flex; flex-direction:column; gap:18px;
+ background:linear-gradient(165deg,color-mix(in srgb,var(--patron) 12%,#151b32),#14182f 67%); }
+.v24-card {min-height:184px; display:flex; flex-direction:column; gap:10px; }
+.v24-desc {display:flex; align-items:center; gap:14px;}
+.v24-desc img {width:56px; height:56px; border-radius:16px; border:1px solid #f9d393;}
+.v24-desc h3 {font-size:19px; color:#fff5de;}
+.v24-desc small,.v24-card p small {font-size:12px; color:var(--light);}
+.v24-card p {font-size:14px; color:#f4f3fd}
+.v24-card p.v24-reason {font-size:13px;color:#ffdda0}
+.v24-card p.v24-current {font-size:12px;color:#c7cbdf}
+.v24-actions { display:flex; gap:10px; margin-top:auto; }
+.v24-actions button { border-radius:12px; padding:8px 12px; font-size:14px; min-height:44px; font-weight:bold; }
+.v24-actions .v24-buy { flex:1; background:linear-gradient(#ffe8b5,#ffc462); color:#342039; }
+.v24-actions .v24-buy:disabled { background:#ffffff14; color:#cccee0; }
+.v24-actions .v24-sub { font-size:13px; border:1px solid #ffffff45; color:#fff; }
+.v24-actions .v24-sub:disabled { opacity:.42; }
+.v24-meter { padding-top:14px; border-top:1px solid #ffffff22; }
+.v24-meter>div {display:flex; justify-content:space-between; font-size:13px; color:#fff1d3;}
+.v24-meter progress {width:100%; height:6px; display:block; margin:8px 0; appearance:none; border:0; background:#ffffff1a; border-radius:10px; overflow:hidden}
+.v24-meter progress::-webkit-progress-bar {background:#ffffff0a}
+.v24-meter progress::-webkit-progress-value {background:linear-gradient(90deg,var(--patron),var(--light))}
+.v24-meter progress::-moz-progress-bar {background:var(--light)}
+.v24-meter p,.v24-base p,.v24-room .v24-tip { font-size:13px; color:#c2c8de; }
+.v24-base b { color:var(--light); font-size:13px; }
+.v24-room .v24-tip { border-top:1px solid #ffffff18; background:#0f152b; padding:12px 18px; text-align:center; }
+@keyframes v24Flicker { to {opacity:.18} }
+@media (prefers-reduced-motion:reduce) { .v24-map:after {animation:none} }
+@media (hover:hover) { .v24-node:hover .v24-gem {filter:brightness(1.18)} }
+/* The game also keeps a phone-width shell on portrait tablets below 960px. */
+@media (max-width:760px), (max-width:959px) and (orientation:portrait) {
+  #skill-body:has(.v24-room) { padding:8px 9px calc(18px + var(--safe-b,0px)); }
+  #screen-skill .v15-sk-tabs { margin-bottom:8px; gap:4px; }
+  #screen-skill .v15-sk-tabs button { font-size:13px; padding:8px 2px; }
+  .v24-room {border-radius:17px; max-width:570px; }
+  .v24-portraits {padding:7px; gap:3px}
+  .v24-portraits button { flex-direction:column; gap:3px; font-size:12px; padding:4px 0; border-radius:10px; }
+  .v24-portraits img { width:clamp(33px,10vw,46px); height:clamp(33px,10vw,46px); outline-offset:0 }
+  .v24-portraits .bound:after {right:3px;top:4px}
+  .v24-head {padding:7px 13px}
+  .v24-head h2 {font-size:17px}
+  .v24-head h2 span,.v24-head button {font-size:13px}
+  .v24-head button { padding:7px 11px; }
+  .v24-head small {font-size:12px}
+  .v24-layout {display:block}
+  .v24-map {min-height:0;height:clamp(286px,40vh,386px)}
+  .v24-map .v24-node {gap:5px}
+  .v24-gem {width:clamp(57px,8.3vh,74px);height:clamp(57px,8.3vh,74px);padding:2px;}
+  .v24-gem>span {font-size:11px;line-height:15px;min-width:26px}
+  .v24-node b {font-size:12px;padding:1px 8px}
+  .v24-panel {padding:14px;gap:13px}
+  .v24-card {min-height:0; gap:8px}
+  .v24-desc {gap:10px}
+  .v24-desc img {width:44px;height:44px;border-radius:11px}
+  .v24-desc h3 {font-size:17px}
+  .v24-card p {font-size:13px}
+  .v24-meter {padding-top:10px}
+  .v24-room .v24-tip {font-size:12px}
+  .v24-actions button {min-height:41px}
+}
+@media (max-width:355px) {
+  .v24-head small,.v24-portraits button {font-size:11px}
+  .v24-portraits {padding:6px 3px}
+  .v24-panel {padding:11px}
+  .v24-actions button {padding:7px 8px;font-size:13px}
+}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -17230,6 +17366,7 @@ function startBattle(z, s, reviewPool, isMend, isHard) {
   };
 
   VQ23.begin(B, save.divine, save.lv);
+  VQ24.begin(B, save);
   v11ReviewBegin();
   v12PetBegin();
   // สายไม้ขั้นสุดท้ายปั้นโล่ให้ตั้งแต่ก่อนเริ่มปะทะ
@@ -17456,6 +17593,7 @@ function resolveAnswer(ok, timeout) {
 
 function onCorrect() {
   B.correct++;
+  if (!v8Practice && !window.isVisiting) VQ24.earn(save,B);
   if (sk('hexcurse') && B.curse < 3) { B.curse++; var vqCs = B.curse; v8BattleLater(function () { if (B) { floatText('🪶 คำสาป ×' + vqCs, 'guard', 'enemy'); if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('hexcurse'); } }, 520); }
   if (sk('endless') && ++B.endlessN >= 5 - sk('endless')) { B.endlessN = 0; if (B.shield < shieldCap()) { B.shield++; renderShield(); v8BattleLater(function () { if (B) { floatText('🏰 +โล่', 'guard', 'hero'); if (BATTLE3D.on() && BATTLE3D.proc) BATTLE3D.proc('endless'); } }, 300); } }
   B.combo++;
@@ -17570,6 +17708,7 @@ function onCorrect() {
   if (v8Spec() && v8BossIdx() === 6 && B.v8.frost) gaugeGain = 0;
   if (sk('k_echo') && (B.isReviewQ || B.review)) gaugeGain *= 2;
   gaugeGain = VQ23.gauge(B, gaugeGain, ultimate);
+  gaugeGain = VQ24.gauge(B, gaugeGain, ultimate);
   B.ult = ultimate
     ? sk('overload') * 20                                   // ล้นพลัง: เกจไม่รีเซ็ตทั้งหมด
     : Math.min(100, B.ult + gaugeGain);
@@ -18774,7 +18913,7 @@ function showResult(win, exp, gold) {
   } else {
     rows += '<div><span>ก้าวต่อไป</span><b>ฝึกอีกครั้งได้ทันที พร้อมเรียนรู้ต่อ 🌱</b></div>';
   }
-  $('result-stats').innerHTML = rows;
+  $('result-stats').innerHTML = rows + VQ24View.result();
 
   var missBox = $('result-missed');
   if (B.missed.length) {
@@ -22466,11 +22605,17 @@ function vq2SkillTreeSetup() {
   renderSkills = function () {
     var body = $('skill-body');
     if (!body) return listBase();
+    var hasDivine = typeof VQ24View !== 'undefined' && VQ24View;
+    var menu = [['tree', 'สกิลทรี'], ['star', 'ดวงดาว' + (vq2StarReady() ? ' •' : '')]];
+    if (hasDivine) menu.push(['divine','สายเทพ']);
+    menu.push(['list','รายการ']);
     var tabs = '<nav class="v15-sk-tabs" role="tablist">' +
-      [['tree', '🌳 สกิลทรี'], ['star', '🌌 ต้นไม้ดวงดาว' + (vq2StarReady() ? ' •' : '')], ['list', '📋 รายการ']].map(function (t) {
+      menu.map(function (t) {
         return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (vq2SkTab === t[0]) + '">' + t[1] + '</button>';
       }).join('') + '</nav>';
-    if (vq2SkTab === 'list') {
+    if (hasDivine && vq2SkTab === 'divine') {
+      VQ24View.render(body,tabs);
+    } else if (vq2SkTab === 'list') {
       listBase();
       body.insertAdjacentHTML('afterbegin', tabs);
     } else if (vq2SkTab === 'star') {
@@ -22479,7 +22624,7 @@ function vq2SkillTreeSetup() {
       vq2RenderTree(body, tabs);
     }
     var pts = $('skill-points');
-    if (pts && pts.parentNode) {
+    if (pts && pts.parentNode && !(hasDivine && vq2SkTab === 'divine')) {
       pts.parentNode.innerHTML = vq2SkTab === 'star'
         ? '<b id="skill-points">' + vq2Dust() + '</b> ✨'
         : '<b id="skill-points">' + (save.skp || 0) + '</b> แต้ม';
@@ -22487,6 +22632,7 @@ function vq2SkillTreeSetup() {
     body.querySelectorAll('.v15-sk-tabs [data-tab]').forEach(function (b) {
       b.onclick = function () {
         vq2SkTab = b.dataset.tab; vq2SkPick = null;
+        body.scrollTop = 0;
         try { localStorage.setItem('vocabquest.v15.skillTab', vq2SkTab); } catch (e) {}
         renderSkills();
       };
@@ -28533,21 +28679,22 @@ var VQ23 = (function () {
   // Only the main hit, after companion and follow-up damage have already been computed.
   function strike(b, dmg, ultimate) {
     if (!b.divine || dmg <= 0) return dmg;
-    if (b.divine.id === 'sun' && b.combo > 0 && b.combo % 3 === 0) return Math.round(dmg * 1.30);
-    if (b.divine.id === 'storm' && ultimate) return Math.round(dmg * 1.25);
+    var core = b.divine.r ? b.divine.r[0] : 0;
+    if (b.divine.id === 'sun' && b.combo > 0 && b.combo % 3 === 0) return Math.round(dmg * (130 + core*4)/100);
+    if (b.divine.id === 'storm' && ultimate) return Math.round(dmg * (125 + core*5)/100);
     return dmg;
   }
   function heal(b, hp, max) {
     var d = b.divine;
-    if (!d || d.id !== 'tide' || d.heals >= 4 || !b.correct || b.correct % 5 || hp >= max || hp <= 0) return 0;
+    if (!d || d.id !== 'tide' || d.heals >= (d.healLimit || 4) || !b.correct || b.correct % 5 || hp >= max || hp <= 0) return 0;
     d.heals++;
-    return Math.min(max - hp, Math.max(1, Math.round(max * .03)));
+    return Math.min(max - hp, Math.max(1, Math.round(max * (6 + (d.r ? d.r[0] : 0)) / 200)));
   }
   function guard(b, kind, dmg) {
     var d = b.divine;
-    if (!d || d.id !== 'stone' || kind !== 'full' || dmg <= 0 || d.guards >= 2) return dmg;
+    if (!d || d.id !== 'stone' || kind !== 'full' || dmg <= 0 || d.guards >= (d.guardLimit || 2)) return dmg;
     d.guards++;
-    return Math.max(1, Math.round(dmg * .65));
+    return Math.max(1, Math.round(dmg * (65 - (d.r ? d.r[0]*5 : 0)) / 100));
   }
   function gauge(b, gain, ultimate) {
     return b.divine && b.divine.id === 'wind' && gain > 0 && !ultimate ? gain + 5 : gain;
@@ -28638,21 +28785,22 @@ var VQ23View = (function () {
   }
   function hit(dmg,ultimate) {
     if (!B.divine) return dmg;
-    var result = VQ23.strike(B,dmg,ultimate);
-    var recover = B.divine.id === 'tide' ? VQ23.heal(B,save.hp,maxHp()) : 0;
+    var effect = VQ24.attack(B,dmg,ultimate,save.hp,maxHp());
+    var result = effect.damage, recover = effect.heal;
     if (recover) {
       save.hp += recover;
       renderHeroHp();
-      floatText('วาริน +'+recover,'heal','hero');
+      floatText(VQ23.find(B.divine.id).name+' +'+recover,'heal','hero');
     }
     if (recover || result > dmg) pulse();
     return result;
   }
   function block(kind,dmg) {
-    var result = VQ23.guard(B,kind,dmg);
+    if (!B.divine) return dmg;
+    var result = VQ24.defend(B,kind,dmg,save.hp,maxHp());
     if (result < dmg) {
       pulse();
-      floatText('ภูผา กันได้ '+(dmg-result),'guard','hero');
+      floatText(VQ23.find(B.divine.id).name+' กันได้ '+(dmg-result),'guard','hero');
     }
     return result;
   }
@@ -28716,6 +28864,7 @@ var VQ23View = (function () {
         return '<button type="button" data-patron="'+p.id+'" aria-label="'+p.name+' '+p.title+'">'+face(p)+'<span>'+p.name+'</span></button>';
       }).join('')+'</div>'+
       '<label class="vq23-option"><input type="checkbox" id="vq23-light">แสดงออร่าเทพ<small>ซ่อนแล้วยังได้พลัง</small></label>'+
+      '<button type="button" id="vq24-open">ดูสกิลทรีเทพ</button>'+
       '<footer><button type="button" id="vq23-release">ถอนเทพ</button><button type="button" id="vq23-apply"></button></footer>';
     document.body.appendChild(dialog);
     entry.onclick=function(){
@@ -28733,6 +28882,7 @@ var VQ23View = (function () {
       draw();
     };
     $('vq23-close').onclick=function(){dialog.close();};
+    $('vq24-open').onclick=function(){dialog.close(); VQ24View.open(selected.id);};
     $('vq23-apply').onclick=function(){commit(false);};
     $('vq23-release').onclick=function(){commit(true);};
     $('vq23-light').onchange=draw;
@@ -28742,6 +28892,313 @@ var VQ23View = (function () {
 })();
 
 /* V23_DIVINE_END */
+/* V24_TREE_BEGIN */
+var VQ24_ART = {"sun":["img/12a187e6838f336c.webp","img/a68348f16ffc488c.webp","img/5a0e044acdd23f3d.webp","img/882644549b60f511.webp","img/cb9960777c355b03.webp","img/3a4f9caa448dfa3c.webp"],"tide":["img/9248f9a17d272ada.webp","img/f1973b66d1783c27.webp","img/7f3675db557d82ff.webp","img/e4c06480d0bd5e57.webp","img/0a7f3cb4fab31072.webp","img/240c3b801c0391cb.webp"],"stone":["img/3fa1869127f1b95e.webp","img/5c41b054da681937.webp","img/592d408d1a460272.webp","img/12bf1d4962b79776.webp","img/a3c6c89f8c4b1ce5.webp","img/4691cb002d5e7d8f.webp"],"wind":["img/00ccb0f93443d5e6.webp","img/b86e9d0366319a71.webp","img/895fa80ff26da903.webp","img/43e02eb4b9de1844.webp","img/c7c95db6ea4c5f67.webp","img/8cf60996ed8d5839.webp"],"moon":["img/df8d355995115f63.webp","img/21cf5f5164717119.webp","img/a32caadfcbfb6de9.webp","img/7690c551a46a61ac.webp","img/e33702651352ba06.webp","img/38ea92946ffbbf32.webp"],"storm":["img/cdfcfd81e372ec97.webp","img/ca86900059d58d31.webp","img/1bb85fe88b3fd8a2.webp","img/3e902c6baef6e529.webp","img/16ebf46788e5d4a5.webp","img/7178f574c9e648bd.webp"]};
+/* V24 · ผังเทพ  [จำนวนข้อที่ตอบถูก, ราก, ซ้าย, ขวา, ยอดซ้าย, ยอดขวา]
+   แต้มที่เหลือคำนวณจากจำนวนข้อและขั้นที่ลง ไม่แก้แต้มสกิล/ละอองดาว */
+var VQ24 = (function () {
+  'use strict';
+  var STEP = 40, START = 3, LIMIT = 11, MAX_XP = (LIMIT - START) * STEP;
+  var trees = {
+    sun:[
+      ['แก่นสุริยะ','โบนัสโจมตีทุก 3 คอมโบเพิ่มจาก 30% เป็น {v}%',4,30],
+      ['ดาบรุ่งสาง','โจมตีหลักแรงขึ้น {v}% เมื่อศัตรูเหลือ HP ตั้งแต่ 70% ขึ้นไป',3],
+      ['ขนนกเพลิง','เมื่อคอมโบถึง 6 ขึ้นไป โจมตีหลักแรงขึ้น {v}%',4],
+      ['วิหคอรุณ','ตอบถูก 3 ข้อแรกของสเตจ โจมตีหลักแรงขึ้น 18%'],
+      ['สุริยคราส','ทุก 9 คอมโบ เพิ่มความเสียหายหลักอีก 55% ในครั้งนั้น']
+    ],
+    tide:[
+      ['หยาดวารี','ตอบถูกทุก 5 ข้อ ฟื้น HP {v}% ของค่าสูงสุด จากเดิม 3%',0.5,3],
+      ['โล่เกลียวคลื่น','ลดความเสียหายจากการสวนกลับหลังตอบถูก {v}%',3],
+      ['บัวเยียวยา','เมื่อ HP ไม่เกินครึ่ง ลดความเสียหายที่ได้รับ {v}%',4],
+      ['มัจฉาคู่','ธาราฟื้นพลังใช้ได้ 6 ครั้งต่อสเตจ จากเดิม 4 ครั้ง'],
+      ['จอกชีวิต','ครั้งแรกที่ธาราฟื้นพลังทำงานตอน HP ไม่เกินครึ่ง ฟื้นเพิ่ม 10% ของ HP สูงสุด']
+    ],
+    stone:[
+      ['แก่นอำพัน','ปราการอำพันลดความเสียหายจากการตอบผิดจาก 35% เป็น {v}%',5,35],
+      ['กำแพงผา','ลดความเสียหายจากหมัดชาร์จของศัตรู {v}%',5],
+      ['หมัดศิลา','ขณะมีโล่ โจมตีหลักแรงขึ้น {v}%',4],
+      ['นครอมตะ','ปราการอำพันป้องกันได้ 4 ครั้งต่อสเตจ จากเดิม 2 ครั้ง'],
+      ['ค้อนสะท้อน','หลังตอบผิดแล้วเสีย HP การตอบถูกครั้งถัดไปโจมตีหลักแรงขึ้น 35% ไม่สะสมซ้อน']
+    ],
+    wind:[
+      ['ปีกวายุ','เริ่มสเตจด้วยเกจไม้ตายเพิ่ม {v} หน่วย สูงสุด 100',6],
+      ['ก้าวลมกรด','คอมโบที่ 1 ถึง 3 ได้เกจเพิ่มอีก {v} หน่วยต่อข้อที่เติมเกจได้',2],
+      ['ตาพายุ','เมื่อเกจตั้งแต่ 50 หน่วยขึ้นไป การโจมตีปกติแรงขึ้น {v}%',4],
+      ['นาฬิกาวายุ','ทุกครั้งที่ตอบถูกสะสมครบ 4 ข้อ ถ้าข้อนั้นเติมเกจได้ จะได้เพิ่มอีก 12 หน่วย'],
+      ['เหยี่ยวเวหา','ท่าไม้ตายครั้งแรกของแต่ละสเตจแรงขึ้น 40%']
+    ],
+    moon:[
+      ['แสงจันทร์','ตอบถูกหลังใช้คัมภีร์ในข้อนั้น ได้เกจไม้ตายเพิ่ม {v} หน่วยเมื่อเติมเกจได้',5],
+      ['ตำราราตรี','โจมตีหลักแรงขึ้น {v}% เมื่อเจอคำทบทวนหรือเล่นในหอทบทวน',4],
+      ['เสียงสังข์','ตอบถูกในท่าฟังเสียงหรือสะกดคำ โจมตีหลักแรงขึ้น {v}%',5],
+      ['ม้วนจันทรา','ได้สิทธิ์ใช้คัมภีร์ฟรีจากนิศารวม 3 ครั้งต่อสเตจ จากเดิม 1 ครั้ง'],
+      ['ผีเสื้อฝัน','ตอบถูกในท่าฟังเสียงหรือสะกดคำ ฟื้น 4% ของ HP สูงสุด ได้ 3 ครั้งต่อสเตจ']
+    ],
+    storm:[
+      ['แก่นอัสนี','โบนัสความเสียหายท่าไม้ตายเพิ่มจาก 25% เป็น {v}%',5,25],
+      ['ประจุสายฟ้า','ได้เกจไม้ตายเพิ่ม {v} หน่วยต่อคำตอบถูกที่เติมเกจได้',1],
+      ['หอกพิฆาต','โจมตีหลักแรงขึ้น {v}% เมื่อศัตรูเหลือ HP ไม่เกิน 30%',5],
+      ['ดาบสายฟ้าคู่','หลังใช้ไม้ตาย ตอบถูก 2 ครั้งถัดไป โจมตีหลักแรงขึ้น 18%'],
+      ['ราชันสายฟ้า','ท่าไม้ตายใส่บอสและมินิบอสแรงขึ้นอีก 20%']
+    ]
+  };
+  function cap(i) { return i < 3 ? 3 : 1; }
+  function cost(i) { return i < 3 ? 1 : 2; }
+  function describe(node,n) { return node[1].replace('{v}', (node[3] || 0) + (node[2] || 0) * n); }
+  function valid(s,id) { return !!(s && VQ23.unlocked(s.lv) && VQ23.find(id)); }
+  function integer(n,max) { return Number.isSafeInteger(n) ? Math.max(0,Math.min(n,max)) : 0; }
+  function read(s,id) {
+    var ok=valid(s,id), row=ok && s.divTree && s.divTree[id];
+    if (!Array.isArray(row)) row=[];
+    var xp=integer(row[0],MAX_XP), total=ok ? START+Math.floor(xp/STEP) : 0;
+    var r=[0,0,0,0,0], spent=0;
+    for(var i=0;i<5;i++){
+      var n=integer(row[i+1],cap(i));
+      if ((i && !r[0]) || (i>=3 && (r[0]<2 || r[i-2]<3 || r[7-i]))) n=0;
+      if (spent+n*cost(i)<=total) { r[i]=n; spent+=n*cost(i); }
+    }
+    return {id:id,xp:xp,total:total,r:r,free:total-spent,spent:spent};
+  }
+  function write(s,t) {
+    if (!s.divTree || typeof s.divTree!=='object' || Array.isArray(s.divTree)) s.divTree={};
+    s.divTree[t.id]=[t.xp].concat(t.r);
+  }
+  function state(t,i) {
+    var r=t.r,nodes=trees[t.id];
+    if (!t.total) return 'ปลดล็อกที่ Lv '+VQ23.UNLOCK_LV;
+    if (r[i]>=cap(i)) return 'สูงสุดแล้ว';
+    if (i>=3 && r[7-i]) return 'เลือกสกิลสูงสุดได้เพียงฝั่งเดียว คืนแต้มเพื่อเปลี่ยนสาย';
+    if (i>=3 && (r[0]<2 || r[i-2]<3)) return 'ต้องมี'+nodes[0][0]+' ขั้น 2 และ'+nodes[i-2][0]+' ขั้น 3';
+    if (i && !r[0]) return 'ต้องมี'+nodes[0][0]+' ขั้น 1';
+    if (t.free<cost(i)) return 'ขาดอีก '+(cost(i)-t.free)+' แต้มศรัทธา';
+    return '';
+  }
+  function learn(s,id,i) {
+    if (!valid(s,id) || !Number.isInteger(i) || i<0 || i>4) return false;
+    var t=read(s,id);
+    if (state(t,i)) return false;
+    t.r[i]++; write(s,t); return true;
+  }
+  function reset(s,id) {
+    if (!valid(s,id)) return false;
+    var t=read(s,id);
+    if (!t.spent) return false;
+    t.r=[0,0,0,0,0]; write(s,t); return true;
+  }
+  function begin(b,s) {
+    var d=b.divine;
+    if (!d || !valid(s,d.id)) return;
+    var t=read(s,d.id),r=t.r;
+    d.r=r; d.startXp=t.xp; d.last=0;
+    if (d.id==='wind') b.ult=Math.min(100,b.ult+6*r[0]);
+    if (d.id==='moon') b.freeHint+=2*r[3];
+    if (d.id==='tide') d.healLimit=4+2*r[3];
+    if (d.id==='stone') d.guardLimit=2+2*r[3];
+  }
+  function earn(s,b) {
+    var d=b.divine;
+    if (!d || !d.r || d.id!==s.divine || !valid(s,d.id) || b.correct<=d.last) return;
+    d.last=b.correct;
+    var t=read(s,d.id);
+    if (t.xp>=MAX_XP) return;
+    t.xp++; write(s,t);
+    d.xp=t.xp;
+  }
+  // All talent damage percentages below use the main hit before the patron bonus.
+  function attack(b,base,ult,hp,max) {
+    var d=b.divine, r=d && d.r, extra=0, heal=0;
+    var dmg=VQ23.strike(b,base,ult);
+    if (d && d.id==='tide') heal=VQ23.heal(b,hp,max);
+    if (!r) return {damage:dmg,heal:heal};
+    switch(d.id) {
+      case 'sun':
+        if (b.monster.hp>=b.monster.maxHp*.7) extra+=3*r[1];
+        if (b.combo>=6) extra+=4*r[2];
+        if (b.correct<=3) extra+=18*r[3];
+        if (b.combo>0 && b.combo%9===0) extra+=55*r[4];
+        break;
+      case 'tide':
+        if (heal && r[4] && !d.cup && hp<=max*.5) {
+          d.cup=true; heal=Math.min(max-hp,heal+Math.round(max*.10));
+        }
+        break;
+      case 'stone':
+        if (b.shield>0) extra+=4*r[2];
+        if (d.echo) { extra+=35; d.echo=false; }
+        break;
+      case 'wind':
+        if (!ult && b.ult>=50) extra+=4*r[2];
+        if (ult && r[4] && !d.falcon) { extra+=40; d.falcon=true; }
+        break;
+      case 'moon':
+        if (b.review || b.isReviewQ) extra+=4*r[1];
+        if (b.stance==='listen' || b.stance==='spell') {
+          extra+=5*r[2];
+          if (r[4] && hp>0 && hp<max && d.heals<3) {
+            d.heals++; heal=Math.min(max-hp,Math.round(max*.04));
+          }
+        }
+        break;
+      case 'storm':
+        if (b.monster.hp<=b.monster.maxHp*.30) extra+=5*r[2];
+        if (d.blades>0) {extra+=18; d.blades--;}
+        if (ult && r[3]) d.blades=2;
+        if (ult && (b.monster.isBoss || b.monster.mini)) extra+=20*r[4];
+        break;
+    }
+    return {damage:dmg+Math.round(base*extra/100),heal:heal};
+  }
+  function defend(b,kind,base,hp,max) {
+    var d=b.divine,r=d && d.r, cut=0;
+    var dmg=VQ23.guard(b,kind,base);
+    if (!r || dmg<=0) return dmg;
+    if (d.id==='tide') cut=(kind==='counter'?3*r[1]:0)+(hp<=max/2?4*r[2]:0);
+    if (d.id==='stone') {
+      if (b.charging) cut=5*r[1];
+      if (r[4] && kind==='full') d.echo=true;
+    }
+    return cut ? Math.max(1,Math.round(dmg*(100-cut)/100)) : dmg;
+  }
+  function gauge(b,gain,ult) {
+    var d=b.divine,r=d && d.r;
+    if (!r || gain<=0 || ult) return gain;
+    if (d.id==='wind') return gain+(b.combo>=1 && b.combo<=3?2*r[1]:0)+(b.correct%4===0?12*r[3]:0);
+    if (d.id==='moon' && b.hintOn) return gain+5*r[0];
+    if (d.id==='storm') return gain+r[1];
+    return gain;
+  }
+  return {trees:trees,step:STEP,limit:LIMIT,maxXp:MAX_XP,cap:cap,cost:cost,describe:describe,
+    read:read,state:state,learn:learn,reset:reset,begin:begin,earn:earn,attack:attack,defend:defend,gauge:gauge};
+})();
+
+/* V24 · ผังสกิลเทพ ใช้ในหน้าสกิลทรีและเข้าจากหน้าเทพสถิตได้ */
+var VQ24View = (function () {
+  'use strict';
+  var pending = null;
+  function open(id) {
+    pending=id; vq2SkTab='divine'; vq2SkPick=null;
+    openSkills();
+    $('skill-body').scrollTop=0;
+  }
+  function blocked() { return !save || window.isVisiting || v8Practice || !!B || !VQ23.unlocked(save.lv); }
+  function result() {
+    var d=B && B.divine;
+    if (!d || !d.xp || v8Practice || window.isVisiting) return '';
+    var gain=Math.floor(d.xp/VQ24.step)-Math.floor(d.startXp/VQ24.step);
+    return '<div><span>ศรัทธา · '+VQ23.find(d.id).name+'</span><b>'+
+      (gain?'+'+gain+' แต้ม · ':'')+(d.xp===VQ24.maxXp?'ครบแล้ว':(d.xp%VQ24.step)+'/'+VQ24.step+' ข้อ')+'</b></div>';
+  }
+  function line(d,on) {
+    return '<path class="v24-route'+(on?' lit':'')+'" d="'+d+'"/>';
+  }
+  function chart(p,t,idx) {
+    var r=t.r, nodes=VQ24.trees[p.id], files=VQ24_ART[p.id];
+    var roads=line('M 50 17 C 50 35, 24 29, 24 49',r[0])+
+      line('M 50 17 C 50 35, 76 29, 76 49',r[0])+
+      line('M24 49 V82',r[0]>=2 && r[1]===3 && !r[4])+
+      line('M76 49 V82',r[0]>=2 && r[2]===3 && !r[3]);
+    return '<div class="v24-map" style="background-image:url('+files[5]+')">'+
+      '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+roads+'</svg>'+
+      nodes.map(function(node,i){
+        var reason=VQ24.state(t,i), cap=VQ24.cap(i), status=r[i]?' known':reason?' locked':' ready';
+        var rank=r[i]+'/'+cap;
+        return '<button type="button" data-node="'+i+'" aria-pressed="'+(idx===i)+'" aria-label="'+node[0]+' ขั้น '+r[i]+' จาก '+cap+'" class="v24-node n'+i+status+'">'+
+          '<span class="v24-gem"><img src="'+files[i]+'" alt=""><span>'+rank+'</span></span><b>'+node[0]+'</b></button>';
+      }).join('')+'</div>';
+  }
+  function details(p,t,i,confirmReset) {
+    var rank=t.r[i], cap=VQ24.cap(i), node=VQ24.trees[p.id][i], why=VQ24.state(t,i);
+    var maxed=rank===cap;
+    var help=window.isVisiting?'โหมดเยี่ยมชม ดูสกิลได้อย่างเดียว':why;
+    var text=VQ24.describe(node,maxed?rank:rank+1);
+    var desc='<div class="v24-desc"><img src="'+VQ24_ART[p.id][i]+'" alt=""><div><small>'+
+      (i===0?'สกิลหลัก':i<3?'สกิลต่อยอด':'สกิลสูงสุด · เลือกได้ฝั่งเดียว')+'</small><h3>'+node[0]+'</h3></div></div>';
+    if (confirmReset) {
+      return desc+'<p>คืน '+t.spent+' แต้มให้'+p.name+' เพื่อจัดสกิลใหม่ทั้งหมดขององค์นี้ ความคืบหน้ายังคงเดิม</p>'+
+        '<div class="v24-actions"><button class="v24-sub" data-do="cancel">ยกเลิก</button>'+
+        '<button class="v24-buy" data-do="refund">ยืนยันคืนแต้ม</button></div>';
+    }
+    return desc+'<p>'+(rank && !maxed?'<small>ขั้นถัดไป</small> ':'')+text+'</p>'+
+      (rank && !maxed?'<p class="v24-current">ตอนนี้ · '+VQ24.describe(node,rank)+'</p>':'')+
+      (help && !maxed?'<p class="v24-reason">'+help+'</p>':'')+
+      '<div class="v24-actions"><button class="v24-sub" data-do="reset"'+(!t.spent || blocked()?' disabled':'')+'>คืนแต้มฟรี</button>'+
+      '<button class="v24-buy" data-do="learn"'+(why || blocked()?' disabled':'')+'>'+
+      (maxed?'สูงสุดแล้ว':(rank?'อัปขั้น '+(rank+1):'เรียนสกิล')+' · '+VQ24.cost(i)+' แต้ม')+'</button></div>';
+  }
+  function render(body,tabs) {
+    var selected=VQ23.find(pending) || VQ23.find(save.divine) || VQ23.patrons[0];
+    pending=null;
+    var idx=0,confirmReset=false;
+    body.innerHTML=tabs+'<section class="v24-room" aria-label="สกิลทรีเทพ"></section>';
+    var box=body.querySelector('.v24-room');
+    function paint(focus) {
+      var p=selected,t=VQ24.read(save,p.id),active=save.divine===p.id && t.total>0;
+      var unlocked=VQ23.unlocked(save.lv), full=t.xp===VQ24.maxXp, progress=full?VQ24.step:t.xp%VQ24.step;
+      $('skill-points').parentNode.innerHTML='<b id="skill-points">'+t.free+'</b> ศรัทธา';
+      box.style.setProperty('--patron',p.color);
+      box.style.setProperty('--light',p.light);
+      box.innerHTML='<div class="v24-portraits" role="group" aria-label="เลือกดูสายเทพ">'+
+        VQ23.patrons.map(function(g){
+          var bound=unlocked && save.divine===g.id;
+          return '<button type="button" data-god="'+g.id+'" aria-pressed="'+(g===p)+'"'+(bound?' class="bound" aria-label="'+g.name+' สถิตอยู่"':'')+'>'+
+           '<img src="'+VQ23_ART[g.id]+'" alt=""><span>'+g.name+'</span></button>';
+        }).join('')+'</div>'+
+        '<header class="v24-head"><div><h2>'+p.name+' <span>· '+p.title+'</span></h2>'+
+        '<small>'+(!unlocked?'ปลดล็อกที่ Lv '+VQ23.UNLOCK_LV+' · ดูผังล่วงหน้าได้':'ศรัทธาคงเหลือ '+t.free+' จาก '+t.total+' แต้ม')+'</small></div>'+
+        '<button data-do="bind"'+(active?' class="bound"':'')+(active || blocked()?' disabled':'')+'>'+
+        (active?'สถิตอยู่':unlocked?'เลือกสถิต':'Lv '+VQ23.UNLOCK_LV)+'</button></header>'+
+        '<div class="v24-layout">'+chart(p,t,idx)+'<section class="v24-panel">'+
+        '<div class="v24-card" aria-live="polite">'+details(p,t,idx,confirmReset)+'</div>'+
+        '<div class="v24-meter"><div><b>'+(full?'ศรัทธาครบแล้ว':'ศรัทธาขั้นถัดไป')+'</b><span>'+progress+' / '+VQ24.step+' ข้อ</span></div>'+
+        '<progress max="'+VQ24.step+'" value="'+progress+'" aria-label="สะสมคำตอบถูก"></progress>'+
+        '<p>'+(full?'คืนแต้มฟรีเพื่อเปลี่ยนสายได้เสมอ':unlocked?'สถิตกับ'+p.name+' แล้วตอบถูกสะสมทุก '+VQ24.step+' ข้อ รับ 1 แต้ม · ไม่นับสนามซ้อม':'เริ่มต้น 3 แต้มต่อองค์ เมื่อถึง Lv '+VQ23.UNLOCK_LV)+'</p></div>'+
+        '<div class="v24-base"><b>พลังเดิม · '+p.skill+'</b><p>'+p.info+'</p></div></section></div>'+
+        '<p class="v24-tip">แต้มแยกตามเทพ พลังมีผลเฉพาะองค์ที่สถิต · เลือกสกิลสูงสุดได้ 1 ฝั่งต่อองค์</p>';
+      if (focus) {
+        var el=box.querySelector(focus);
+        if (el && !el.disabled) el.focus({preventScroll:true});
+      }
+    }
+    box.onclick=function(e) {
+      var el=e.target.closest('button');
+      if (!el || el.disabled) return;
+      var action=el.dataset.do, focus='[data-node="'+idx+'"]';
+      if (el.dataset.god) {
+        selected=VQ23.find(el.dataset.god); idx=0;confirmReset=false;
+        focus='[data-god="'+selected.id+'"]';
+      } else if (el.dataset.node!=null) {
+        idx=Number(el.dataset.node);confirmReset=false;focus='[data-node="'+idx+'"]';
+      } else if (action==='cancel') {
+        confirmReset=false;focus='[data-do="reset"]';
+      } else if (blocked()) return;
+      else if (action==='reset') {
+        confirmReset=true;focus='[data-do="cancel"]';
+      } else {
+        if (action==='bind') {
+          save.divine=selected.id; renderAvatars();
+        } else if (action==='learn') {
+          if (!VQ24.learn(save,selected.id,idx)) return;
+        } else if (action==='refund' && confirmReset) {
+          if (!VQ24.reset(save,selected.id)) return;
+          idx=0; focus='[data-node="0"]';
+        } else return;
+        confirmReset=false;
+        persist();
+      }
+      var y=body.scrollTop;
+      paint(focus);
+      body.scrollTop=y;
+      if (el.dataset.node!=null && box.querySelector('.v24-actions').getBoundingClientRect().bottom>body.getBoundingClientRect().bottom) {
+        box.querySelector('.v24-actions').scrollIntoView({block:'nearest'});
+      }
+    };
+    paint();
+  }
+  return {open:open, render:render, result:result};
+})();
+
+/* V24_TREE_END */
 init();
 v8Setup();
 fashionStudioSetup();
