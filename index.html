@@ -5052,6 +5052,12 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .chip-vq21.has-quest::after, .chip-vq21.has-dis::after { content: ''; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: #f5a623; box-shadow: 0 0 0 2px #fff; }
 .chip-vq21.has-dis::after { background: #e8590c; }
 .chip-vq21.has-raid.has-raid::after { background: #ff5470; }
+/* V21.12 ทัพกำลังมา = ป้ายเวลาบนปุ่ม (ไม่ใช่จุด) · แถบ "สิ่งที่รอคุณ" บนหน้าเมือง */
+.chip-vq21 .vq21-eta { margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: #fde2e7; color: #b3243f; font-size: 11px; font-style: normal; font-weight: 700; white-space: nowrap; }
+.chip-vq21 .vq21-eta[hidden] { display: none; }
+.vq21-todo { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.vq21-flash { animation: vq21-flash 1.4s ease 2; border-radius: 12px; }
+@keyframes vq21-flash { 50% { box-shadow: 0 0 0 4px #f5a623; } }
 /* V21.4 แม่ทัพ · พัฒนาเมืองที่ยึด · การทูต */
 .vq21-gen { background: #f3ecff; border-radius: 12px; padding: 8px 10px; }
 .vq21-dev { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: #eef6ff; border: 1px solid #c9ddf5; }
@@ -26753,6 +26759,7 @@ function vq21CityView() {
   var c = vq21Box(), city = VQ21_CITIES[c.home], r = vq21RulerOf(c.home), due = vq21TaxDue(), html = vq21Tabs();
   html += vq21RaidCard();
   html += vq21DisCard();
+  html += vq21TodoBar();
   if (vq21Tab === 'map') return html + vq21MapView();
   if (vq21Tab === 'book') return html + vq21BookView();
   if (vq21Tab === 'staff') return html + vq21StaffView();   // V21.9 ตลาด/ลงทุนแบบคุมเองปิดแล้ว (เจ้าหน้าที่เสนอแทน)
@@ -26870,7 +26877,17 @@ function vq21QuestView() {
     (bonus ? '<span class="vq21-tag">[[check]] รับแล้ว</span>' : all ? '<button class="btn btn-primary vq21-sm" data-act="quest" data-i="3">รับโบนัส</button>' : '') + '</div>';
   return html + '<small class="vq21-note">ภารกิจใหม่ทุกเที่ยงคืน · นับตั้งแต่ภารกิจของวันขึ้น · รางวัลที่ไม่กดรับหายไปเมื่อขึ้นวันใหม่</small></div>';
 }
-function vq21QuestDot() { return vq21Quests().some(function (q) { return q.done && !q.got; }); }
+function vq21QuestDot() {
+  var list = vq21Quests(), c = vq21Box();
+  if (list.some(function (q) { return q.done && !q.got; })) return true;
+  return !!list.length && list.every(function (q) { return q.got; }) && !(c.q[3] & 8);   // โบนัสทำครบยังไม่กดรับ
+}
+/* V21.12 แถบบนสุดของหน้าเมือง: บอกว่าจุดบนปุ่มเมืองมาจากอะไร และพาไปที่ปุ่มนั้น */
+function vq21TodoBar() {
+  if (!vq21QuestDot()) return '';
+  return '<div class="vq21-todo"><button class="btn btn-primary vq21-sm" data-act="goquest">[[star]] มีรางวัลภารกิจรอรับ' +
+    (vq21Tab === 'city' ? ' · กดเพื่อไปรับ' : ' (หน้าเมืองของฉัน) · กดเพื่อไปรับ') + '</button></div>';
+}
 /* ── V21.3 ข่าวแผ่นดินล่าสุดในหน้าเมือง ── */
 function vq21NewsPeek() {
   var c = vq21Box();
@@ -27606,6 +27623,13 @@ function vq21Act(act, i) {
   var res = null;
   if (act === 'retry') { if (typeof vq21Ping === 'function') vq21Ping(); setTimeout(vq21Render, 1800); return; }
   if (act === 'tab') { vq21Tab = i === 3 ? 'staff' : i === 2 ? 'book' : i ? 'map' : 'city'; vq21Picking = false; vq21Arm = ''; SFX.ui(); vq21Render(); $('vq21-body').scrollTop = 0; return; }
+  if (act === 'goquest') {
+    if (vq21Tab !== 'city') { vq21Tab = 'city'; vq21Picking = false; vq21Arm = ''; vq21Render(); }
+    SFX.ui();
+    var qs = document.querySelector('#vq21-body .vq21-quests');
+    if (qs) { qs.scrollIntoView({ behavior: 'smooth', block: 'center' }); qs.classList.remove('vq21-flash'); void qs.offsetWidth; qs.classList.add('vq21-flash'); }
+    return;
+  }
   if (act === 'track') {
     vq21Focus = vq21Focus===i && !vq21ListMode ? -1 : i;
     vq21ListMode=false; SFX.ui(); vq21Render();
@@ -27763,13 +27787,31 @@ function vq21Act(act, i) {
   vq21Render();
 }
 
+/* V21.12 จุดบนปุ่มเมือง = "มีสิ่งที่กดทำได้ตอนนี้" เท่านั้น (ครูแจ้ง 18 ธ.ค.: เด็กกดทุกแท็บแล้วจุดแดงไม่หาย)
+   เดิมทัพศัตรูที่ "กำลังมา" ก็ขึ้นจุดแดงหลายชั่วโมงทั้งที่ไม่มีอะไรให้กด → ตอนนี้แสดงเวลาถึงบนปุ่มแทน
+   แตะปุ่มค้าง/ชี้เมาส์ = บอกว่าจุดนี้หมายถึงอะไร */
+function vq21DotWhy() {
+  var c = vq21Box(), ph = vq21RaidPhase(), why = [];
+  if (c.raid && ph === 'here') why.push('ทัพศัตรูมาถึงแล้ว กดป้องกันเมือง');
+  if (Array.isArray(c.dz)) why.push('เกิดภัยพิบัติ กดรับมือ');
+  if (vq21Ready() && c.home >= 0 && vq21QuestDot()) why.push('มีรางวัลภารกิจรอรับ');
+  return why;
+}
 function vq21Dot() {
   var chip = $('btn-vq21-city');
   if (!chip) return;
-  chip.classList.toggle('has-raid', !!vq21Box().raid);
-  chip.classList.toggle('raid-here', vq21RaidPhase() === 'here');
-  chip.classList.toggle('has-dis', Array.isArray(vq21Box().dz));
-  chip.classList.toggle('has-quest', vq21Ready() && vq21Box().home >= 0 && vq21QuestDot());
+  var c = vq21Box(), ph = vq21RaidPhase(), why = vq21DotWhy(), here = !!c.raid && ph === 'here';
+  chip.classList.toggle('has-raid', here);
+  chip.classList.toggle('raid-here', here);
+  chip.classList.toggle('has-dis', Array.isArray(c.dz));
+  chip.classList.toggle('has-quest', vq21Ready() && c.home >= 0 && vq21QuestDot());
+  var eta = chip.querySelector('.vq21-eta');
+  if (!eta) { eta = document.createElement('em'); eta.className = 'vq21-eta'; chip.appendChild(eta); }
+  var coming = !!c.raid && ph === 'coming', now = vq21Now();
+  eta.hidden = !coming;
+  var left = coming && now !== null ? Math.max(0, c.raid[2] - now) : 0;   // ป้ายสั้น (จอมือถือแคบ) · ข้อความเต็มอยู่ใน title
+  eta.textContent = coming ? '⚔ ' + (left >= 3600000 ? Math.round(left / 3600000) + ' ชม.' : Math.max(1, Math.ceil(left / 60000)) + ' น.') : '';
+  chip.title = why.length ? why.join(' · ') : coming ? 'ทัพศัตรูกำลังมา ถึงในอีก ' + vq21Left(left) + ' (ยังไม่ต้องกดอะไร เตรียมทหารไว้)' : '';
 }
 
 function vq21CitySetup() {
