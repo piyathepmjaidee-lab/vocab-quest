@@ -5274,6 +5274,145 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-bz-ok { background: #3bb36b; } .vq21-bz-no { background: #e0564f; } .vq21-bz-do { background: #8a97a8; }
 
 </style>
+<style id="v23-divine-css">
+/* V23 · วงออร่าสวมอยู่ตรงกลาง เอฟเฟกต์เทพมีกรอบตัดซ้ายขวาของตัวเอง */
+.vq23-lit { --edge:-12%; --rail:33%; }
+.vq23-outfit {
+  position:absolute; inset:0; z-index:1; pointer-events:none; clip-path:inset(-60% var(--edge));
+  mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent);
+  mask-clip:no-clip; mask-position:center; mask-repeat:no-repeat;
+  mask-size:calc(100% - var(--edge) - var(--edge)) 220%;
+}
+.vq23-outfit .fashion-wings { scale:.68; }
+.vq23-side {
+  position:absolute; z-index:3; width:var(--rail); height:90%; top:5%; overflow:hidden;
+  display:grid; place-items:center; pointer-events:none; color:var(--spirit);
+}
+.vq23-side.west { right:calc(100% - var(--edge) + 1px); }
+.vq23-side.east { left:calc(100% - var(--edge) + 1px); transform:scaleX(-1); }
+.vq23-side svg { width:100%; height:100%; display:block; overflow:visible; }
+.vq23-emblem,.vq23-sparks { transform-box:fill-box; transform-origin:center; filter:drop-shadow(0 0 3px var(--glint)) drop-shadow(0 0 5px var(--spirit)); }
+.vq23-sparks { animation:vq23Spark 2.4s ease-in-out infinite; }
+[data-spirit=sun] .vq23-emblem { animation:vq23Flame 1.75s ease-in-out infinite; }
+[data-spirit=tide] .vq23-emblem { animation:vq23Flow 3.6s ease-in-out infinite; }
+[data-spirit=stone] .vq23-emblem { animation:vq23Lift 3.2s ease-in-out infinite; }
+[data-spirit=wind] .vq23-emblem { animation:vq23Sweep 2.1s ease-in-out infinite; }
+[data-spirit=moon] .vq23-emblem { animation:vq23Moon 5.5s ease-in-out infinite; }
+[data-spirit=storm] .vq23-emblem { animation:vq23Storm 2.8s ease-out infinite; }
+.vq23-side.east .vq23-sparks { animation-delay:-1.2s; }
+@keyframes vq23Spark { 0%,100% { opacity:.4; transform:translateY(4%); } 55% {opacity:1;transform:translateY(-6%);} }
+@keyframes vq23Flame { 0%,100% {transform:scale(.94,.88) translateY(4%)} 55% {transform:scale(1,1.09) translateY(-4%)} }
+@keyframes vq23Flow { 0%,100% {transform:translateY(7%) rotate(8deg)} 50% {transform:translateY(-8%) rotate(-6deg)} }
+@keyframes vq23Lift { 0%,100% {transform:translateY(5%)} 50% {transform:translateY(-6%)} }
+@keyframes vq23Sweep { 0%,100% {transform:translate(-6%,6%) rotate(-9deg)} 60% {transform:translate(5%,-4%) rotate(5deg)} }
+@keyframes vq23Moon { 0%,100% {transform:rotate(-9deg)} 50% {transform:rotate(9deg)} }
+@keyframes vq23Storm { 0%,60%,100% {opacity:.84} 72% {opacity:1;transform:scale(1.06) skewX(-3deg)} 84% {opacity:.93;transform:scale(.96)} }
+@media(prefers-reduced-motion:reduce) {
+  .vq23-lit .vq23-side .vq23-emblem,.vq23-lit .vq23-side .vq23-sparks { animation:none; }
+}
+/* V12 sprites include transparent margins. On phones use those instead of pushing past the screen. */
+.arena:not(.has3d) #hero-sprite:has(.v12-hero) .fashion-avatar.vq23-lit {
+  --edge:18%; --rail:17%; width:min(46vw,330px); height:min(46vw,330px);
+}
+.arena:not(.has3d) #hero-sprite .vq23-lit:has(.v12-hero) .vq23-outfit .fashion-aura { inset:20%; }
+.arena:not(.has3d) #hero-sprite .vq23-lit:has(.v12-hero) .vq23-outfit .fashion-wings { scale:.34; }
+#atlas-fashion-back .vq23-lit { --edge:-15%; --rail:34%; }
+.arena.has3d #hero-sprite .vq23-side { display:none; }
+#char-face:has(.vq23-lit) { width:94px; height:72px; background:radial-gradient(ellipse at 50% 75%,#453469,#171b38); }
+#char-face .vq23-lit { font-size:36px; --edge:-9%; --rail:34%; }
+#vq23-entry,#vq23-hall { font-family:inherit; }
+#vq23-entry {
+  display:flex; align-items:center; gap:13px; text-align:left; position:relative; width:100%;
+  background:radial-gradient(ellipse at 12% 20%,#584a82,transparent 51%),linear-gradient(108deg,#292147,#161c3b);
+  color:#fff1ca; border:1px solid #e2bb76; border-radius:18px; padding:12px 15px;
+  margin:0 0 14px; box-shadow:0 4px 10px #23144012; cursor:pointer;
+}
+#vq23-entry:hover { border-color:#f5ca76; box-shadow:0 4px 16px #38287238; }
+#vq23-entry.vq23-sealed { border-color:#7d7896; filter:saturate(.45); }
+#vq23-entry.vq23-sealed .vq23-seal { opacity:.7; }
+#vq23-entry b { display:block; font-size:16px; }
+#vq23-entry small { display:block; color:#ede7ff; margin-top:3px; font-size:12px; line-height:1.5; }
+#vq23-entry>span:last-child { margin-left:auto; font-size:26px; color:#edcd88; }
+.vq23-seal { flex:none; display:grid; place-items:center; width:54px; height:54px; }
+.vq23-seal img { width:100%; height:100%; border-radius:50%; outline:1px solid #f0cd8c; outline-offset:2px; }
+.vq23-seal svg { width:48px; height:48px; filter:drop-shadow(0 0 6px #ffdb9b80); }
+#vq23-hall {
+  color:#fff9eb; background:#15192f; border:1px solid #c3a379; border-radius:24px;
+  width:min(606px,calc(100vw - 24px)); max-width:none; max-height:94vh; max-height:94dvh; padding:0;
+  margin:auto; overflow:auto; overscroll-behavior:contain; box-shadow:0 25px 90px #03021e88;
+  text-align:left; line-height:1.5; color-scheme:dark; font-size:15px;
+}
+#vq23-hall::backdrop { background:rgba(9,11,32,.72); backdrop-filter:blur(5px); }
+#vq23-hall :is(button,input) { cursor:pointer; font-family:inherit; touch-action:manipulation; }
+#vq23-hall :focus-visible { outline:2px solid white; outline-offset:2px; }
+#vq23-hall header { display:flex; justify-content:space-between; align-items:center; padding:13px 21px; border-bottom:1px solid #ffebae36; }
+#vq23-heading { font-size:22px; font-weight:800; margin:0; color:#ffe5af; display:inline-block; }
+#vq23-status { color:#ccc7e1; display:inline-block; margin-left:14px; font-size:13px; }
+#vq23-close { background:#ffffff0a; color:#fff; border:1px solid #ffffff35; border-radius:50%; font:24px/1 sans-serif; width:36px; height:36px; }
+.vq23-scene {
+  height:clamp(170px,32vh,275px); position:relative; overflow:hidden; isolation:isolate;
+  background:radial-gradient(ellipse at 77% 100%,color-mix(in srgb,var(--spirit) 45%,transparent),transparent 56%),#10142e;
+}
+.vq23-scene:before,.vq23-scene:after { content:''; position:absolute; inset:0; pointer-events:none; }
+.vq23-scene:before {
+  background:radial-gradient(circle at 22% 31%,#fff9 0 1px,transparent 1.5px) 0 0 / 67px 81px,
+    radial-gradient(circle at 81% 72%,var(--glint) 0 1px,transparent 1.5px) 0 0 / 91px 53px;
+  opacity:.56; z-index:-2;
+}
+.vq23-scene:after { background:linear-gradient(0deg,#15192f 0%,#15192fbd 8%,transparent 35%); z-index:-1; }
+#vq23-portrait {
+  width:63%; height:100%; object-fit:cover; object-position:50% 44%; z-index:-1; position:absolute; left:0; top:0;
+  mask-image:linear-gradient(90deg,#000 46%,transparent 99%);
+}
+#vq23-title { position:absolute; bottom:7px; left:21px; font-size:clamp(17px,4vw,22px); text-shadow:0 2px 5px #090c23; }
+#vq23-figure { position:absolute; inset:2% 0 8% 48%; display:grid; place-items:center; font-size:clamp(60px,12vh,102px); }
+#vq23-figure .fashion-avatar { width:min(25vw,18vh,148px); height:min(25vw,18vh,148px); font-size:min(18vw,13vh,112px); }
+#vq23-desc { padding:10px 21px 14px; display:grid; gap:2px; }
+#vq23-desc b { color:var(--glint); font-size:15px; }
+#vq23-desc span { color:#f0eef9; font-size:14px; }
+.vq23-list { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:0 18px; gap:9px; }
+.vq23-list button {
+  position:relative; overflow:hidden; background:#0f1328; padding:0; color:#dedeee; border-radius:13px; border:1px solid #464767;
+  font-size:13px; line-height:1.65; min-width:0;
+}
+.vq23-list button img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+.vq23-list button span { display:block; padding:4px 0; }
+.vq23-list button[aria-pressed=true] { border-color:var(--glint); box-shadow:0 0 0 1px var(--glint),0 0 16px color-mix(in srgb,var(--spirit) 35%,transparent); color:var(--glint); background:#272844; font-weight:800; }
+.vq23-list button.bound:after { position:absolute; content:""; right:5px; top:5px; width:11px; height:11px; border:2px solid #fff; background:#3fe2b2; border-radius:50%; box-shadow:0 1px 6px #071828; }
+.vq23-option { display:flex; align-items:center; gap:8px; cursor:pointer; margin:16px 21px; font-size:14px; }
+.vq23-option input { width:18px; height:18px; margin:0; accent-color:#ffd083; }
+.vq23-option small { color:#bfbfdb; margin-left:auto; font-size:12px; }
+#vq23-hall footer { display:flex; padding:0 18px 18px; gap:10px; }
+#vq23-hall footer button { min-height:46px; border-radius:14px; font-size:15px; font-weight:800; padding:7px 18px; }
+#vq23-hall button:disabled { opacity:.56; cursor:default; }
+#vq23-apply { flex:1; background:linear-gradient(#ffe4ab,#f8bd62); color:#382136; border:1px solid #ffdc85; }
+#vq23-release { background:transparent; color:#fff4eb; border:1px solid #696681; }
+@media(max-width:510px) {
+  #vq23-hall header {padding:10px 14px}
+  #vq23-heading {font-size:19px}
+  #vq23-status {font-size:12px;margin-left:8px}
+  .vq23-scene {height:min(54vw,26vh)}
+  #vq23-title {left:14px}
+  #vq23-desc {padding:6px 14px 13px;min-height:86px}
+  .vq23-list {grid-template-columns:repeat(3,minmax(0,1fr)); padding:0 14px; gap:9px}
+  .vq23-list button img {aspect-ratio:1.34;object-position:50% 43%}
+  .vq23-list button span {padding:1px 0}
+  .vq23-option {margin:13px 14px;font-size:13px}
+  .vq23-option small {font-size:11px}
+  #vq23-hall footer {padding:0 14px 14px}
+  #vq23-hall footer button {padding:5px 12px;font-size:14px}
+}
+@media(max-height:740px) and (max-width:510px) {
+  .vq23-scene {height:22vh}
+  .vq23-list button img {height:10vh}
+  #vq23-desc {min-height:0}
+}
+@media(max-height:480px) {
+  .vq23-scene {height:147px}
+  #vq23-figure .fashion-avatar {width:94px;height:94px;font-size:71px}
+}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -15598,6 +15737,7 @@ function heroName() {
 function renderAvatars() {
   $('hud-avatar').innerHTML = avatarHTML(false);
   $('char-face').innerHTML = avatarHTML(false);
+  VQ23View.refresh();
   var hs = $('hero-sprite');
   if (hs) hs.innerHTML = avatarHTML(true);
   var hn = $('hero-name');
@@ -17063,6 +17203,7 @@ function startBattle(z, s, reviewPool, isMend, isHard) {
     petGain: null                 // สรุปที่สัตว์เลี้ยงได้หลังจบสเตจ (โชว์ในหน้าสรุปผล)
   };
 
+  VQ23.begin(B, save.divine, save.lv);
   v11ReviewBegin();
   v12PetBegin();
   // สายไม้ขั้นสุดท้ายปั้นโล่ให้ตั้งแต่ก่อนเริ่มปะทะ
@@ -17100,6 +17241,7 @@ function startBattle(z, s, reviewPool, isMend, isHard) {
   v11CombatInit();
   v11AuraBattle();
   atlasBattle();
+  VQ23View.battle();
   // ── ฉากสามมิติ: ตัวละครกับมอนสเตอร์เป็นโมเดลจริง ส่วน HUD ยังเป็น DOM เหมือนเดิม ──
   BATTLE3D.start({
     cls: save.cls,
@@ -17393,7 +17535,7 @@ function onCorrect() {
     }
   }
 
-  dmg = v11CombatDamage(v8Damage(dmg));
+  dmg = VQ23View.hit(v11CombatDamage(v8Damage(dmg)), ultimate);
   petPlan.extra = v11CombatDamage(petPlan.extra);
   followUp = v11CombatDamage(followUp);
   B.monster.hp -= dmg + petPlan.extra + followUp;
@@ -17401,6 +17543,7 @@ function onCorrect() {
   var gaugeGain = 20 + sk('gauge') * 4 + classBonus('gauge') + Math.round(petBonus('gauge'));
   if (v8Spec() && v8BossIdx() === 6 && B.v8.frost) gaugeGain = 0;
   if (sk('k_echo') && (B.isReviewQ || B.review)) gaugeGain *= 2;
+  gaugeGain = VQ23.gauge(B, gaugeGain, ultimate);
   B.ult = ultimate
     ? sk('overload') * 20                                   // ล้นพลัง: เกจไม่รีเซ็ตทั้งหมด
     : Math.min(100, B.ult + gaugeGain);
@@ -17816,6 +17959,7 @@ function monsterStrike(kind) {
   var hardMul = B.hard ? HARD_ATK_MUL : 1;
   var dmg = takeDamage(v11AttackBase(kind, pctDmg) * chargeMul * counterCut *
                        fullCut * lowCut * glassMul * rageMul * stancePen * hardMul * (B.monster.mini ? MINI_ATK_MUL : 1) * v8StrikeMultiplier());
+  dmg = VQ23View.block(kind, dmg);
   save.hp = Math.max(0, save.hp - dmg);
 
   // ลมหายใจสอง: กันตายครั้งแรกของสเตจ
@@ -28292,6 +28436,240 @@ function vq21BizPanel() {
 
 vq21CitySetup();
 /* V21_CITY_END */
+/* V23_DIVINE_BEGIN */
+var VQ23_ART = {"sun":"img/453960de747c62e4.webp","tide":"img/d2cb22a1ceb61623.webp","stone":"img/94f7d5edd66b11ac.webp","wind":"img/c6d9f52543c313b6.webp","moon":"img/5c672ded95360bb0.webp","storm":"img/7fe5c7f215d7abff.webp"};
+/* V23 · เทพสถิต. Save only the choice. The current encounter owns its counters. */
+var VQ23 = (function () {
+  'use strict';
+  var patrons = [
+    { id:'sun', name:'อรุณ', title:'เทพสุริยะ', skill:'เพลิงต่อเนื่อง', color:'#ff6537', light:'#ffe385',
+      info:'โจมตีหลักแรงขึ้น 30% ทุก 3 คอมโบ เช่น คอมโบที่ 3, 6 และ 9' },
+    { id:'tide', name:'วาริน', title:'เทพีวารี', skill:'ธาราฟื้นพลัง', color:'#208cec', light:'#88faff',
+      info:'ตอบถูกสะสมทุก 5 ข้อ ฟื้น HP 3% ของค่าสูงสุด สูงสุด 4 ครั้งต่อสเตจ' },
+    { id:'stone', name:'ภูผา', title:'เทพศิลา', skill:'ปราการอำพัน', color:'#ed9135', light:'#fff1a6',
+      info:'ลดความเสียหายจากการตอบผิด 35% ใน 2 ครั้งแรกที่เสีย HP ต่อสเตจ' },
+    { id:'wind', name:'สายลม', title:'เทพีวายุ', skill:'ลมส่งพลัง', color:'#16c998', light:'#bdffcf',
+      info:'ตอบถูกได้เกจไม้ตายเพิ่ม 5 หน่วย ยกเว้นตอนใช้ท่าไม้ตายหรือเกจถูกผนึก' },
+    { id:'moon', name:'นิศา', title:'เทพีราตรี', skill:'จันทร์ชี้ทาง', color:'#a470ff', light:'#ffd4fa',
+      info:'เริ่มแต่ละสเตจด้วยสิทธิ์ตัดตัวเลือกฟรีเพิ่ม 1 ครั้ง' },
+    { id:'storm', name:'อัสนี', title:'เทพสายฟ้า', skill:'สายฟ้าพิพากษา', color:'#426eff', light:'#89faff',
+      info:'เพิ่มความเสียหายของท่าไม้ตาย 25% ทุกครั้งที่ใช้' }
+  ];
+  function find(id) {
+    for (var i = 0; i < patrons.length; i++) if (patrons[i].id === id) return patrons[i];
+    return null;
+  }
+  var UNLOCK_LV = 90;
+  // A choice saved before Lv 90 stays in the save, but grants nothing until the hero reaches it.
+  function unlocked(lv) { return typeof lv === 'number' && lv >= UNLOCK_LV; }
+  function begin(b, id, lv) {
+    var deity = find(id);
+    if (!deity || !unlocked(lv)) return;
+    b.divine = { id:deity.id, heals:0, guards:0 };
+    if (deity.id === 'moon') b.freeHint++;
+  }
+  // Only the main hit, after companion and follow-up damage have already been computed.
+  function strike(b, dmg, ultimate) {
+    if (!b.divine || dmg <= 0) return dmg;
+    if (b.divine.id === 'sun' && b.combo > 0 && b.combo % 3 === 0) return Math.round(dmg * 1.30);
+    if (b.divine.id === 'storm' && ultimate) return Math.round(dmg * 1.25);
+    return dmg;
+  }
+  function heal(b, hp, max) {
+    var d = b.divine;
+    if (!d || d.id !== 'tide' || d.heals >= 4 || !b.correct || b.correct % 5 || hp >= max || hp <= 0) return 0;
+    d.heals++;
+    return Math.min(max - hp, Math.max(1, Math.round(max * .03)));
+  }
+  function guard(b, kind, dmg) {
+    var d = b.divine;
+    if (!d || d.id !== 'stone' || kind !== 'full' || dmg <= 0 || d.guards >= 2) return dmg;
+    d.guards++;
+    return Math.max(1, Math.round(dmg * .65));
+  }
+  function gauge(b, gain, ultimate) {
+    return b.divine && b.divine.id === 'wind' && gain > 0 && !ultimate ? gain + 5 : gain;
+  }
+  return { patrons:patrons, UNLOCK_LV:UNLOCK_LV, unlocked:unlocked, find:find, begin:begin, strike:strike, guard:guard, heal:heal, gauge:gauge };
+})();
+
+/* V23 · ใช้จุดยึดเดียวกับแฟชั่น แต่แยกพื้นที่วาดออกจากออร่าของที่สวม */
+var VQ23View = (function () {
+  'use strict';
+  var selected, dialog, entry;
+  var shapes = {
+    sun: '<path fill="currentColor" d="M48 136C9 118 7 88 20 60l4 20C42 51 14 47 14 19c31 26 40 48 28 78l12-12c2 21-7 32-6 51Z"/>'+
+      '<path fill="var(--glint)" d="M45 128C8 98 43 79 31 50c24 31-8 42 14 78"/><path fill="white" d="M42 121q-19-16-10-37 1 19 10 37"/>'+
+      '<path d="M47 38l2 10 8 3-8 3-2 10-3-10-7-3 7-3Z" fill="var(--glint)"/>',
+    tide: '<path d="M51 136C-2 108 10 58 39 55c23-2 14 32-2 20 15-8-9-16-11 8q-2 31 25 53Z" fill="currentColor"/>'+
+      '<path fill="var(--glint)" d="M48 128C18 111 7 72 33 61 13 81 35 109 48 128Z"/>'+
+      '<path fill="#edfaff" d="M15 78C2 52 28 24 45 30c9 5-7 23-18 26l4 15-9-10Z"/>'+
+      '<path d="M28 36q10-8 15-3l-2 8-10 2-4 9-6-3Z" fill="#ff8955"/><circle cx="39" cy="36" r="1.9" fill="#102449"/>'+
+      '<path d="M11 76q-7 5-2 17l7-12 10 5-10-14Z" fill="var(--glint)"/><circle cx="44" cy="97" r="5" fill="none" stroke="var(--glint)" stroke-width="2"/>',
+    stone: '<path d="M6 75l19-44 23 25-4 42-12 21Z" fill="currentColor"/><path d="M6 75l19-44 2 44 5 44Z" fill="var(--glint)"/>'+
+      '<path d="M25 31l23 25-21 19Z" fill="#fffbea"/><path d="M27 75l21-19-4 42-12 21Z" fill="#af4c17"/>'+
+      '<path d="M6 75l21 0 21-19m-21 19 5 44" fill="none" stroke="var(--glint)" stroke-width="2"/>'+
+      '<path d="M12 96l8 17-3 13-8-16ZM48 103l6 16-10 20-3-18Z" fill="var(--glint)"/>',
+    wind: '<path d="M49 131Q10 103 8 42l20 20L18 23q36 31 28 66L31 76Z" fill="currentColor"/>'+
+      '<path d="M45 121Q8 90 8 51q7 14 22 23ZM42 87Q40 51 19 32q10 31 23 55Z" fill="var(--glint)"/>'+
+      '<path fill="white" d="M8 54q17 39 33 53Q15 92 8 54Zm15-18q17 13 22 37-15-18-22-37Z"/>'+
+      '<path d="M11 99Q31 121 48 98T40 77q-5 7 4 7" fill="none" stroke="var(--glint)" stroke-width="3" stroke-linecap="round"/>',
+    moon: '<path d="M51 33C-9 41-8 111 51 119 15 94 21 56 51 33Z" fill="currentColor"/>'+
+      '<path d="M50 33C-1 61 13 103 51 119 20 92 24 60 50 33Z" fill="#ffe398"/>'+
+      '<path d="M42 57l4 15 10 5-10 4-4 15-4-15-10-4 10-5Z" fill="#fff8dc"/>'+
+      '<path d="M21 109v18m12-11v20" stroke="var(--glint)" stroke-width="1.4"/><path fill="var(--glint)" d="M21 119l4 8-4 8-4-8ZM33 129l4 8-4 8-4-8Z"/>',
+    storm: '<path d="M38 14 6 87l19-8-12 60 43-86-23 11Z" fill="currentColor"/>'+
+      '<path d="M38 14 14 79l18-6-19 66L49 60l-19 9Z" fill="var(--glint)"/>'+
+      '<path d="M31 42 20 75l17-6-13 39 20-44-17 7Z" fill="white"/>'+
+      '<path d="M14 76 5 54l11-11m23 43 9 10-9 13 10 12" fill="none" stroke="var(--glint)" stroke-width="2.5"/>'
+  };
+  function side(p, right) {
+    return '<span class="vq23-side '+(right?'east':'west')+'" aria-hidden="true"><svg viewBox="0 0 64 160" focusable="false">'+
+      '<g class="vq23-emblem">'+shapes[p.id]+'</g>'+
+      '<path class="vq23-sparks" fill="#fffde2" d="m49 13 2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM12 112l2 6 5 2-5 2-2 6-2-6-5-2 5-2ZM39 139l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/>'+
+      '</svg></span>';
+  }
+  function tint(el, p) {
+    el.style.setProperty('--spirit',p.color);
+    el.style.setProperty('--glint',p.light);
+  }
+  function decorate(host,p) {
+    var avatar = host && host.querySelector('.fashion-avatar');
+    if (!avatar || !p || avatar.classList.contains('vq23-lit')) return;
+    var layers = avatar.querySelectorAll('.fashion-aura,.fashion-wings');
+    if (layers.length) {
+      var band = document.createElement('span');
+      band.className = 'vq23-outfit';
+      layers[0].before(band);
+      layers.forEach(function (layer) { band.appendChild(layer); });
+    }
+    avatar.classList.add('vq23-lit');
+    avatar.dataset.spirit = p.id;
+    tint(avatar,p);
+    avatar.insertAdjacentHTML('beforeend', side(p,false)+side(p,true));
+  }
+  function current() { return VQ23.find(save && save.divine); }
+  function ready() { return !!save && VQ23.unlocked(save.lv); }
+  function battle() {
+    if (!B || !B.divine || save.hideDivine) return;
+    var p = VQ23.find(B.divine.id);
+    // The back plane already follows the projected WebGL hero, even when no costume is equipped.
+    decorate($('atlas-fashion-back'),p);
+    decorate($('hero-sprite'),p);
+  }
+  function pulse() {
+    if (save.hideDivine || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var host = $('arena').classList.contains('has3d') ? $('atlas-fashion-back') : $('hero-sprite');
+    if (host) host.querySelectorAll('.vq23-side svg').forEach(function (el) {
+      if (el.animate) el.animate([{opacity:1},{opacity:.58,offset:.13},{opacity:1,filter:'brightness(1.8)',offset:.38},{opacity:1}],{duration:540});
+    });
+  }
+  function hit(dmg,ultimate) {
+    if (!B.divine) return dmg;
+    var result = VQ23.strike(B,dmg,ultimate);
+    var recover = B.divine.id === 'tide' ? VQ23.heal(B,save.hp,maxHp()) : 0;
+    if (recover) {
+      save.hp += recover;
+      renderHeroHp();
+      floatText('วาริน +'+recover,'heal','hero');
+    }
+    if (recover || result > dmg) pulse();
+    return result;
+  }
+  function block(kind,dmg) {
+    var result = VQ23.guard(B,kind,dmg);
+    if (result < dmg) {
+      pulse();
+      floatText('ภูผา กันได้ '+(dmg-result),'guard','hero');
+    }
+    return result;
+  }
+  function face(p) {
+    return '<img alt="" loading="lazy" src="'+VQ23_ART[p.id]+'">';
+  }
+  function refresh() {
+    var p=current();
+    if (p && !save.hideDivine && ready()) decorate($('char-face'),p);
+    if (!entry) return;
+    var need = 'ปลดล็อกที่ Lv '+VQ23.UNLOCK_LV+' · ตอนนี้ Lv '+(save ? save.lv : 1);
+    entry.classList.toggle('vq23-sealed',!ready());
+    var medallion = p ? face(p) : '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor"><circle cx="28" cy="28" r="21"/><path d="M28 1 33 22 54 28 33 34 28 55 23 34 2 28 23 22Z" fill="currentColor"/><path d="M12 12 28 18 44 12 38 28 44 44 28 38 12 44 18 28Z"/><circle cx="28" cy="28" r="4" fill="#352352"/></svg>';
+    entry.innerHTML='<span class="vq23-seal">'+medallion+'</span><span><b>เทพสถิต'+(p?' · '+p.name:'')+'</b><small>'+
+      (!ready()?need+(p?' · '+p.name+'ยังไม่ทำงาน':''):p?p.skill+(save.hideDivine?' · ซ่อนออร่า':''):'เลือกเทพ 1 ใน 6 องค์เพื่อรับพลังติดตัว')+'</small></span><span aria-hidden="true">›</span>';
+  }
+  function locked() { return !!(window.isVisiting || v8Practice || B || !save); }
+  function draw() {
+    var p=selected, active=current();
+    tint(dialog,p);
+    $('vq23-portrait').src=VQ23_ART[p.id];
+    var stage=$('vq23-figure');
+    stage.innerHTML=avatarHTML(false);
+    if ($('vq23-light').checked) decorate(stage,p);
+    $('vq23-title').textContent=p.name+' · '+p.title;
+    $('vq23-desc').innerHTML='<b>'+p.skill+'</b><span>'+p.info+'</span>';
+    dialog.querySelectorAll('[data-patron]').forEach(function(el){
+      el.setAttribute('aria-pressed',String(el.dataset.patron===p.id));
+      el.classList.toggle('bound',!!active && el.dataset.patron===active.id);
+    });
+    $('vq23-status').textContent=window.isVisiting?'โหมดเยี่ยมชม':!ready()?'ปลดล็อกที่ Lv '+VQ23.UNLOCK_LV+' · ดูได้อย่างเดียว':active?'สถิตอยู่ · '+active.name:'เลือกได้ครั้งละ 1 องค์';
+    $('vq23-apply').textContent=!ready()?'ถึง Lv '+VQ23.UNLOCK_LV+' จึงเลือกได้':active===p?'บันทึกการแสดงผล':'ให้'+p.name+'สถิต';
+    $('vq23-apply').disabled=locked() || !ready() || (active===p && $('vq23-light').checked===!save.hideDivine);
+    $('vq23-release').hidden=!active;
+    $('vq23-release').disabled=locked();
+  }
+  function commit(release) {
+    if (locked() || !dialog.open || (!release && !ready())) return;
+    if (release) delete save.divine;
+    else save.divine=selected.id;
+    if ($('vq23-light').checked) delete save.hideDivine;
+    else save.hideDivine=true;
+    persist();
+    dialog.close();
+    renderAvatars();
+    toast(release?'ถอนเทพสถิตแล้ว':selected.name+'สถิตแล้ว · '+selected.skill);
+  }
+  function setup() {
+    entry=document.createElement('button');
+    entry.id='vq23-entry';
+    entry.type='button';
+    entry.setAttribute('aria-haspopup','dialog');
+    document.querySelector('#tab-char .char-hero').after(entry);
+    dialog=document.createElement('dialog');
+    dialog.id='vq23-hall';
+    dialog.setAttribute('aria-labelledby','vq23-heading');
+    dialog.innerHTML='<header><div><h2 id="vq23-heading">เทพสถิต</h2><small id="vq23-status"></small></div><button type="button" id="vq23-close" aria-label="ปิด">×</button></header>'+
+      '<div class="vq23-scene"><img id="vq23-portrait" alt=""><div id="vq23-figure" aria-hidden="true"></div><strong id="vq23-title"></strong></div>'+
+      '<div id="vq23-desc" aria-live="polite"></div>'+
+      '<div class="vq23-list" role="group" aria-label="เลือกดูเทพ">'+VQ23.patrons.map(function(p){
+        return '<button type="button" data-patron="'+p.id+'" aria-label="'+p.name+' '+p.title+'">'+face(p)+'<span>'+p.name+'</span></button>';
+      }).join('')+'</div>'+
+      '<label class="vq23-option"><input type="checkbox" id="vq23-light">แสดงออร่าเทพ<small>ซ่อนแล้วยังได้พลัง</small></label>'+
+      '<footer><button type="button" id="vq23-release">ถอนเทพ</button><button type="button" id="vq23-apply"></button></footer>';
+    document.body.appendChild(dialog);
+    entry.onclick=function(){
+      if (!save || B || v8Practice) return;
+      selected=current() || VQ23.patrons[0];
+      $('vq23-light').checked=!save.hideDivine;
+      draw();
+      dialog.showModal();
+      dialog.scrollTop=0;
+    };
+    dialog.querySelector('.vq23-list').onclick=function(e){
+      var choice=e.target.closest('[data-patron]');
+      if (!choice) return;
+      selected=VQ23.find(choice.dataset.patron);
+      draw();
+    };
+    $('vq23-close').onclick=function(){dialog.close();};
+    $('vq23-apply').onclick=function(){commit(false);};
+    $('vq23-release').onclick=function(){commit(true);};
+    $('vq23-light').onchange=draw;
+    refresh();
+  }
+  return { setup:setup, refresh:refresh, battle:battle, hit:hit, block:block };
+})();
+
+/* V23_DIVINE_END */
 init();
 v8Setup();
 fashionStudioSetup();
@@ -28303,6 +28681,7 @@ v11CombatSetup();
 v11AuraSetup();
 v11ReviewSetup();
 v12PetSetup();
+VQ23View.setup();
 document.title='Vocab Quest V15 · ดินแดนหลังแผนที่';
 /* ═══════════ V17 · หน้าเข้าเกมของภาค 2 ═══════════
    เรียกท้ายสุดของ closure (หลัง v12PetSetup ซึ่งหลัง v8/v8.2/v9 ที่สร้างฝั่งเรื่องราวของหน้าแรก)
