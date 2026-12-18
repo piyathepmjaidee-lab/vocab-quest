@@ -5318,6 +5318,11 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .arena:not(.has3d) #hero-sprite .vq23-lit:has(.v12-hero) .vq23-outfit .fashion-wings { scale:.34; }
 #atlas-fashion-back .vq23-lit { --edge:-15%; --rail:34%; }
 .arena.has3d #hero-sprite .vq23-side { display:none; }
+/* Phones: the battle hero is small, so keep the god rails clear of the body and a little quieter. */
+@media(max-width:700px) {
+  #atlas-fashion-back .vq23-lit { --edge:-32%; --rail:26%; }
+  #atlas-fashion-back .vq23-side { opacity:.8; }
+}
 #char-face:has(.vq23-lit) { width:94px; height:72px; background:radial-gradient(ellipse at 50% 75%,#453469,#171b38); }
 #char-face .vq23-lit { font-size:36px; --edge:-9%; --rail:34%; }
 #vq23-entry,#vq23-hall { font-family:inherit; }
