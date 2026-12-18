@@ -5242,10 +5242,15 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 
 /* ── V21.10 ทหารประจำเมือง ── */
 .vq21-units { margin:6px 0; }
-.vq21-utag { display:inline-flex; align-items:center; gap:6px; padding:4px 10px 4px 4px; border-radius:999px; background:rgba(25,53,87,.08); border:1px solid var(--line); font-size:12px; }
-.vq21-utag b { font-size:13px; }
-.vq21-utag small { opacity:.75; }
-.vq21-utag .vq21-uimg, .vq21-utag .vq21-art { width:28px; height:28px; border-radius:50%; object-fit:cover; flex:none; display:inline-block; }
+.vq21-utag {
+  display:inline-grid; grid-template-columns:40px minmax(0,1fr); align-items:center; column-gap:9px;
+  max-width:100%; padding:4px 14px 4px 4px; border-radius:25px; background:rgba(25,53,87,.06);
+  border:1px solid var(--line); line-height:1.4; vertical-align:middle;
+}
+.vq21-utag b { font-size:14px; align-self:end; }
+.vq21-utag small { font-size:12px; color:var(--muted); align-self:start; }
+.vq21-utag .vq21-uimg, .vq21-utag .vq21-art { grid-row:1 / 3; width:40px; height:40px; border-radius:50%; object-fit:cover; }
+.vq21-utag .vq21-uimg { box-shadow:0 0 0 1px #e2b25b, 0 2px 4px rgba(25,53,87,.18); }
 .vq21-stacks { margin:8px 0; display:flex; flex-direction:column; gap:6px; }
 .vq21-stk { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:6px 8px; border-radius:12px; border:1px solid var(--line); }
 .vq21-stk.nat { border-color:#ffb549; }
@@ -22688,7 +22693,7 @@ function vq18ReplaySetup() {
 vq18ReplaySetup();
 /* V18_REPLAY_END */
 /* V21_CITY_BEGIN */
-window.VQ21_UNIT_ART = {};
+window.VQ21_UNIT_ART = {"archive":"img/454cf26c69b97615.webp","cave":"img/8a3b8a17fab50483.webp","coral":"img/91fbcf13e4c854e9.webp","dream":"img/51d23a4d9cebac7d.webp","dunes":"img/da8d123ac26fe916.webp","forest":"img/8178293121f117e7.webp","forge":"img/c310d5ddcd98ba9c.webp","glacier":"img/c7b25b3da3053c60.webp","ice":"img/a6ca2951c35eb311.webp","lantern":"img/0e33997416178679.webp","lotus":"img/53f8980d1e1ce3a0.webp","meadow":"img/426fbe28f3aff9f7.webp","mirror":"img/bfb87b3e25d73140.webp","moon":"img/c577bfdc3f1426d1.webp","paper":"img/b57f884e1f75b1a7.webp","sands":"img/30d1d36344c99af6.webp","temple":"img/9994d246b06e9298.webp","tower":"img/eef6c81365e892a1.webp","volcano":"img/241a97e8fc353cd5.webp","wave":"img/8c150710cdb01c85.webp"};
 /* ══════════ V21 ระบบเจ้าเมือง · ข้อมูล ══════════
    สเปกเต็มอยู่ใน V21-README.md — ตัวเลขทุกตัวในไฟล์นี้มาจากสเปก แก้ที่นี่ที่เดียว
    ลำดับเมือง = ลำดับบท (0-19) ห้ามเรียงใหม่ เพราะ save.city.home / own อ้างด้วยเลขนี้ */
