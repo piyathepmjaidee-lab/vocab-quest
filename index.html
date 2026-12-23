@@ -31134,17 +31134,46 @@ v11ReviewSetup();
 v12PetSetup();
 VQ23View.setup();
 vq25Setup();
-document.title='Vocab Quest V26 · เรื่องเล่าในรอยพับ';
+document.title='Vocab Quest V15 · ดินแดนหลังแผนที่';
 /* ═══════════ V17 · หน้าเข้าเกมของภาค 2 ═══════════
    เรียกท้ายสุดของ closure (หลัง v12PetSetup ซึ่งหลัง v8/v8.2/v9 ที่สร้างฝั่งเรื่องราวของหน้าแรก)
    เปลี่ยนแค่หน้าตา/ข้อความ ไม่แตะ .pin-box / #btn-login-submit / #title-total ที่โค้ดล็อกอินและ renderTitle ใช้
    ภาพมาจาก STORY_EMBED (p2-step = ฉากเต็มจอ, portrait-quill = ควิลล์บนการ์ด) ไม่มีภาพ = หน้าเดิมแค่เปลี่ยนสี */
+/* ป้าย/ฉาก/ผู้นำทางตามภาคที่ผู้เล่นคนล่าสุดของเครื่องนี้ไปถึง (ครูสั่ง 23 ธ.ค. 2026) · ยังไม่มีเซฟในเครื่อง = ภาค 1 */
+var VQ17_ACTS = [
+  { kicker: 'ภาค 1 · Act I', h: 'ดาวหัวใจ<br><em>ที่แตกสลาย</em>', sub: 'VOCAB QUEST · ตามหาเศษดาวที่ร่วงลงริมลำธาร ', chip: '✦ เศษดาว 10 ดวง',
+    small: 'ACT I · THE STARHEART', h2: 'เริ่มจากหมู่บ้านกรีนเวล บทที่ 1–10', p: 'เก็บเศษดาวไปกับฟิน แล้วเติมชื่อที่หายไปบนแผนที่ของยายเมริดา', art: 'ch1', face: 'portrait-fin', title: 'ดาวหัวใจ' },
+  { kicker: 'ภาค 2 · Act II', h: 'ดินแดน<br><em>หลังแผนที่</em>', sub: 'VOCAB QUEST · ราชินีผีเสื้อขโมยคำไปซ่อนไว้ด้านหลังแผนที่ ', chip: '✨ ต้นไม้ดวงดาว',
+    small: 'ACT II · THE BACKSIDE OF THE MAP', h2: 'การเดินทางบทที่ 11–20', p: 'คำจาก Oxford 3000 & Cambridge 2000 · ช่วยควิลล์เรียกชื่อผู้พิทักษ์ที่ถูกลืมกลับมา', art: 'p2-step', face: 'portrait-quill', title: 'ดินแดนหลังแผนที่' },
+  { kicker: 'ภาค 3 · Act III', h: 'เรื่องเล่า<br><em>ในรอยพับ</em>', sub: 'VOCAB QUEST · นิทานที่ยังเล่าไม่จบ รอให้เธอเติมคำที่หายไป ', chip: '🧩 ต่อประโยค',
+    small: 'ACT III · THE STORY IN THE FOLD', h2: 'การเดินทางบทที่ 21–30', p: 'เติมประโยคไปกับคอมมา เลือกธาตุคู่ใจ และเขียนสมุดนิทานของตัวเอง', art: 'ch21', face: 'portrait-comma', title: 'เรื่องเล่าในรอยพับ' }
+];
+function vq17Act() {
+  if (!localStorage.getItem(SAVE_KEY) || !save || !save.pg) return 0;
+  var top = currentZone();
+  for (var z in save.pg) if (save.pg[z] > 0 && +z > top && +z < ZONE_COUNT) top = +z;
+  return Math.max(0, Math.min(VQ17_ACTS.length - 1, Math.floor(atlasRegion(top) / 10)));
+}
+function vq17ShowAct() {
+  var scr = document.getElementById('screen-title');
+  if (!scr) return;
+  var n = vq17Act(), a = VQ17_ACTS[n], art = (typeof STORY_EMBED !== 'undefined' && STORY_EMBED) || {};
+  var put = function (sel, key, html) { var el = scr.querySelector(sel); if (el) el[html ? 'innerHTML' : 'textContent'] = a[key]; };
+  scr.dataset.act = n + 1;
+  if (art[a.art]) scr.style.setProperty('--vq17-art', 'url("' + art[a.art] + '")');
+  put('.title-main', 'h', true); put('.vq17-kicker', 'kicker'); put('.vq17-chip', 'chip');
+  put('.v8-banner small', 'small'); put('.v8-banner h2', 'h2'); put('.v8-banner p', 'p');
+  var sub = scr.querySelector('.title-sub'), total = document.getElementById('title-total');
+  if (sub && total) { sub.textContent = a.sub; total.hidden = true; sub.appendChild(total); }   // ต้องใช้ span#title-total ตัวเดิม
+  var bird = scr.querySelector('.vq17-quill');
+  if (bird && art[a.face]) bird.style.setProperty('--vq17-quill', 'url("' + art[a.face] + '")');
+  document.title = 'Vocab Quest · ' + a.title;
+}
 function vq17LoginSetup() {
   var scr = document.getElementById('screen-title');
   if (!scr) return;
   var art = (typeof STORY_EMBED !== 'undefined' && STORY_EMBED) || {};
   scr.classList.add('vq17');
-  if (art['p2-step']) scr.style.setProperty('--vq17-art', 'url("' + art['p2-step'] + '")');
   if (!scr.querySelector('.vq17-bg')) {
     var bg = document.createElement('div');
     bg.className = 'vq17-bg';
@@ -31156,45 +31185,26 @@ function vq17LoginSetup() {
   var story = scr.querySelector('.v82-title-story') || scr.querySelector('.title-wrap');
   var h1 = scr.querySelector('.title-main');
   if (h1) {
-    h1.innerHTML = 'ดินแดน<br><em>หลังแผนที่</em>';
     if (!scr.querySelector('.vq17-kicker')) {
       var k = document.createElement('div');
       k.className = 'vq17-kicker';
-      k.textContent = 'ภาค 2 · Act II';
       h1.parentNode.insertBefore(k, h1);
     }
   }
   var sub = scr.querySelector('.title-sub');
-  var total = document.getElementById('title-total');
-  if (sub && total) {
-    // ต้องย้าย span#title-total ตัวเดิมเข้าไป ไม่ใช่สร้างใหม่ เพราะ renderTitle เขียนตัวเลขผ่าน id นี้
-    sub.textContent = 'VOCAB QUEST · ราชินีผีเสื้อขโมยคำไปซ่อนไว้ด้านหลังแผนที่ ';
-    total.hidden = true;
-    sub.appendChild(total);
-  }
   if (sub && !scr.querySelector('.vq17-facts')) {
     var facts = document.createElement('div');
     facts.className = 'vq17-facts';
     facts.innerHTML = '<span><b>' + VOCAB.length.toLocaleString('th-TH') + '</b> คำ</span>' +
-      '<span><b>30</b> บท</span><span><b>' + ZONE_COUNT + '</b> ด่าน</span><span>✨ ต้นไม้ดวงดาว</span>';
+      '<span><b>30</b> บท</span><span><b>' + ZONE_COUNT + '</b> ด่าน</span><span class="vq17-chip"></span>';
     sub.parentNode.insertBefore(facts, sub.nextSibling);
   }
-  var banner = scr.querySelector('.v8-banner');
-  if (banner) {
-    var sm = banner.querySelector('small'), h2 = banner.querySelector('h2'), p = banner.querySelector('p');
-    var added = (typeof VQ17_ON !== 'undefined' && VQ17_ON && typeof VQ17_WORDS !== 'undefined') ? VQ17_WORDS.length : 0;
-    if (sm) sm.textContent = 'ACT II · THE BACKSIDE OF THE MAP';
-    if (h2) h2.textContent = added ? 'คำใหม่ ' + added + ' คำ รออยู่ในบท 11–20' : 'บท 11–20 เปิดแล้ว';
-    if (p) p.textContent = 'คำจาก Oxford 3000 & Cambridge 2000 · ช่วยควิลล์เรียกชื่อผู้พิทักษ์ที่ถูกลืมกลับมา';
-  }
-
   var panel = document.getElementById('login-panel');
   if (panel && !panel.querySelector('.vq17-quill')) {
     var bird = document.createElement('div');
     bird.className = 'vq17-quill';
     bird.setAttribute('aria-hidden', 'true');
-    if (art['portrait-quill']) bird.style.setProperty('--vq17-quill', 'url("' + art['portrait-quill'] + '")');
-    else bird.hidden = true;
+    if (!art['portrait-quill']) bird.hidden = true;
     var say = document.createElement('div');
     say.className = 'vq17-quill-say';
     say.textContent = 'ใส่รหัสแล้วพาฉันข้ามขอบแผนที่ทีนะ!';
@@ -31207,6 +31217,9 @@ function vq17LoginSetup() {
     if (go) go.textContent = 'ก้าวเข้าแผนที่';
   }
   if (story) story.classList.add('vq17-story');
+  vq17ShowAct();
+  var titleBase = renderTitle;                  // เปลี่ยนเซฟ/ลบเซฟแล้วกลับหน้าแรก = ป้ายตามคนใหม่
+  renderTitle = function () { var r = titleBase.apply(this, arguments); vq17ShowAct(); return r; };
 }
 
 /* ═══════════ V17 · โหมดเต็มจอ (ซ่อนแถบเบราว์เซอร์บน-ล่าง) ═══════════
