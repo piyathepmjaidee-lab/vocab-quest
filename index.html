@@ -5279,6 +5279,46 @@ div.char-name { background: none !important; border: 0 !important; padding: 0 !i
 .vq21-bz-ok, .vq21-bz-no, .vq21-bz-do { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; }
 .vq21-bz-ok { background: #3bb36b; } .vq21-bz-no { background: #e0564f; } .vq21-bz-do { background: #8a97a8; }
 
+/* ══════════ V27 ฉาก 3D ══════════ */
+.vq27-slot { margin: 0 0 14px; height: clamp(300px, 48vh, 430px); }
+.vq27-stage { position: relative; height: 100%; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #26345c; }
+.vq27-host { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: pan-y; cursor: grab; }
+.vq27-host:active { cursor: grabbing; }
+.vq27-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vq27-chips { display: flex; gap: 6px; padding: 8px; overflow-x: auto; background: #1f2b4f; }
+.vq27-chips button { flex: 1 0 auto; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 10px; background: #33426f; color: #fff; font: 600 13px/1.3 inherit; font-family: inherit; cursor: pointer; }
+.vq27-chips button[aria-pressed=true] { background: #ffd05c; color: #3a2600; }
+@media (max-width: 460px) { .vq27-chips { gap: 4px; padding: 6px; } .vq27-chips button { padding: 6px 5px; } }
+.vq27-tools { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
+.vq27-tools button { min-width: 40px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: rgba(18, 26, 54, .78); color: #fff; font: 600 13px inherit; font-family: inherit; cursor: pointer; }
+.vq27-tools [hidden], .vq27-tip[hidden] { display: none; }
+.vq27-tools [data-v27=full] { font-size: 20px; padding: 0; }
+.vq27-tip { position: absolute; transform: translate(-50%, -100%); max-width: 78%; padding: 8px 12px; border-radius: 12px; background: #fffaf0; color: #4a3d33; font-size: 12px; line-height: 1.45; pointer-events: none; box-shadow: 0 4px 14px rgba(10, 16, 40, .35); width: max-content; }
+.vq27-tip b { display: block; font-size: 14px; color: #2c2540; }
+.vq27-stage.live .vq27-chips, .vq27-stage.live .vq27-tools { display: none; }
+.vq27-stage.full { position: fixed; inset: 0; z-index: 9000; height: auto; border-radius: 0; }
+.vq27-stage.full .vq27-host { touch-action: none; }
+.vq27-stage button:focus-visible, .vq27-film button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.vq21-quiz .vq27-slot { height: clamp(190px, 32vh, 320px); }
+.vq27-film { position: fixed; inset: 0; z-index: 9100; background: #101630; color: #fff; }
+.vq27-film .vq27-host { position: absolute; inset: 0; cursor: default; }
+.vq27-head { position: absolute; left: 16px; top: 16px; padding: 8px 14px; border-radius: 12px; background: rgba(16, 22, 48, .74); font-weight: 700; font-size: 16px; max-width: calc(100% - 130px); }
+.vq27-skip { position: absolute; right: 16px; top: 16px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 12px; background: rgba(16, 22, 48, .74); color: #fff; font: 600 15px inherit; font-family: inherit; cursor: pointer; }
+.vq27-skip[hidden], .vq27-card[hidden] { display: none; }
+.vq27-card { position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100% - 32px)); box-sizing: border-box; padding: 18px 20px; border-radius: 20px; background: #fffaf0; color: #43384f; text-align: center; animation: vq27-up .45s cubic-bezier(.2, 1.2, .4, 1); }
+.vq27-card h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.35; color: #1f7a4d; }
+.vq27-card.lose h2 { color: #b0303c; }
+.vq27-card dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 0 0 16px; }
+.vq27-card dt { font-size: 12px; color: #75697f; }
+.vq27-card dd { margin: 0; font-weight: 700; font-size: 17px; }
+.vq27-card .btn { width: 100%; }
+@keyframes vq27-up { from { transform: translate(-50%, 40px); opacity: 0; } }
+.vq27-divine { position: absolute; left: 0; right: 0; bottom: 8%; z-index: 27; text-align: center; pointer-events: none; color: #fff; animation: vq27-div 2.7s both; text-shadow: 0 2px 0 var(--c), 0 0 18px var(--c), 0 0 4px rgba(0, 0, 0, .7); }
+.vq27-divine small { display: block; font-size: 13px; font-weight: 700; color: var(--g); }
+.vq27-divine b { display: block; font-size: clamp(22px, 6.4vw, 38px); line-height: 1.3; }
+@keyframes vq27-div { 0% { opacity: 0; transform: scale(1.5); } 14%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vq27-card, .vq27-divine { animation: none; } }
+
 </style>
 <style id="v23-divine-css">
 /* V23 · วงออร่าสวมอยู่ตรงกลาง เอฟเฟกต์เทพมีกรอบตัดซ้ายขวาของตัวเอง */
@@ -11073,6 +11113,13 @@ function v9SyncBattleFashion(){
       var mp = mobRig ? mobRig.root.position : MOB_AT;
       var ctx = Object.assign({ heroFeet: heroPt(0.04), heroCenter: heroPt(0.85), mobAt: new T.Vector3(mp.x, 0, mp.z), mobCenter: mobPt() }, opts || {});
       add(window.VQSkillFX.proc(kind, ctx));
+    },
+    divine: function (id, img) {
+      if (!on() || !window.VQ27 || !window.VQ27.divine) return false;
+      var mp = mobRig ? mobRig.root.position : MOB_AT;
+      var e = window.VQ27.divine(id, { mob: new T.Vector3(mp.x, 0, mp.z), h: mobRig ? (mobRig.opt.artHeight || mobRig.opt.height || 1.5) * mobRig.root.scale.x : 2, img: img, camera: S.camera, onHit: function () { play('mob', 'hit'); } });
+      add(e);
+      return !!e;
     },
     cast: cast, impact: impact, ult: ult, mobAttack: mobAttack, die: die, win: win
   };
@@ -18619,12 +18666,13 @@ function fxUltimateBeam() {
   playHeroUltCutscene(function () {
     if (BATTLE3D.on()) {
       BATTLE3D.ult(save.cls);
+      vq27Divine();
       animate($('arena'), 'quake');
     }
   });
 
   if (BATTLE3D.on()) {
-    return 700;
+    return 700 + vq27DivineMs();
   }
   var from = arenaPoint($('hero-sprite')), to = arenaPoint($('enemy-sprite'));
   var dx = to.x - from.x, dy = to.y - from.y;
@@ -24293,6 +24341,7 @@ function vq21Resolve(grp) {
     });
     return { kind: 'r', ch: ch, n: sent };
   }
+  var foe = vq21Np()[ch], view = { lv: foe ? foe.slice(4, 8) : [1, 1, 1, 1], hp: [100, 100, 100, 100] };   // V27
   var n = c.n++, def = vq21NpcPower(ch) * (1 + vq21Alert(ch)), atk = 0, sent = 0;
   grp.forEach(function (m) { atk += vq21SquadPower(m[1], true, skOf(m), vq21MarchOrg(m)); sent += m[1]; });
   var b = vq21Battle(atk, def, n), lefts = grp.map(function (m) { return m[1] - Math.round(m[1] * b.atkLoss * (1 - vq21UnitV(vq21MarchOrg(m), 'loss'))); });
@@ -24317,7 +24366,7 @@ function vq21Resolve(grp) {
     grp.forEach(function (m, i) { vq21MarchBack(m, lefts[i]); });   // ผู้รอดแต่ละทัพถอยกลับเมืองต้นทางของตัวเอง
   }
   if (vq21TotalTroops() <= 0) c.t[1] = 0;
-  return { kind: 'a', ch: ch, win: b.win, sent: sent, left: left, r: b.r, joint: grp.length };
+  return { kind: 'a', ch: ch, win: b.win, sent: sent, left: left, r: b.r, joint: grp.length, org: vq21MarchOrg(grp[0]), view: view };
 }
 
 /* ── ส่วยจากเมืองที่ยึด ── นับจากวันที่ยึด เก็บค้างได้ 2 วัน · บัฟนครใต้สมุทร / สติลซี */
@@ -24428,10 +24477,11 @@ function vq21RaidResolve(correct) {
   }
   var self = correct !== null && correct !== undefined;
   var help = vq21AllyHelp(ch);
+  var view = vq21WallView(tg);                     // V27 สภาพเมืองก่อนศึก ใช้วาดฉาก 3D
   var ready = c.rd === n ? 1 + VQ21.READY_DEF : 1;      // V21.9 A3 ขุนพลเตรียมรับศึกไว้
   delete c.rd;
   var def = vq21TargetPower(tg) * (self ? 1 + vq21DefBonus(correct) : (vq21Buff('vigil') || 1)) * ready + help.pow;
-  var b = vq21Battle(enemy, def, n), out = { ch: ch, home: tg < 0, win: !b.win, enemy: enemy, def: Math.round(def), self: self, help: help };
+  var b = vq21Battle(enemy, def, n), out = { ch: ch, home: tg < 0, win: !b.win, enemy: enemy, def: Math.round(def), self: self, help: help, src: src, view: view };
   if (help.pow) vq21Log('🤝 ' + vq21Short(help.lord) + 'ส่งทหาร ' + help.n + ' นายมาช่วยรบที่' + name + 'ตามสัญญาพันธมิตร');
   var keep = 1 - b.defLoss;                        // defLoss = ส่วนที่ฝ่ายป้องกัน (เรา) เสีย ทั้งตอนชนะและแพ้
   var lostTroops;
@@ -24493,6 +24543,13 @@ function vq21RaidResolve(correct) {
   return out;
 }
 
+/* V27 สภาพสิ่งก่อสร้างของเมืองที่ถูกบุก (tg < 0 = เมืองหลัก) เรียง [กำแพง, ค่าย, คลัง, ตลาด] · อ่านอย่างเดียว */
+function vq21WallView(tg) {
+  var c = vq21Box(), k = tg < 0 ? -1 : vq21OwnIdx(tg);
+  if (k < 0) return { lv: c.b.map(function (b) { return b[0]; }), hp: c.b.map(function (b) { return b[1]; }) };
+  var b = vq21OwnX(c.own[k]).b;
+  return { lv: [b[0], b[1], 1, b[2]], hp: [100, 100, 100, 100] };
+}
 /* เรียกตอนเปิดเกม/เปิดหน้าเมือง และทุกนาที · defending = กำลังตอบคำถามป้องกันอยู่ อย่าเพิ่งตัดสินเอง */
 function vq21Tick(defending) {
   var c = vq21Box(), out = {};
@@ -26992,6 +27049,7 @@ function vq21Open() {
 function vq21Close() {
   if (vq21Quiz) vq21QuizEnd();            // ปิดกลางคัน = ได้ฝีมือตามข้อที่ตอบถูกไปแล้ว
   $('vq21-city').hidden = true; vq21Arm = ''; clearInterval(vq21Timer);
+  if (typeof vq27Close === 'function') vq27Close();
 }
 
 function vq21CityCard(ch, mode) {
@@ -27036,6 +27094,7 @@ function vq21CityView() {
   if (vq21Tab === 'map') return html + vq21MapView();
   if (vq21Tab === 'book') return html + vq21BookView();
   if (vq21Tab === 'staff') return html + vq21StaffView();   // V21.9 ตลาด/ลงทุนแบบคุมเองปิดแล้ว (เจ้าหน้าที่เสนอแทน)
+  if (typeof vq27Slot === 'function') html += vq27Slot();   // V27 เมือง 3D
   html += vq21WaitCard();
   html += '<div class="vq21-home"><span class="vq21-hi">' + vq21Icon(city.icon) + '</span><div><b>' + city.name + '</b>' +
     '<small>บทที่ ' + (c.home + 1) + ' · ใต้การปกครองของ' + r.name + '</small>' +
@@ -27171,23 +27230,33 @@ function vq21NewsPeek() {
     '</div><button class="btn vq21-move" data-act="tab" data-i="1">[[map]] ดูแผนที่และข่าวทั้งหมด</button>';
 }
 
+/* V27 หน้าเมืองเปิดอยู่ = เล่นฉากศึก 3D ก่อนแล้วค่อยแจ้งผล · ไม่งั้นแจ้งทันทีแบบเดิม (quiet = ฉากเล่นเสียงผลไปแล้ว) */
 function vq21RaidToast(o) {
+  if (typeof vq27Film === 'function' && vq27Film(o, function () { vq21RaidToast0(o, true); })) return;
+  vq21RaidToast0(o);
+}
+function vq21RaidToast0(o, quiet) {
   if (!o || o.none) return;
   var name = VQ21_CITIES[o.ch].name;
-  if (o.win) { SFX.win(); vq21Toast('[[shield]] ป้องกัน' + name + 'สำเร็จ!' + (o.gold ? ' +' + vq21Fmt(o.gold) + ' ทอง' : '')); }
-  else if (o.fell) { SFX.lose(); vq21Toast('[[skull]] เมืองหลักแตกแล้ว! ต้องถวายทองเพื่อรับแต่งตั้งใหม่'); }
-  else { SFX.lose(); vq21Toast(o.home ? '[[fire]] ' + name + 'แพ้ศึก! ถูกปล้น ' + vq21Fmt(-o.gold) + ' ทอง' : '[[surrender]] เสีย' + name + 'ให้ศัตรู'); }
+  if (!quiet) { if (o.win) SFX.win(); else SFX.lose(); }
+  if (o.win) { vq21Toast('[[shield]] ป้องกัน' + name + 'สำเร็จ!' + (o.gold ? ' +' + vq21Fmt(o.gold) + ' ทอง' : '')); }
+  else if (o.fell) { vq21Toast('[[skull]] เมืองหลักแตกแล้ว! ต้องถวายทองเพื่อรับแต่งตั้งใหม่'); }
+  else { vq21Toast(o.home ? '[[fire]] ' + name + 'แพ้ศึก! ถูกปล้น ' + vq21Fmt(-o.gold) + ' ทอง' : '[[surrender]] เสีย' + name + 'ให้ศัตรู'); }
 }
 function vq21TickToast(t) {
   if (!t) return;
+  if (typeof vq27Film === 'function' && vq27Film(t.raid && !t.raid.none ? t.raid : t.arrive, function () { vq21TickToast0(t, true); })) return;
+  vq21TickToast0(t);
+}
+function vq21TickToast0(t, quiet) {
   var msg = '';
   if (t.arrive) {
     var a = t.arrive, nm = VQ21_CITIES[a.ch].name;
     if (a.kind === 'r') msg = '[[shield]] ทัพเสริมถึง' + nm + 'แล้ว';
-    else { msg = (a.win ? '[[flag]] ' : '[[blast]] ') + (a.joint > 1 ? 'ทัพผสม ' + a.joint + ' ทัพ' : '') + (a.win ? 'ยึด' + nm + 'ได้!' : 'บุก' + nm + 'ไม่สำเร็จ'); if (a.win) SFX.win(); else SFX.lose(); }
+    else { msg = (a.win ? '[[flag]] ' : '[[blast]] ') + (a.joint > 1 ? 'ทัพผสม ' + a.joint + ' ทัพ' : '') + (a.win ? 'ยึด' + nm + 'ได้!' : 'บุก' + nm + 'ไม่สำเร็จ'); if (!quiet) { if (a.win) SFX.win(); else SFX.lose(); } }
     if (a.others && a.others.length) msg += ' · ทัพอื่นถึงที่หมายอีก ' + a.others.length + ' ทัพ (ดูบันทึกเมือง)';
   }
-  if (t.raid) { vq21RaidToast(t.raid); return; }      // ผลศึกป้องกันสำคัญที่สุด แสดงอันนี้
+  if (t.raid) { vq21RaidToast0(t.raid, quiet); return; }      // ผลศึกป้องกันสำคัญที่สุด แสดงอันนี้
   if (t.temp && !msg) msg = '[[return]] ทัพช่วยชั่วคราว ' + t.temp.reduce(function (s2, x) { return s2 + x[2]; }, 0) + ' นายกลับเมืองแม่แล้ว';   // V21.10
   if (t.sov) {
     var sv = t.sov;
@@ -27769,7 +27838,7 @@ function vq21TroopView() {
 function vq21QuizView() {
   var q = vq21Quiz, i = q.words[q.i], v = VOCAB[i];
   q.order = shuffled([0, 1, 2, 3]);
-  var letters = ['ก', 'ข', 'ค', 'ง'], html = '<div class="vq21-quiz' + (q.mode === 'def' ? ' def' : '') + '"><div class="vq21-qtop"><span>' + (q.mode === 'def' ? '[[shield]] ป้องกันเมือง · ข้อ ' : q.mode === 'dis' ? '[[warning]] รับมือภัยพิบัติ · ข้อ ' : q.mode === 'dip' ? '[[scroll]] เจรจาการทูต · ข้อ ' : q.mode === 'spy' ? '[[target]] เตรียมสายลับ · ข้อ ' : q.mode === 'pet' ? '[[sage]] ที่ปรึกษาตรวจสอบคำร้อง · ข้อ ' : q.mode === 'mine' ? '[[gem]] สำรวจสายแร่ · ข้อ ' : q.mode === 'cv' ? '[[march]] ต่อรองราคาคาราวาน · ข้อ ' : q.mode === 'meet' ? '[[crown]] ประชุมเช้า · ข้อ ' : q.mode === 'inv' ? '[[target]] สอบสวนเจ้าหน้าที่ · ข้อ ' : q.mode === 'iv' ? '[[scroll]] สัมภาษณ์ผู้สมัคร · ข้อ ' : q.mode === 'pchk' ? '[[sage]] ตรวจสอบข้อเสนอ · ข้อ ' : '[[book]] ฝึกทหาร · ข้อ ') + (q.i + 1) + '/' +
+  var letters = ['ก', 'ข', 'ค', 'ง'], html = '<div class="vq21-quiz' + (q.mode === 'def' ? ' def' : '') + '">' + (q.mode === 'def' && typeof vq27Slot === 'function' ? vq27Slot() : '') + '<div class="vq21-qtop"><span>' + (q.mode === 'def' ? '[[shield]] ป้องกันเมือง · ข้อ ' : q.mode === 'dis' ? '[[warning]] รับมือภัยพิบัติ · ข้อ ' : q.mode === 'dip' ? '[[scroll]] เจรจาการทูต · ข้อ ' : q.mode === 'spy' ? '[[target]] เตรียมสายลับ · ข้อ ' : q.mode === 'pet' ? '[[sage]] ที่ปรึกษาตรวจสอบคำร้อง · ข้อ ' : q.mode === 'mine' ? '[[gem]] สำรวจสายแร่ · ข้อ ' : q.mode === 'cv' ? '[[march]] ต่อรองราคาคาราวาน · ข้อ ' : q.mode === 'meet' ? '[[crown]] ประชุมเช้า · ข้อ ' : q.mode === 'inv' ? '[[target]] สอบสวนเจ้าหน้าที่ · ข้อ ' : q.mode === 'iv' ? '[[scroll]] สัมภาษณ์ผู้สมัคร · ข้อ ' : q.mode === 'pchk' ? '[[sage]] ตรวจสอบข้อเสนอ · ข้อ ' : '[[book]] ฝึกทหาร · ข้อ ') + (q.i + 1) + '/' +
     q.words.length + '</span><span>[[check]] ' + q.ok + '</span></div>' +
     '<div class="vq21-qword">' + esc(v[0]) + ' <button class="vq21-say" data-act="say" aria-label="ฟังคำศัพท์">[[sound]]</button></div><div class="choices">';
   q.order.forEach(function (ci, pos) {
@@ -27796,6 +27865,7 @@ function vq21QuizAnswer(ci, btn) {
   var i = q.words[q.i], v = VOCAB[i], ok = ci === v[2];
   recordAnswer(i, ok, 'clash');
   if (ok) { q.ok++; SFX.hit(); } else SFX.miss();
+  if (q.mode === 'def' && typeof vq27React === 'function') vq27React(ok);
   btn.classList.add(ok ? 'correct' : 'wrong');
   if (!ok) {
     var right = document.querySelector('#vq21-body .choice[data-i="' + v[2] + '"]');
@@ -27813,6 +27883,7 @@ function vq21QuizEnd0() {
   var q = vq21Quiz;
   vq21Quiz = null;
   if (q.mode === 'def') {
+    if (typeof vq27Film === 'function') vq27Quick = true;     // V27 เห็นทัพประชิดแล้ว ตัดเข้าช่วงตัดสินเลย
     vq21RaidToast(vq21RaidResolve(q.ok));
   } else if (q.mode === 'dip') {
     var dp = vq21DipSign(q.lord, q.kind, q.ok);
@@ -27876,17 +27947,18 @@ function vq21Render() {
       'กันนาฬิกาเครื่องที่ตั้งไม่ตรงกัน</small><button class="btn" data-act="retry">ลองเชื่อมต่ออีกครั้ง</button></div>');
     return;
   }
-  if (vq21Quiz) { body.innerHTML = vq21Art(vq21QuizView()); return; }
+  if (vq21Quiz) { body.innerHTML = vq21Art(vq21QuizView()); if (typeof vq27Mount === 'function') vq27Mount(body); return; }
   var c = vq21Box();
   vq21TickToast(vq21Tick(false));
   vq21Dot();
   c = vq21Box();
   vq21Purse();
-  if (c.sp.length && vq21PlayCrown()) return;
+  if (c.sp.length && !(typeof vq27Busy !== 'undefined' && vq27Busy) && vq21PlayCrown()) return;
   body.innerHTML = vq21Art(c.home < 0
     ? '<p class="vq21-intro">ผ่านบอสบทไหนแล้ว ถวายทองแด่ผู้ปกครองเพื่อขอเป็นเจ้าเมืองนั้นได้ · เลือกได้ 1 เมือง ' +
       'และบัฟประจำเมืองจะติดตัวเจ้าไปตลอด</p>' + vq21Picker('new')
     : vq21CityView());
+  if (typeof vq27Mount === 'function') vq27Mount(body);
   if (vq21Tab==='map' && c.home>=0) vq21UpdateTrips(body,vq21Trips(c),vq21Now());
   if (vq21ScrollDesk) { vq21ScrollDesk = false; var dk = body.querySelector('.vq21-desk'); if (dk) dk.scrollIntoView({ block: 'start' }); }
   if (vq21ScrollPet) { vq21ScrollPet = false; var pe0 = body.querySelector('.vq21-pets'); if (pe0) pe0.scrollIntoView({ block: 'start' }); }
@@ -28767,6 +28839,188 @@ function vq21BizPanel() {
   html += '</div>';
   if ((c.prn || 0) !== seen) setTimeout(function () { vq21PrSeenSet(c.prn || 0); }, 0);   // เปิดดูแล้ว (เก็บในเครื่อง ไม่แตะเซฟ)
   return html + '</div>';
+}
+
+/* ══════════ V27 · ตัวต่อฉาก 3D กับเกม (ฝังใน closure เดียวกับ v21-city-ui.js) ══════════
+   อ่านสภาพเมืองอย่างเดียว ไม่แก้เซฟ · ไม่มี WebGL / three.js โหลดไม่ขึ้น = หน้าเมืองเดิมทุกอย่าง
+   เวทีเป็นชิ้นเดียวถาวร ย้ายเข้าช่อง .vq27-slot ทุกครั้งที่ vq21Render วาดหน้าใหม่ */
+var vq27Stage = null, vq27Live = null, vq27Busy = false, vq27Last = null, vq27View = null, vq27Quick = false;
+var VQ27_CHIPS = [['keep', 'ปราสาท'], [0, 'กำแพง'], [1, 'ค่ายทหาร'], [2, 'คลัง'], [3, 'ตลาด']];
+
+function vq27Ok() { return !!(window.VQ27 && VQ27.ok); }
+function vq27Calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function vq27Art(ch) { return VQ21_UNITS[ch] && window.VQ21_UNIT_ART ? window.VQ21_UNIT_ART[VQ21_UNITS[ch].id] || '' : ''; }
+function vq27Hour() { var n = vq21Now(); return n === null ? 12.5 : Math.floor((n / 3600000 + 7) % 24) + 0.5; }
+function vq27State() {
+  var c = vq21Box(), ph = c.raid ? vq21RaidPhase() : '', cap = Math.max(1, vq21TroopCap());
+  return {
+    ch: c.home, hour: vq27Hour(),
+    lv: c.b.map(function (b) { return b[0]; }), hp: c.b.map(function (b) { return b[1]; }),
+    build: c.b.map(function (b, i) { return vq21Pj().some(function (j) { return j[2] === 'build' && j[5] === i; }); }),
+    assets: vq21As().map(function (a) { return [VQ21_ASSETS[a[0]].id, a[2]]; }),
+    farms: vq21Fm().length, mine: !!(c.mi && c.mi[0] === 2), cv: vq21Cv().length > 0,
+    troops: c.t[0] > 0 ? Math.max(1, Math.min(16, Math.ceil(c.t[0] / cap * 16))) : 0, cap: 16,   // แบ่งขั้น ไม่ต้องสร้างฉากใหม่ทุกนาย
+    raid: ph === 'here' || ph === 'late' ? 2 : ph === 'coming' ? 1 : 0, dis: Array.isArray(c.dz) ? c.dz[0] : -1,
+    flagArt: vq27Art(c.home), foeArt: c.raid ? vq27Art(c.raid[5]) : ''
+  };
+}
+/* สิ่งก่อสร้างที่อัปเกรดหลังเปิดดูครั้งก่อน (จำในเครื่องนี้เท่านั้น ไม่ลงเซฟ) */
+function vq27Rises(st) {
+  var key = 'vq27seen:' + (save.code || ''), old = null, out = [];
+  try { old = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+  if (old && old.h === st.ch && Array.isArray(old.b)) st.lv.forEach(function (l, i) { if (l > old.b[i]) out.push(i); });
+  try { localStorage.setItem(key, JSON.stringify({ h: st.ch, b: st.lv })); } catch (e) {}
+  return out;
+}
+function vq27Slot() { return vq27Ok() ? '<div class="vq27-slot"></div>' : ''; }
+function vq27Info(id) {
+  var c = vq21Box();
+  if (id === 'keep') { var n = c.b.reduce(function (s, b) { return s + b[0]; }, 0); return '<b>ปราสาทเจ้าเมือง</b>ระดับรวม ' + n + '/12' + (n < 7 ? ' · ถึง 7 ปราสาทจะใหญ่ขึ้น' : n < 10 ? ' · ถึง 10 จะเป็นมหาปราสาท' : ' · ใหญ่ที่สุดแล้ว'); }
+  if (typeof id === 'string') { var a = VQ21_ASSETS.filter(function (x) { return 'a:' + x.id === id; })[0]; return a ? '<b>' + a.name + '</b>ทรัพย์สินของเมือง' : ''; }
+  var d = VQ21_BUILDINGS[id], b = c.b[id];
+  return '<b>' + d.name + ' Lv ' + b[0] + '</b>' + d.text(d.eff[b[0] - 1]) + (b[1] < 100 ? ' · สภาพ ' + b[1] + '%' : '');
+}
+function vq27Build() {
+  var s = vq27Stage = document.createElement('div');
+  s.className = 'vq27-stage';
+  s.innerHTML = '<div class="vq27-host" role="img" aria-label="ภาพ 3D ของเมือง"></div><div class="vq27-tip" hidden></div>' +
+    '<div class="vq27-tools"><button type="button" class="vq27-replay" data-v27="replay" hidden>▶ ดูศึกล่าสุด</button><button type="button" data-v27="full" aria-label="ขยายฉากเมืองเต็มจอ">⤢</button></div>' +
+    '<div class="vq27-chips" role="group" aria-label="มองสิ่งก่อสร้าง">' + VQ27_CHIPS.map(function (c) { return '<button type="button" data-v27="look" data-id="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>'; }).join('') + '</div>';
+  s.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v27]'); if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.v27 === 'full') { SFX.ui(); vq27Full(!s.classList.contains('full')); }
+    if (b.dataset.v27 === 'look') { SFX.ui(); var id = b.dataset.id === 'keep' ? 'keep' : +b.dataset.id; vq27Look(b.getAttribute('aria-pressed') === 'true' ? null : id); }
+    if (b.dataset.v27 === 'replay' && vq27Last) { vq27Full(false); vq27Play(vq27Last, null); }
+  });
+}
+function vq27Look(id) {
+  if (!vq27View || !vq27View.look) return;
+  vq27View.look(id);
+  vq27Stage.querySelectorAll('[data-v27=look]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === String(id))); });
+  var tip = vq27Stage.querySelector('.vq27-tip'), on = id !== null && id !== undefined;
+  if (on) tip.innerHTML = vq27Info(id);
+  tip.dataset.on = on ? '1' : ''; if (!on) tip.hidden = true;
+}
+function vq27Frame(p) {
+  var tip = vq27Stage.querySelector('.vq27-tip');
+  if (!p || !tip.dataset.on) { tip.hidden = true; return; }
+  tip.hidden = false;
+  var host = tip.parentNode, w = host.clientWidth, half = Math.min(tip.offsetWidth / 2 + 8, w / 2);
+  tip.style.left = Math.max(half, Math.min(w - half, p.x * w)) + 'px';
+  tip.style.top = Math.max(tip.offsetHeight + 12, p.y * host.querySelector('.vq27-host').clientHeight) + 'px';
+}
+function vq27Esc(e) { if (e.key === 'Escape') { e.stopPropagation(); vq27Full(false); } }
+function vq27Full(on) {
+  if (!vq27Stage || on === vq27Stage.classList.contains('full')) return;
+  var slot = document.querySelector('#vq21-body .vq27-slot'), b = vq27Stage.querySelector('[data-v27=full]');
+  vq27Stage.classList.toggle('full', on);
+  vq27Stage.querySelector('.vq27-host').dataset.full = on ? '1' : '';
+  b.textContent = on ? '✕' : '⤢'; b.setAttribute('aria-label', on ? 'ปิดเต็มจอ' : 'ขยายฉากเมืองเต็มจอ');
+  if (on) { document.body.appendChild(vq27Stage); document.addEventListener('keydown', vq27Esc, true); }
+  else { document.removeEventListener('keydown', vq27Esc, true); if (slot) slot.appendChild(vq27Stage); }
+  b.focus();
+}
+/* เรียกท้าย vq21Render ทุกครั้ง */
+function vq27Mount(body) {
+  if (!vq27Ok() || vq27Busy) return;
+  var slot = body.querySelector('.vq27-slot');
+  if (!slot) { if (!vq27Stage || !vq27Stage.classList.contains('full')) { vq27View = null; VQ27.unmount(); } return; }
+  if (!vq27Stage) vq27Build();
+  var full = vq27Stage.classList.contains('full'), q = vq21Quiz, host = vq27Stage.querySelector('.vq27-host');
+  if (!full) slot.appendChild(vq27Stage);
+  if (q && q.mode === 'def') {
+    if (full) vq27Full(false);
+    vq27Stage.classList.add('live');
+    if (!vq27Live || vq27Live.q !== q) {
+      var c = vq21Box(), tg = c.raid ? vq21TargetCh(c.raid[0]) : c.home;
+      vq27View = VQ27.siege(host, { st: vq27Fort(tg, vq21WallView(c.raid ? c.raid[0] : -1)), live: true, attack: false, atkN: vq27Count(c.raid ? c.raid[3] / Math.max(1, vq21TargetPower(c.raid[0])) : 1), defN: 28, atkArt: c.raid ? vq27Art(c.raid[5]) : '', defArt: vq27Art(tg), snd: vq27Snd });
+      vq27Live = { q: q, v: vq27View };
+    }
+  } else {
+    vq27Live = null; vq27Stage.classList.remove('live');
+    vq27Stage.querySelector('.vq27-replay').hidden = !vq27Last;
+    var st = vq27State(), keep = vq27View && vq27View.sel ? vq27View.sel.id : null, r = vq27Rises(st);
+    vq27View = VQ27.city(host, st, { onPick: function (id) { vq27Look(id === undefined ? null : id); }, onFrame: vq27Frame }, vq27Calm() ? [] : r);
+    vq27Look(r.length === 1 && r[0] && !vq27Calm() ? r[0] : r.length ? null : keep);   // กำแพงหรือหลายหลัง = ดูทั้งเมือง
+  }
+  if (!vq27Ok()) vq27Stage.remove();          // เปิด WebGL ไม่ได้: เอาช่องออก หน้าเมืองเดิมใช้ต่อได้
+}
+function vq27Close() { if (vq27Stage) vq27Full(false); vq27Live = null; vq27View = null; if (vq27Ok()) VQ27.unmount(); }
+function vq27React(ok) { if (vq27Live && vq27Live.v && !vq27Calm()) vq27Live.v.react(ok); }
+
+/* ── ฉากศึก ── */
+function vq27Count(ratio) { return Math.round(52 * Math.max(0.5, Math.min(1.6, ratio || 1))); }
+function vq27Fort(ch, vw) { return { ch: ch, hour: vq27Hour(), lv: vw.lv.slice(), hp: vw.hp.slice(), build: [], assets: [], farms: 0, troops: 0, cap: 1, dis: -1 }; }
+function vq27Snd(k) {
+  if (k === 'horn') { beep(196, .5, 'sawtooth', .04); setTimeout(function () { beep(262, .7, 'sawtooth', .045); }, 380); }
+  else if (k === 'arrow') { beep(1500, .06, 'triangle', .02); setTimeout(function () { beep(900, .07, 'triangle', .015); }, 90); }
+  else if (k === 'launch') beep(210, .12, 'triangle', .04);
+  else if (k === 'boom') { beep(74, .34, 'sawtooth', .07); setTimeout(function () { beep(48, .3, 'square', .05); }, 60); vibrate(30); }
+  else if (k === 'ram') { beep(98, .16, 'square', .06); vibrate(20); }
+  else if (k === 'win') SFX.win(); else if (k === 'lose') SFX.lose();
+}
+/* ผลศึก → สเปกของฉาก · o มาจาก vq21RaidResolve (ป้องกัน) หรือ vq21Resolve (บุก kind 'a') */
+function vq27Spec(o) {
+  if (!o || o.none || !o.view) return null;
+  var atk = o.kind === 'a', nm = VQ21_CITIES[o.ch].name;
+  return {
+    attack: atk, win: o.win, ch: o.ch, view: o.view,
+    atkN: atk ? Math.max(26, Math.min(84, o.sent)) : vq27Count(o.enemy / Math.max(1, o.def)), defN: atk ? 30 / Math.max(.6, o.r || 1) : 32,
+    atkArt: vq27Art(atk ? (o.org >= 0 ? o.org : vq21Box().home) : o.src), defArt: vq27Art(o.ch),
+    head: (atk ? 'ยกทัพบุก' : 'ป้องกัน') + nm,
+    title: atk ? (o.win ? 'ยึด' + nm + 'ได้แล้ว!' : 'บุก' + nm + 'ไม่สำเร็จ') : o.win ? 'ป้องกัน' + nm + 'สำเร็จ!' : o.fell ? 'เมืองหลักแตกแล้ว' : o.home ? nm + 'แพ้ศึก' : 'เสีย' + nm + 'ให้ศัตรู',
+    rows: atk ? [['ทหารที่ยกไป', o.sent + ' นาย'], ['รอดกลับมา', o.left + ' นาย']]
+      : [['พลังศัตรู', vq21Fmt(Math.round(o.enemy))], ['พลังป้องกัน', vq21Fmt(o.def)], ['เสียทหาร', o.lost + ' นาย']].concat(o.gold ? [[o.gold > 0 ? 'ได้ทอง' : 'ถูกปล้น', vq21Fmt(Math.abs(o.gold)) + ' ทอง']] : [])
+  };
+}
+/* คืน true = เล่นฉากอยู่ จะเรียก done ให้ตอนปิด · false = ผู้เรียกแจ้งผลเองแบบเดิม
+   เล่นเฉพาะตอนหน้าเมืองเปิดอยู่ ไม่แทรกกลางการต่อสู้ของฮีโร่ (เก็บไว้กดดูย้อนหลังได้) */
+function vq27Film(o, done) {
+  var s = vq27Spec(o); if (!s || !vq27Ok()) return false;
+  vq27Last = s; s.quick = vq27Quick; vq27Quick = false;
+  if (vq27Busy || vq21Quiz || $('vq21-city').hidden || document.hidden || vq27Calm()) return false;
+  return vq27Play(s, done);
+}
+function vq27Play(s, done) {
+  if (vq27Busy) return false;
+  var f = document.createElement('div'), v = null, shown = false;
+  f.className = 'vq27-film'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-label', s.head);
+  f.innerHTML = '<div class="vq27-host"></div><div class="vq27-head">' + esc(s.head) + '</div><button type="button" class="vq27-skip">ข้าม ›</button>' +
+    '<div class="vq27-card ' + (s.win ? 'win' : 'lose') + '" hidden><h2>' + esc(s.title) + '</h2><dl>' + s.rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl><button type="button" class="btn btn-primary">กลับเมือง</button></div>';
+  document.body.appendChild(f);
+  var skip = f.querySelector('.vq27-skip'), card = f.querySelector('.vq27-card');
+  function end() { if (shown) return; shown = true; skip.hidden = true; card.hidden = false; card.querySelector('button').focus(); }
+  function close() { document.removeEventListener('keydown', key, true); f.remove(); vq27Busy = false; vq27View = null; VQ27.unmount(); if (done) done(); vq21Render(); }
+  function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (shown) close(); else skip.click(); } }
+  v = VQ27.siege(f.firstChild, { st: vq27Fort(s.ch, s.view), attack: s.attack, win: s.win, atkN: s.atkN, defN: s.defN, atkArt: s.atkArt, defArt: s.defArt, quick: s.quick, snd: vq27Snd, onEnd: end });
+  if (!v) { f.remove(); return false; }
+  vq27Busy = true; vq27View = v; vq27Live = null; s.quick = false;
+  skip.onclick = function () { v.skip(); end(); };
+  card.querySelector('button').onclick = close;
+  document.addEventListener('keydown', key, true);
+  skip.focus();
+  return true;
+}
+
+/* ── ท่าไม้ตายเทพ: ต่อท้ายท่าไม้ตายประจำคลาสเมื่อมีเทพสถิต · เป็นภาพล้วน ดาเมจเท่าเดิม ── */
+function vq27DivineOn() { return !!(vq27Ok() && VQ27.divine && B && B.divine && !save.hideDivine && BATTLE3D.on() && !vq27Calm()); }
+function vq27DivineMs() {
+  if (!vq27DivineOn()) return 0;
+  new Image().src = VQ23_ART[B.divine.id];            // โหลดภาพเทพไว้ก่อน ท่าเริ่มหลังคัตอินอีก 0.7 วิ
+  return Math.round(VQ27.DIVINE_HIT * 1000) - 220;
+}   // ตัวเลขดาเมจแรกขึ้นพร้อมจังหวะกระแทก
+function vq27Divine() {
+  if (!vq27DivineOn()) return;
+  var id = B.divine.id, p = VQ23.find(id), u = VQ27.DIVINE[id];
+  if (!u || !BATTLE3D.divine(id, VQ23_ART[id])) return;
+  var el = document.createElement('div');
+  el.className = 'vq27-divine'; el.style.setProperty('--c', u.c[0]); el.style.setProperty('--g', u.c[1]);
+  el.innerHTML = '<small>' + p.title + ' ' + p.name + '</small><b>' + u.name + '</b>';
+  $('arena').appendChild(el);
+  setTimeout(function () { el.remove(); }, 2800);
+  [392, 523, 659, 784].forEach(function (f, i) { setTimeout(function () { beep(f, .3, 'sine', .05); }, 200 + i * 170); });
+  setTimeout(function () { if (B) vq27Snd('boom'); }, VQ27.DIVINE_HIT * 1000);
 }
 
 vq21CitySetup();
@@ -31544,6 +31798,7 @@ vq20RegisterSetup();
 </script>
 <script src="voice.45e366e0c6f4.js"></script>
 <script src="skillfx.03d328d105bc.js"></script>
+<script src="scene3d.ca4cc3b18492.js"></script>
 <script src="aura.de46c630b7a8.js"></script>
 </body>
 </html>

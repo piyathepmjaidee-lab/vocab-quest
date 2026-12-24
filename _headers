@@ -7,6 +7,9 @@
 /skillfx.*
   Cache-Control: public, max-age=31536000, immutable
 
+/scene3d.*
+  Cache-Control: public, max-age=31536000, immutable
+
 /aura.*
   Cache-Control: public, max-age=31536000, immutable
 
